@@ -42,7 +42,7 @@ const pictures = new Map(
   Object.entries(files).map(([path, src]) => [path.split('/').at(-1)!.replace('.webp', ''), src]),
 )
 const piece = (name: string) => ({ src: pictures.get(name) ?? '', width: 440, height: 440 })
-const pieces = [...pictures.keys()].filter((name) => !name.endsWith('-tiny')).sort()
+const pieces = [...pictures.keys()].filter((name) => !/-(tiny|half)$/.test(name)).sort()
 
 const accents = [
   { value: 'versatile', label: 'Lime', who: 'versatile, live, vxc', clay: 'platypus' },

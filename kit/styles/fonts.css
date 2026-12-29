@@ -19,7 +19,7 @@
 @font-face {
   font-family: 'JetBrains Mono';
   font-display: fallback;
-  font-weight: 100 800;
+  font-weight: 400 700;
   src: url('../fonts/jetbrains-mono.woff2') format('woff2');
 }
 @font-face {

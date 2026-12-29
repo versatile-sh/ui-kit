@@ -62,6 +62,9 @@ function sizeOf(file: string): { width: number; height: number } {
   return { width: 1 + bytes.readUIntLE(24, 3), height: 1 + bytes.readUIntLE(27, 3) }
 }
 
+const halfOf = (piece: string): string | undefined =>
+  existsSync(join(root, 'clay', `${piece}-half.webp`)) ? `${piece}-half` : undefined
+
 const nameOf = (piece: string): string => piece.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())
 
 const drawn = [...new Set([...OWN, ...icons])].sort()
@@ -103,18 +106,21 @@ writeFileSync(
 
 if (clay.length > 0) {
   mkdirSync(join(target, 'clay'), { recursive: true })
-  for (const piece of clay) cpSync(join(root, 'clay', `${piece}.webp`), join(target, 'clay', `${piece}.webp`))
+  const pictures = clay.flatMap((piece) => [piece, halfOf(piece)].filter((one) => one !== undefined))
+  for (const one of pictures) cpSync(join(root, 'clay', `${one}.webp`), join(target, 'clay', `${one}.webp`))
   const source = bundler === 'next' ? '.src' : ''
   writeFileSync(
     join(target, 'clay-pieces.ts'),
     [
-      ...clay.map((piece) => `import ${nameOf(piece)} from './clay/${piece}.webp'`),
+      ...pictures.map((one) => `import ${nameOf(one)} from './clay/${one}.webp'`),
       '',
       '/** The clay objects of this site, with their sizes. Made by the sync of the kit. */',
       'export const clay = {',
       ...clay.map((piece) => {
         const { width, height } = sizeOf(join(root, 'clay', `${piece}.webp`))
-        return `  ${nameOf(piece)}: { src: ${nameOf(piece)}${source}, width: ${width}, height: ${height} },`
+        const half = halfOf(piece)
+        const small = half ? ` half: ${nameOf(half)}${source},` : ''
+        return `  ${nameOf(piece)}: { src: ${nameOf(piece)}${source},${small} width: ${width}, height: ${height} },`
       }),
       '}',
       '',

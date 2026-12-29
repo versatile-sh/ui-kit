@@ -37,16 +37,16 @@ describe('bin/sync.ts', () => {
     expect(has(site, 'docs/search.tsx')).toBe(false)
     expect(read(site, 'drawings.ts')).toContain("'gear':")
     expect(read(site, 'drawings.ts')).not.toContain("'flask':")
-    expect(has(site, 'clay/gauge.webp')).toBe(true)
+    expect([has(site, 'clay/gauge.webp'), has(site, 'clay/gauge-half.webp')]).toEqual([true, true])
     expect(has(site, 'clay/ball.webp')).toBe(false)
-    expect(read(site, 'clay-pieces.ts')).toContain('rollingPin: { src: rollingPin, width:')
+    expect(read(site, 'clay-pieces.ts')).toContain('rollingPin: { src: rollingPin, half: rollingPinHalf, width:')
     expect(verify(site).exitCode).toBe(0)
   })
 
   test('gives a Next site the source of each picture', () => {
     const site = siteWith({ to: 'kit', bundler: 'next', docs: true, clay: ['gauge'] })
     expect(sync(site).exitCode).toBe(0)
-    expect(read(site, 'clay-pieces.ts')).toContain('src: gauge.src')
+    expect(read(site, 'clay-pieces.ts')).toContain('src: gauge.src, half: gaugeHalf.src')
     expect(has(site, 'docs/search.tsx')).toBe(true)
   })
 
@@ -103,9 +103,25 @@ describe('verify.mjs', () => {
 test('the kit has no picture of the platypus without his hat', () => {
   const his = readdirSync(join(root, 'clay')).filter((file) => file.startsWith('platypus'))
   expect(his.sort()).toEqual([
+    'platypus-half.webp',
     'platypus-tiny.webp',
+    'platypus-waits-half.webp',
     'platypus-waits-tiny.webp',
     'platypus-waits.webp',
     'platypus.webp',
   ])
+})
+
+test('every clay picture has a smaller one of the same shape for phones', () => {
+  const sizeOf = (file: string) => {
+    const bytes = readFileSync(join(root, 'clay', file))
+    return [1 + bytes.readUIntLE(24, 3), 1 + bytes.readUIntLE(27, 3)] as const
+  }
+  const full = readdirSync(join(root, 'clay')).filter((file) => !/-(tiny|half)\.webp$/.test(file))
+  for (const file of full) {
+    const [width, height] = sizeOf(file)
+    const [half, tall] = sizeOf(file.replace('.webp', '-half.webp'))
+    expect(half).toBe(320)
+    expect(Math.abs(tall - (320 * height) / width)).toBeLessThanOrEqual(1)
+  }
 })
