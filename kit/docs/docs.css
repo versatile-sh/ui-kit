@@ -332,6 +332,21 @@
   background: none;
   box-shadow: none;
 }
+.prose figure.shiki code span[style*='#6a737d' i] {
+  color: var(--code-quiet);
+}
+.prose figure.shiki code span:is([style*='#d73a49' i], [style*='#22863a' i]) {
+  color: var(--code-word);
+}
+.prose figure.shiki code span:is([style*='#6f42c1' i], [style*='#005cc5' i]) {
+  color: var(--code-name);
+}
+.prose figure.shiki code span[style*='#032f62' i] {
+  color: var(--code-text);
+}
+.prose figure.shiki code span:is([style*='#24292e' i], [style*='#e36209' i]) {
+  color: var(--fg);
+}
 .prose figure.shiki figcaption {
   height: auto;
   min-height: 2.75rem;
