@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { filesOf } from './styles'
 
 const sheet = (name: string) => filesOf(/\.css$/).find(({ file }) => file === `styles/${name}.css`)!.text
+const docs = filesOf(/\.css$/).find(({ file }) => file === 'docs/docs.css')!.text
 const forced = (name: string) => sheet(name).split('@media (forced-colors: active)')[1] ?? ''
 
 describe('rules that only a real browser shows', () => {
@@ -50,5 +51,18 @@ describe('rules that only a real browser shows', () => {
     const [, touch = ''] = sheet('controls').split('@media (pointer: coarse)')
     expect(touch).toContain(':is(.k-round, .k-check, .k-switch, .k-theme)::after')
     expect(touch).toContain('height: 2.75rem;')
+  })
+
+  test('the docs keep the place of the list of contents before it arrives', () => {
+    const [, wide = ''] =
+      /@media \(width >= 80rem\) \{\s*#nd-notebook-layout:not\(([^{]*)\) \{\s*--fd-toc-width: 268px;/.exec(
+        docs,
+      ) ?? []
+    expect(wide).toContain('.no-contents')
+    expect(wide).toContain(":has(#nd-page[data-full='true'])")
+  })
+
+  test('the docs keep one link that skips to the content', () => {
+    expect(/> \.sr-only\[href='#nd-page'\] \{\s*display: none;/.test(docs)).toBe(true)
   })
 })

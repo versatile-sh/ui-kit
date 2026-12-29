@@ -25,7 +25,16 @@
 #nd-notebook-layout {
   --fd-layout-width: calc(var(--frame) + var(--gap-3));
   --fd-header-height: var(--header-h);
+  --fd-toc-width: 0px;
   transition: none;
+}
+#nd-notebook-layout > .sr-only[href='#nd-page'] {
+  display: none;
+}
+@media (width >= 80rem) {
+  #nd-notebook-layout:not(.no-contents, :has(#nd-page[data-full='true'])) {
+    --fd-toc-width: 268px;
+  }
 }
 #nd-notebook-layout > .k-header {
   grid-area: header;
