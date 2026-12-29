@@ -115,7 +115,7 @@
   gap: 0.375rem;
   height: var(--control-sm);
   margin: 0;
-  padding: 0 var(--gap-4);
+  padding: 0 clamp(0.5rem, 2.2vw, var(--gap-4));
   border: 0;
   border-radius: var(--round-control);
   background: none;
