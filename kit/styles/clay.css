@@ -1,0 +1,96 @@
+.k-clay {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--clay, 12rem);
+  max-width: 100%;
+  isolation: isolate;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.k-clay > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 97%;
+  transition: scale 0.6s linear(0, 0.42 10%, 0.98 22%, 1.14 32%, 1.05 46%, 0.97 60%, 1.01 78%, 1);
+}
+.k-clay::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 4% -3.5%;
+  height: 11%;
+  background: radial-gradient(closest-side, var(--clay-shade), transparent);
+}
+.k-clay[data-lies]::after {
+  content: none;
+}
+.k-clay:active > img {
+  scale: 1.07 0.88;
+  transition: scale 0.09s var(--settle);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .k-clay:hover > img,
+    :is(a, button):is(:hover, :focus-visible) .k-clay > img {
+      animation: k-held 1.2s steps(1) infinite;
+    }
+  }
+  .k-clay[data-arrives] > img {
+    animation: k-arrives 0.72s steps(1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-clay > img,
+  .k-clay:active > img {
+    scale: none;
+    transition: none;
+  }
+}
+@keyframes k-held {
+  0% {
+    rotate: 0deg;
+  }
+  17% {
+    rotate: -1.6deg;
+  }
+  34% {
+    rotate: -2.4deg;
+  }
+  50% {
+    rotate: -0.8deg;
+  }
+  67% {
+    rotate: 1.4deg;
+  }
+  84% {
+    rotate: 0.6deg;
+  }
+}
+@keyframes k-arrives {
+  0% {
+    opacity: 0;
+    scale: 0.9 0.7;
+  }
+  12% {
+    opacity: 1;
+    scale: 1.12 0.72;
+  }
+  27% {
+    scale: 1.04 0.92;
+  }
+  42% {
+    scale: 0.95 1.08;
+  }
+  57% {
+    scale: 1.03 0.97;
+  }
+  72% {
+    scale: 0.99 1.02;
+  }
+  87%,
+  100% {
+    scale: 1;
+  }
+}

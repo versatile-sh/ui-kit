@@ -1,0 +1,26 @@
+:root,
+[data-product] {
+  --accent: light-dark(#c6f432, #c6f432);
+  --accent-stroke: light-dark(#a9dc12, #c6f432);
+  --accent-hover: light-dark(#b7e81f, #d3ff45);
+  --accent-wash: light-dark(#f8fde6, #12160a);
+  --accent-ink: light-dark(#4d6a00, #c6f432);
+  --on-accent: #0e1116;
+  --ring: light-dark(#111113, var(--accent));
+}
+:is([data-product='mitoshi']) {
+  --accent: light-dark(#d9ccff, #b9a2ff);
+  --accent-stroke: light-dark(#7044e0, #9a76ff);
+  --accent-hover: light-dark(#c9b7ff, #cbbaff);
+  --accent-wash: light-dark(#f8f5ff, #120e1d);
+  --accent-ink: light-dark(#6234ce, #b9a2ff);
+  --on-accent: #150a33;
+}
+:is([data-product='bench'], [data-product='setsuzoku']) {
+  --accent: light-dark(#ffc4d4, #ffb3c7);
+  --accent-stroke: light-dark(#ff6d9b, #ff7ca4);
+  --accent-hover: light-dark(#ffafc6, #ffa0b9);
+  --accent-wash: light-dark(#fff6f8, #170f12);
+  --accent-ink: light-dark(#b3245a, #ff9dbb);
+  --on-accent: #0a0a0a;
+}
