@@ -5,6 +5,7 @@ import {
   Button,
   Command,
   CopyButton,
+  Family,
   Fold,
   LanguageSwitch,
   Lines,
@@ -476,6 +477,30 @@ describe('Tip', () => {
     expect(button.getAttribute('aria-describedby')).toBe(tip.id)
     await move('pointerout')
     expect(button.hasAttribute('aria-describedby')).toBe(false)
+  })
+})
+
+describe('Family', () => {
+  const piece = { src: '/a.webp', width: 1, height: 1 }
+
+  test('leads to the page of each product, and leaves out the one that a site gives no piece for', async () => {
+    const pieces = {
+      versatile: piece,
+      vxc: piece,
+      vtc: piece,
+      shinsoku: piece,
+      mitoshi: undefined,
+      setsuzoku: piece,
+    }
+    await render(<Family lang="pt" pieces={pieces} />)
+    expect(all('.k-family a').map((way) => way.getAttribute('href'))).toEqual([
+      'https://versatile.sh',
+      'https://vxc.versatile.sh',
+      'https://vtc.versatile.sh',
+      'https://shinsoku.versatile.sh',
+      'https://setsuzoku.versatile.sh',
+    ])
+    expect(nameOf(get('nav'))).toBe('A família')
   })
 })
 

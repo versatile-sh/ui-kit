@@ -519,8 +519,11 @@ function Gallery() {
               pieces={{
                 versatile: piece('ball'),
                 vxc: piece('platypus'),
-                live: piece('camera'),
+                vtc: piece('scale'),
+                shinsoku: piece('stopwatch'),
                 mitoshi: piece('binoculars'),
+                setsuzoku: piece('leaves'),
+                live: piece('camera'),
               }}
             />
           </Item>
