@@ -251,24 +251,6 @@ button.k-input {
   gap: var(--gap-3);
   cursor: pointer;
 }
-.k-select {
-  position: relative;
-  display: grid;
-  min-width: 0;
-  align-items: center;
-}
-.k-select > select {
-  appearance: none;
-  padding-inline-end: calc(var(--gap-4) + 1.75rem);
-  text-overflow: ellipsis;
-  cursor: pointer;
-}
-.k-select > .k-icon {
-  position: absolute;
-  inset-inline-end: var(--gap-4);
-  color: var(--fg);
-  pointer-events: none;
-}
 :is(.k-input, .k-switch, .k-check):disabled {
   opacity: 0.5;
   cursor: default;

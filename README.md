@@ -59,7 +59,7 @@ Never edit the copy. A change goes here and is synced again. What only one site 
 | `kit/docs/*`    | `DocsMenu` `SearchButton` `SearchGate` `codeTheme`                                                    |
 
 A page pays for what it shows. Fields, switches, sliders and segments are native, 0.5 to 2 kB each beside the icons.
-A part of `kit/slider` brings its own style sheet with it; every other look is in `styles/index.css`.
+The select and the slider bring their own style sheets with them; every other look is in `styles/index.css`.
 `Dialog`, `Menu`, `Tip` and the menu of the phone fetch UI SDK when somebody reaches for them, by pointer or by
 keyboard. A fetch that fails closes the popup again and leaves the page alone.
 
