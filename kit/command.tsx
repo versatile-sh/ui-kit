@@ -1,0 +1,52 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { RoundButton } from './button'
+import { Icon } from './icon'
+
+/** Copies a text and shows a check for a moment. The words tell a screen reader what happened. */
+export function CopyButton({ text, label, done }: { text: string; label: string; done: string }) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const copy = async () => {
+    await navigator.clipboard.writeText(text)
+    setCopied(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setCopied(false), 1600)
+  }
+  return (
+    <RoundButton
+      className="k-copy"
+      icon="copy"
+      label={label}
+      quiet
+      size="small"
+      data-done={copied || undefined}
+      onClick={() => void copy().catch(() => undefined)}
+    >
+      <Icon name="check" />
+      <span className="k-hidden" role="status">
+        {copied ? done : ''}
+      </span>
+    </RoundButton>
+  )
+}
+
+/** One command to run, with a prompt that is not part of its text and a button that copies it. */
+export const Command = ({
+  text,
+  copy = 'Copy',
+  copied = 'Copied',
+  prompt = true,
+}: {
+  text: string
+  copy?: string
+  copied?: string
+  prompt?: boolean
+}) => (
+  <div className="k-command">
+    <code data-prompt={prompt ? undefined : 'none'}>{text}</code>
+    <CopyButton text={text} label={copy} done={copied} />
+  </div>
+)
