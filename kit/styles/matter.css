@@ -78,12 +78,19 @@
   color: var(--on-slab);
 }
 .k-slab[data-tone='block'] {
+  --fg: var(--on-block);
+  --fg-soft: var(--on-block);
   background-color: var(--block);
   color: var(--on-block);
 }
 .k-slab[data-tone='pigment'] {
+  --fg: var(--on-pigment);
+  --fg-soft: var(--on-pigment);
   background-color: var(--pigment);
   color: var(--on-pigment);
+}
+:where(.k-stage, .k-card, .k-code, .k-popup, .k-dialog, .k-sheet) {
+  color: var(--fg-soft);
 }
 
 .k-button,

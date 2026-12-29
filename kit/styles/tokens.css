@@ -1,8 +1,22 @@
-:root {
-  --ground: light-dark(#f8f8f9, #010101);
-  --card: light-dark(#ffffff, #101012);
-  --raised: light-dark(#ffffff, #161618);
-  --sunken: light-dark(#f1f1f4, #0a0a0b);
+:root,
+:where(
+  .k-stage,
+  .k-slab,
+  .k-card,
+  .k-code,
+  .k-popup,
+  .k-dialog,
+  .k-sheet,
+  .k-command,
+  .k-segmented,
+  .k-turner,
+  .k-input,
+  .k-select > select,
+  .k-family a,
+  .k-fold > summary > .k-icon,
+  .k-button:not([data-kind='quiet']),
+  .k-round:is(.k-copy, :not([data-kind='quiet']))
+) {
   --fg: light-dark(#111113, #fafafb);
   --fg-soft: light-dark(#3f4046, #c6c7cd);
   --muted: light-dark(#63646c, #95969d);
@@ -12,6 +26,12 @@
   --wash-strong: light-dark(rgb(20 20 28 / 0.09), rgb(255 255 255 / 0.1));
   --control-edge: light-dark(#dcdce2, #27272a);
   --field-edge: light-dark(#85868f, #74757d);
+}
+:root {
+  --ground: light-dark(#f8f8f9, #010101);
+  --card: light-dark(#ffffff, #101012);
+  --raised: light-dark(#ffffff, #161618);
+  --sunken: light-dark(#f1f1f4, #0a0a0b);
   --veil: light-dark(rgb(17 17 19 / 0.32), rgb(0 0 0 / 0.66));
   --clay-shade: light-dark(rgb(20 20 28 / 0.2), rgb(0 0 0 / 0.75));
 
