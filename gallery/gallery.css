@@ -1,5 +1,6 @@
 @import '@ui-sdk/core/layer.css';
 @import '../kit/styles/index.css';
+@import '../kit/docs/docs.css';
 
 .g-row {
   display: flex;
@@ -17,30 +18,115 @@
 .g-hero h1 {
   max-width: 14em;
 }
-.g-form {
+.g-index {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap-2) var(--gap-4);
+  font-size: var(--size-small);
+}
+.g-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-md);
+}
+.g-list {
+  display: grid;
+  margin-top: var(--gap-part);
+}
+.g-item {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: var(--gap-3) var(--gap-6);
+  align-items: start;
+  padding-block: var(--gap-6);
+  border-top: 1px solid var(--line);
+}
+.g-item > * {
+  min-width: 0;
+}
+.g-name {
+  margin-block: var(--gap-2);
+  color: var(--muted);
+  font-size: var(--size-meta);
+}
+@media (width < 48rem) {
+  .g-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.g-form,
+.g-grid {
   display: grid;
   align-items: start;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--gap-5);
 }
-.g-clay {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: center;
-  gap: var(--gap-6);
-}
-.g-accents {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: var(--gap-5);
-}
-.g-accents > * {
+.g-grid > * {
   display: grid;
   align-content: start;
   gap: var(--gap-4);
   justify-items: start;
 }
-.g-accents h3 {
-  font-size: var(--size-h2);
+.g-named {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 9rem), 1fr));
+  gap: var(--gap-5) var(--gap-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.g-named > li {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: var(--gap-2);
+  color: var(--muted);
+  font-size: var(--size-meta);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.g-swatch {
+  width: 100%;
+  height: var(--control-lg);
+  border: 1px solid var(--line);
+  border-radius: var(--round-control);
+}
+.g-type > * {
+  margin: 0 0 var(--gap-4);
+}
+.g-still {
+  position: relative;
+  border-block: 1px solid var(--line);
+}
+.g-docs {
+  max-width: var(--measure);
+}
+.g-docs table {
+  border-collapse: collapse;
+}
+.g-callout {
+  display: grid;
+}
+.g-callout > p {
+  margin: 0;
+}
+.g-docs .fd-steps {
+  counter-reset: step;
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: var(--gap-6);
+  margin-inline-start: var(--gap-4);
+}
+.g-docs .fd-step {
+  position: relative;
+  counter-increment: step;
+}
+.g-docs .fd-step::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--gap-6) - var(--gap-4));
+  display: grid;
+  place-items: center;
+  width: var(--gap-6);
+  height: var(--gap-6);
 }
