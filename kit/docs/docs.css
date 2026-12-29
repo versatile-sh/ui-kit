@@ -119,6 +119,9 @@
 #toc-title svg {
   display: none;
 }
+:is(#nd-toc, [data-toc-popover]) a {
+  margin: 0;
+}
 #nd-toc a {
   color: var(--muted);
   font-size: var(--size-meta);
@@ -417,12 +420,12 @@
 .prose [style*='--callout-color'] > [role='none'] {
   display: none;
 }
-.prose [data-card] {
+.prose [data-card]:not(:is(h1, h2, h3, h4) > a) {
   border-radius: var(--round-card);
   background: var(--card);
   box-shadow: none;
 }
-.prose [data-card]:hover {
+.prose [data-card]:not(:is(h1, h2, h3, h4) > a):hover {
   border-color: var(--line-strong);
   background: var(--card);
 }
