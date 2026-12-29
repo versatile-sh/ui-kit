@@ -12,7 +12,17 @@ const FOREIGN =
   /^--(fd-|anchor-width|available-height|transform-origin|segmented-control-|active-tab-|callout-color)/
 
 /** Style classes that no part writes: they are there for the pages of a site. */
-const FOR_PAGES = ['k-brand', 'k-code', 'k-doc-clay', 'k-hero-title', 'k-page', 'k-site']
+const FOR_PAGES = [
+  'k-brand',
+  'k-code',
+  'k-doc-clay',
+  'k-hero-title',
+  'k-link',
+  'k-page',
+  'k-row',
+  'k-rows',
+  'k-site',
+]
 
 /** Classes a part writes only as a handle for a site or another part, with no rule of their own. */
 const HANDLES: string[] = []

@@ -304,6 +304,29 @@ async function arriving() {
   )
 }
 
+async function rows() {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 900 } })
+  await page.goto(url, { waitUntil: 'networkidle' })
+  const row = page.locator('a.k-row').first()
+  await row.scrollIntoViewIfNeeded()
+  const look = () =>
+    row.evaluate((node) => {
+      const { height } = node.getBoundingClientRect()
+      const line = getComputedStyle(node.querySelector('b')!).textDecorationLine
+      return `${line} ${getComputedStyle(node.querySelector('svg')!).translate} ${height}`
+    })
+  const still = await look()
+  await row.hover()
+  await page.waitForTimeout(250)
+  const pointed = await look()
+  say(
+    'a row: its title and its arrow answer the pointer, and nothing around them moves',
+    still.replace('none none', 'underline 3px') === pointed,
+    `${still}, then ${pointed}`,
+  )
+  await page.close()
+}
+
 async function phone() {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -358,7 +381,7 @@ async function phone() {
 }
 
 await Promise.all(
-  [desktop(), phone(), edges(), arriving()].map((run) =>
+  [desktop(), phone(), edges(), arriving(), rows()].map((run) =>
     run.catch((error: unknown) =>
       say('ran to its end', false, String(error).split('\n').slice(0, 3).join(' ')),
     ),

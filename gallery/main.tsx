@@ -80,7 +80,8 @@ const colours = [
   'code-text',
 ]
 
-const sizes = ['hero', 'page', 'h2', 'h3', 'lead', 'body', 'small', 'meta']
+const titles = ['hero', 'page', 'h2', 'doc', 'h3', 'menu', 'brand', 'h4']
+const sizes = [...titles, 'lead', 'body', 'small', 'meta']
 
 const ways = [
   { href: '#buttons', label: 'Docs' },
@@ -325,10 +326,8 @@ function Gallery() {
               <div
                 style={{
                   fontSize: `var(--size-${size})`,
-                  fontFamily: ['hero', 'page', 'h2', 'h3'].includes(size)
-                    ? 'var(--face-title)'
-                    : 'var(--face-text)',
-                  fontWeight: ['hero', 'page', 'h2', 'h3'].includes(size) ? 300 : 400,
+                  fontFamily: titles.includes(size) ? 'var(--face-title)' : 'var(--face-text)',
+                  fontWeight: titles.includes(size) ? 300 : 400,
                   color: 'var(--fg)',
                 }}
               >
@@ -529,6 +528,30 @@ function Gallery() {
             <Fold title="Where do the numbers come from?" name="faq">
               <p>From public repositories, with the command to run each one again.</p>
             </Fold>
+          </Item>
+          <Item name="k-rows, k-row">
+            <ul className="k-rows">
+              {ways.slice(0, 3).map(({ href, label }) => (
+                <li key={label}>
+                  <a className="k-row" href={href}>
+                    <span>
+                      <b>{label}</b>
+                      <small>What the reader finds behind this line, in one sentence.</small>
+                    </span>
+                    <Icon name="arrow-right" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Item>
+          <Item name="k-link">
+            <p>
+              A link in the middle of a sentence is{' '}
+              <a className="k-link" href="#parts">
+                underlined in the accent
+              </a>
+              .
+            </p>
           </Item>
           <Item name="NotFound">
             <NotFound

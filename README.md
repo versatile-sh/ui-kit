@@ -58,6 +58,9 @@ Never edit the copy. A change goes here and is synced again. What only one site 
 | `kit/slider`    | `Slider`                                                                                              |
 | `kit/docs/*`    | `DocsMenu` `SearchButton` `SearchGate` `codeTheme`                                                    |
 
+Some looks are only a class: `k-site` around a page keeps the footer at the bottom of a short one, `k-wide` and
+`k-page` are the two widths, `k-rows` with `k-row` is a list that leads somewhere, `k-link` is a link in a sentence.
+
 A page pays for what it shows. Fields, switches, sliders and segments are native, 0.5 to 2 kB each beside the icons.
 The select and the slider bring their own style sheets with them; every other look is in `styles/index.css`.
 `Dialog`, `Menu`, `Tip` and the menu of the phone fetch UI SDK when somebody reaches for them, by pointer or by
@@ -74,7 +77,8 @@ from there before writing a component.
 - The accent marks and does not colour. As text on white it is `--accent-ink`. Green, yellow and red are results:
   `--good` is the fill, `--good-ink` the words on it, `--good-mark` a bar, a dot or a line. `--wait` and `--bad`
   have the same three.
-- Three round corners and one small one: `--round-card`, `--round-control`, `--round-mark`, `--round-key`.
+- Three round corners and one small one: `--round-window` over the page, `--round-card`, `--round-control`,
+  `--round-item` inside a list, `--round-mark`, `--round-key`. A small box keeps the shape and takes less of it.
 - Colour, type size and corner come from `kit/styles/tokens.css` and from nowhere else.
 - Motion answers a touch, 0.12 to 0.3 s, transform and opacity. Everything works with reduced motion and without
   a script.
