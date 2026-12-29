@@ -3,6 +3,7 @@ import { act, useState } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
   Button,
+  Command,
   CopyButton,
   Fold,
   Lines,
@@ -457,6 +458,14 @@ describe('Tip', () => {
     expect(button.getAttribute('aria-describedby')).toBe(tip.id)
     await move('pointerout')
     expect(button.hasAttribute('aria-describedby')).toBe(false)
+  })
+})
+
+describe('Command', () => {
+  test('may break after a slash and keeps the text whole', async () => {
+    await render(<Command text="curl -fsSL https://go.dev/install | sh" />)
+    expect(get('code').textContent).toBe('curl -fsSL https://go.dev/install | sh')
+    expect(get('code').innerHTML).toBe('curl -fsSL https://go.dev/<wbr>install | sh')
   })
 })
 

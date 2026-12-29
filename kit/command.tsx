@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { RoundButton } from './button'
 import { Icon } from './icon'
 
@@ -35,6 +35,15 @@ export function CopyButton({ text, label, done }: { text: string; label: string;
   )
 }
 
+/** A command that may only break at a space or after a slash, never inside a word. */
+const breakable = (text: string) =>
+  text.split(/(?<=[^/]\/)(?=[^/])/).map((part, index) => (
+    <Fragment key={index}>
+      {index > 0 && <wbr />}
+      {part}
+    </Fragment>
+  ))
+
 /** One command to run, with a prompt that is not part of its text and a button that copies it. A long text to copy, such as a prompt for an agent, stands behind the short words of `shown`. */
 export const Command = ({
   text,
@@ -48,7 +57,7 @@ export const Command = ({
   copied?: string
 }) => (
   <div className="k-command">
-    <code data-prompt={shown ? 'none' : undefined}>{shown ?? text}</code>
+    <code data-prompt={shown ? 'none' : undefined}>{shown ?? breakable(text)}</code>
     <CopyButton text={text} label={copy} done={copied} />
   </div>
 )
