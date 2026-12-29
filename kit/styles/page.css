@@ -17,6 +17,7 @@
   color: var(--fg-soft);
   font-size: var(--size-lead);
   line-height: 1.5;
+  text-wrap: balance;
 }
 .k-head {
   display: grid;

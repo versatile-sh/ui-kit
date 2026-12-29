@@ -3,20 +3,37 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, relative } from 'node:path'
 import { DRAWINGS, type Drawing } from '../kit/drawings'
 
-/** What a site says about its copy of the kit, in `kit.json` beside its package.json. */
+/** What a site says about its copy of the kit, in `kit.config.json` beside its package.json. */
 type Site = { to: string; bundler: 'vite' | 'next'; docs?: boolean; clay?: string[]; icons?: Drawing[] }
 
 /** The drawings that the parts of the kit show by themselves. */
-const OWN: Drawing[] = ['arrow-right', 'caret-down', 'check', 'copy', 'github-logo', 'list', 'moon', 'sidebar-simple', 'sun', 'x']
+const OWN: Drawing[] = [
+  'arrow-right',
+  'caret-down',
+  'check',
+  'copy',
+  'github-logo',
+  'list',
+  'moon',
+  'sidebar-simple',
+  'sun',
+  'x',
+]
 
 const root = join(import.meta.dir, '..')
 const site = process.argv[2]
-if (!site || !existsSync(join(site, 'kit.json'))) {
-  console.error('usage: bun bin/sync.ts <folder of a site that has a kit.json>')
+if (!site || !existsSync(join(site, 'kit.config.json'))) {
+  console.error('usage: bun bin/sync.ts <folder of a site that has a kit.config.json>')
   process.exit(1)
 }
 
-const { to, bundler, docs = false, clay = [], icons = [] }: Site = JSON.parse(readFileSync(join(site, 'kit.json'), 'utf8'))
+const {
+  to,
+  bundler,
+  docs = false,
+  clay = [],
+  icons = [],
+}: Site = JSON.parse(readFileSync(join(site, 'kit.config.json'), 'utf8'))
 const target = join(site, to)
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string }
 
@@ -26,7 +43,8 @@ const filesIn = (folder: string): string[] =>
     .map((entry) => relative(folder, join(entry.parentPath, entry.name)))
     .sort()
 
-const hash = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16)
+const hash = (file: string): string =>
+  createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16)
 
 /** The width and height of a WebP file with transparency, read from its header. */
 function sizeOf(file: string): { width: number; height: number } {
@@ -36,6 +54,18 @@ function sizeOf(file: string): { width: number; height: number } {
 }
 
 const nameOf = (piece: string): string => piece.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())
+
+const drawn = [...new Set([...OWN, ...icons])].sort()
+const unknown = [
+  ...drawn.filter((name) => !(name in DRAWINGS)).map((name) => `drawing ${name} (add it in bin/icons.ts)`),
+  ...clay
+    .filter((piece) => !existsSync(join(root, 'clay', `${piece}.webp`)))
+    .map((piece) => `clay piece ${piece}`),
+]
+if (unknown.length > 0) {
+  console.error(`the kit has no ${unknown.join(', ')}`)
+  process.exit(1)
+}
 
 const listed = join(target, 'kit.lock.json')
 if (existsSync(listed)) {
@@ -49,9 +79,6 @@ for (const file of filesIn(join(root, 'kit'))) {
   cpSync(join(root, 'kit', file), join(target, file))
 }
 
-const drawn = [...new Set([...OWN, ...icons])].sort()
-const unknown = drawn.filter((name) => !(name in DRAWINGS))
-if (unknown.length > 0) throw new Error(`the kit has no drawing named ${unknown.join(', ')}: add it in bin/icons.ts`)
 writeFileSync(
   join(target, 'drawings.ts'),
   [

@@ -50,4 +50,8 @@ writeFileSync(
   target,
   `/** Made by bin/phrase.ts of the kit, from Noto Sans: ${entries.join(', ')}. */\nexport const PHRASE = ${JSON.stringify(outlines, null, 2)} satisfies Record<string, { width: number; at: number; before: [number, string][]; after: [number, string][] }>\n`,
 )
-console.log(Object.entries(outlines).map(([key, { width }]) => `${key}: ${width}`).join('  '))
+console.log(
+  Object.entries(outlines)
+    .map(([key, { width }]) => `${key}: ${width}`)
+    .join('  '),
+)
