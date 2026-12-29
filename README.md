@@ -47,7 +47,7 @@ Never edit the copy. A change goes here and is synced again. What only one site 
 | --------------- | ----------------------------------------------------------------------------------------------------- |
 | `kit`           | `SiteHeader` `SiteFooter` `Phrase` `Family` `PageHead` `Part` `Card` `Facts` `Fold`                   |
 | `kit`           | `Button` `RoundButton` `Command` `CopyButton` `ThemeSwitch` `LanguageSwitch` `KitLink` `LinkProvider` |
-| `kit`           | `Badge` `Marked` `Underlined` `FirstWords` `Wordmark` `Clay` `Icon` `playOnce` `cx` `vars`            |
+| `kit`           | `Badge` `Lines` `Marked` `Underlined` `FirstWords` `Wordmark` `Clay` `Icon` `playOnce` `cx` `vars`    |
 | `kit/form`      | `TextField` `TextArea` `Select` `Switch` `Check`                                                      |
 | `kit/popups`    | `Dialog` `Menu` `Tip`                                                                                 |
 | `kit/segmented` | `Segmented` `Panes`                                                                                   |

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { cx } from './cx'
+import { cx, vars } from './cx'
 import { VERSATILE } from './wordmark'
 
 const STROKE = 'M4 11C80 3 210 0 314 4C319 5 320 13 315 15C215 10 95 13 7 20C1 20 0 12 4 11Z'
@@ -11,6 +11,15 @@ export const Underlined = ({ children }: { children: ReactNode }) => (
     <svg viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path d={STROKE} />
     </svg>
+  </span>
+)
+
+/** The lines of a title, each one on a row of its own; `stroke` draws the accent under the last. In the first title of a page the letters shrink on a phone before a line breaks. */
+export const Lines = ({ of, stroke }: { of: readonly string[]; stroke?: boolean }) => (
+  <span className="k-lines" style={vars({ '--longest': Math.max(...of.map((line) => line.length)) })}>
+    {of.map((line, index) => (
+      <span key={line}>{stroke && index === of.length - 1 ? <Underlined>{line}</Underlined> : line} </span>
+    ))}
   </span>
 )
 

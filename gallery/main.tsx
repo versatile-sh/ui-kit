@@ -14,6 +14,7 @@ import {
   Fold,
   Icon,
   LanguageSwitch,
+  Lines,
   Marked,
   PageHead,
   Part,
@@ -391,6 +392,11 @@ function Gallery() {
           <Item name="Marked, Underlined">
             <h3 style={{ fontSize: 'var(--size-h2)' }}>
               One <Marked>clay</Marked>, <Underlined>any shape</Underlined>
+            </h3>
+          </Item>
+          <Item name="Lines">
+            <h3 style={{ fontSize: 'var(--size-h2)' }}>
+              <Lines of={['Soft pieces.', 'Hard numbers.']} stroke />
             </h3>
           </Item>
           <Item name="Wordmark">

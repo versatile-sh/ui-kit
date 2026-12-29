@@ -1,3 +1,10 @@
+.k-lines,
+.k-lines > span {
+  display: block;
+}
+.k-hero-title > .k-lines {
+  font-size: min(1em, max(1.75rem, (100vw - 2 * var(--side)) / (var(--longest) * 0.51)));
+}
 .k-underlined {
   position: relative;
   display: inline-block;

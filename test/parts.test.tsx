@@ -5,6 +5,7 @@ import {
   Button,
   CopyButton,
   Fold,
+  Lines,
   LinkProvider,
   RoundButton,
   SiteHeader,
@@ -49,6 +50,18 @@ describe('Button', () => {
     await render(<RoundButton icon="x" label="Close" />)
     expect(nameOf(get('button'))).toBe('Close')
     expect(get('svg').getAttribute('aria-hidden')).toBe('true')
+  })
+})
+
+describe('Lines', () => {
+  test('reads as one sentence and draws the stroke under the last line only', async () => {
+    await render(
+      <h1>
+        <Lines of={['Run anywhere.', 'Be versatile.']} stroke />
+      </h1>,
+    )
+    expect(get('h1').textContent?.trim()).toBe('Run anywhere. Be versatile.')
+    expect(all('.k-underlined').map((mark) => mark.textContent)).toEqual(['Be versatile.'])
   })
 })
 
