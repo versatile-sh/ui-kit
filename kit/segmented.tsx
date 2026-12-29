@@ -43,7 +43,12 @@ export function Segmented<Value extends string>({
             value={choice.value}
             checked={choice.value === value}
             disabled={choice.disabled}
-            onChange={() => onChange(choice.value)}
+            onChange={({ target }) => {
+              const from = choices.findIndex((one) => one.value === value)
+              const row = target.closest<HTMLElement>('.k-segmented')
+              if (row) row.dataset['way'] = choices.indexOf(choice) > from ? 'on' : 'back'
+              onChange(choice.value)
+            }}
           />
           {choice.label}
         </label>
