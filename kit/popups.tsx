@@ -2,7 +2,6 @@
 
 import {
   cloneElement,
-  useEffect,
   useId,
   useState,
   type FocusEvent,
@@ -149,6 +148,14 @@ export type Side = 'top' | 'bottom' | 'left' | 'right'
 
 const REST = 400
 
+let resting: ReturnType<typeof setTimeout> | undefined
+
+/** Waits until the pointer has rested on a control. It rests on one at a time, so one timer serves every tip of the page. */
+const rest = (then?: () => void) => {
+  clearTimeout(resting)
+  resting = then && setTimeout(then, REST)
+}
+
 /** A few words about a control, shown when the pointer rests on it or the keyboard reaches it. */
 export function Tip({
   words,
@@ -160,21 +167,16 @@ export function Tip({
   children: ReactElement
 }) {
   const id = useId()
-  const [under, setUnder] = useState<HTMLElement>()
   const [anchor, setAnchor] = useState<HTMLElement>()
   const [open, setOpen] = useState(false)
+  const show = (at: HTMLElement) => {
+    setAnchor(at)
+    setOpen(true)
+  }
   const hide = () => {
-    setUnder(undefined)
+    rest()
     setOpen(false)
   }
-  useEffect(() => {
-    if (!under) return undefined
-    const wait = setTimeout(() => {
-      setAnchor(under)
-      setOpen(true)
-    }, REST)
-    return () => clearTimeout(wait)
-  }, [under])
   return (
     <>
       {extend(children, (props) => {
@@ -183,14 +185,12 @@ export function Tip({
           title: '',
           'aria-describedby': open ? id : props['aria-describedby'],
           onPointerEnter: both(ready.onPointerEnter, ({ currentTarget, pointerType }) => {
-            if (pointerType !== 'touch') setUnder(currentTarget)
+            if (pointerType !== 'touch') rest(() => show(currentTarget))
           }),
           onPointerLeave: both(props.onPointerLeave, hide),
           onPointerDown: both(props.onPointerDown, hide),
           onFocus: both(ready.onFocus, ({ currentTarget, target }) => {
-            if (!target.matches(':focus-visible')) return
-            setAnchor(currentTarget)
-            setOpen(true)
+            if (target.matches(':focus-visible')) show(currentTarget)
           }),
           onBlur: both(props.onBlur, hide),
         }

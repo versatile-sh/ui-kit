@@ -25,13 +25,16 @@ export default function HeaderSheet({
   words: { menu: string; close: string }
   children?: ReactNode
 }) {
-  useEffect(() => {
-    if (!open) return undefined
-    const wide = matchMedia(`(width >= ${until})`)
-    const shut = () => wide.matches && onOpenChange(false)
-    wide.addEventListener('change', shut)
-    return () => wide.removeEventListener('change', shut)
-  }, [open, onOpenChange, until])
+  useEffect(
+    function shutOnAWideWindow() {
+      if (!open) return undefined
+      const wide = matchMedia(`(width >= ${until})`)
+      const shut = () => wide.matches && onOpenChange(false)
+      wide.addEventListener('change', shut)
+      return () => wide.removeEventListener('change', shut)
+    },
+    [open, onOpenChange, until],
+  )
   return (
     <Dialog open={open} onOpenChange={(next: boolean) => onOpenChange(next)}>
       <DialogBackdrop className="k-veil" />

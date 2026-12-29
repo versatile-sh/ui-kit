@@ -22,9 +22,12 @@ export default function MenuList({
   align: 'start' | 'center' | 'end'
 }) {
   const [menu] = useState(() => createMenuController())
-  useEffect(() => {
-    void (open ? menu.open(asked) : menu.close())
-  }, [menu, open, asked])
+  useEffect(
+    function openWithFocus() {
+      void (open ? menu.open(asked) : menu.close())
+    },
+    [menu, open, asked],
+  )
   return (
     <Menu
       controller={menu}

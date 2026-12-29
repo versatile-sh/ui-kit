@@ -52,6 +52,13 @@ describe('rules that only a real browser shows', () => {
     expect(sheet('base')).toContain('-webkit-tap-highlight-color: transparent;')
   })
 
+  test('an effect says by its name what outside React it follows', () => {
+    const unnamed = filesOf(/\.tsx?$/).flatMap(({ file, text }) =>
+      [...text.matchAll(/\buse(?:Layout|Insertion)?Effect\((?!\s*function \w+)/g)].map(() => file),
+    )
+    expect(unnamed).toEqual([])
+  })
+
   test('a swipe that starts on a slider still scrolls the page', () => {
     expect(sheet('slider')).toContain('touch-action: pan-y;')
   })

@@ -46,15 +46,18 @@ export function Later<Props extends { open: boolean }>({
 }) {
   const [Part, setPart] = useState<ComponentType<Props>>()
   const giveUp = useEffectEvent(lost)
-  useEffect(() => {
-    if (!part.open || Part) return
-    load().then(
-      (file) => {
-        markPolicy()
-        setPart(() => file.default)
-      },
-      () => giveUp(),
-    )
-  }, [load, part.open, Part])
+  useEffect(
+    function fetchWhenOpen() {
+      if (!part.open || Part) return
+      load().then(
+        (file) => {
+          markPolicy()
+          setPart(() => file.default)
+        },
+        () => giveUp(),
+      )
+    },
+    [load, part.open, Part],
+  )
   return Part ? createElement(Part, part as Props & Attributes) : null
 }
