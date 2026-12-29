@@ -49,7 +49,7 @@ Never edit the copy. A change goes here and is synced again. What only one site 
 | --------------- | ----------------------------------------------------------------------------------------------------- |
 | `kit`           | `SiteHeader` `SiteFooter` `Phrase` `Family` `SkipLink` `NotFound`                                     |
 | `kit`           | `PageHead` `Part` `Card` `Facts` `Fold`                                                               |
-| `kit`           | `Button` `RoundButton` `Command` `CopyButton` `useCopy` `KitLink` `LinkProvider`                      |
+| `kit`           | `Button` `RoundButton` `Command` `Output` `CopyButton` `useCopy` `KitLink` `LinkProvider`             |
 | `kit`           | `ThemeSwitch` `switchTheme` `useDark` `themeScript` `LanguageSwitch`                                  |
 | `kit`           | `Badge` `Lines` `Marked` `Underlined` `FirstWords` `Wordmark` `Clay` `Icon` `playOnce` `cx` `vars`    |
 | `kit/form`      | `TextField` `TextArea` `Select` `Switch` `Check`                                                      |

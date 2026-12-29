@@ -17,6 +17,7 @@ import {
   Lines,
   Marked,
   NotFound,
+  Output,
   PageHead,
   Part,
   RoundButton,
@@ -405,6 +406,17 @@ function Gallery() {
               shown="Copy the prompt for your agent"
               copy="Copy"
               copied="Copied"
+            />
+          </Item>
+          <Item name="Output">
+            <Output
+              command="vtc compare"
+              lines={[
+                { text: 'SAME  412 tests, same names, same results', tone: 'good' },
+                { text: 'DIFF  1 test ran in one side only', tone: 'bad' },
+                '      TestPlanKeepsTheOrderOfShardsWhenOneOfThemIsEmpty',
+              ]}
+              exit={1}
             />
           </Item>
           <Item name="CopyButton">

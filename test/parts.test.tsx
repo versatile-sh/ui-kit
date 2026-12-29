@@ -11,6 +11,7 @@ import {
   Lines,
   LinkProvider,
   NotFound,
+  Output,
   RoundButton,
   SiteHeader,
   SkipLink,
@@ -575,6 +576,27 @@ describe('Command', () => {
     await render(<Command text="curl -fsSL https://go.dev/install | sh" copy="Copy" copied="Copied" />)
     expect(get('code').textContent).toBe('curl -fsSL https://go.dev/install | sh')
     expect(get('code').innerHTML).toBe('curl -fsSL https://go.dev/<wbr>install | sh')
+  })
+})
+
+describe('Output', () => {
+  test('keeps the lines of what was printed, with what was typed and how it ended', async () => {
+    await render(
+      <Output
+        command="vtc compare"
+        lines={['12 shards', { text: 'DIFF one test', tone: 'bad' }]}
+        exit={1}
+        aria-label="A run"
+      />,
+    )
+    const block = get('pre[lang=en][aria-label="A run"]')
+    expect(block.textContent).toBe('$ vtc compare\n12 shards\nDIFF one test\nexit 1')
+    expect(all('[data-tone]').map((line) => line.dataset['tone'])).toEqual(['quiet', 'bad', 'quiet'])
+  })
+
+  test('takes the text as it was printed', async () => {
+    await render(<Output lines={'$ shinsoku ls\n  web#build'} />)
+    expect(get('pre').textContent).toBe('$ shinsoku ls\n  web#build')
   })
 })
 
