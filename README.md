@@ -47,7 +47,8 @@ Never edit the copy. A change goes here and is synced again. What only one site 
 
 | From            | Parts                                                                                                 |
 | --------------- | ----------------------------------------------------------------------------------------------------- |
-| `kit`           | `SiteHeader` `SiteFooter` `Phrase` `Family` `PageHead` `Part` `Card` `Facts` `Fold`                   |
+| `kit`           | `SiteHeader` `SiteFooter` `Phrase` `Family` `SkipLink` `NotFound`                                     |
+| `kit`           | `PageHead` `Part` `Card` `Facts` `Fold`                                                               |
 | `kit`           | `Button` `RoundButton` `Command` `CopyButton` `useCopy` `KitLink` `LinkProvider`                      |
 | `kit`           | `ThemeSwitch` `switchTheme` `useDark` `themeScript` `LanguageSwitch`                                  |
 | `kit`           | `Badge` `Lines` `Marked` `Underlined` `FirstWords` `Wordmark` `Clay` `Icon` `playOnce` `cx` `vars`    |

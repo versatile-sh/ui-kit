@@ -252,12 +252,24 @@ async function edges() {
   }
 }
 
-async function copying() {
+/** What happens first on a page: the keyboard skips the header, and a command is copied. */
+async function arriving() {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   const page = await context.newPage()
   page.setDefaultTimeout(6000)
   await page.goto(url, { waitUntil: 'networkidle' })
+  await page.keyboard.press('Tab')
+  const skip = page.locator('.k-skip')
+  const shown = await skip.evaluate(
+    (node) => node === document.activeElement && node.getBoundingClientRect().top >= 0,
+  )
+  await page.keyboard.press('Enter')
+  say(
+    'the first Tab shows the way past the header',
+    shown && (await page.locator('#main').evaluate((node) => node === document.activeElement)),
+  )
+
   const copy = page.getByRole('button', { name: 'Copy the name' })
   await copy.click()
   await page.waitForTimeout(100)
@@ -332,7 +344,7 @@ async function phone() {
 }
 
 await Promise.all(
-  [desktop(), phone(), edges(), copying()].map((run) =>
+  [desktop(), phone(), edges(), arriving()].map((run) =>
     run.catch((error: unknown) =>
       say('ran to its end', false, String(error).split('\n').slice(0, 3).join(' ')),
     ),

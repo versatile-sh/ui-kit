@@ -16,11 +16,13 @@ import {
   LanguageSwitch,
   Lines,
   Marked,
+  NotFound,
   PageHead,
   Part,
   RoundButton,
   SiteFooter,
   SiteHeader,
+  SkipLink,
   ThemeSwitch,
   Underlined,
   Wordmark,
@@ -233,7 +235,8 @@ function Gallery() {
     document.documentElement.dataset['product'] = value
   }
   return (
-    <>
+    <div className="k-site">
+      <SkipLink label="Skip to content" />
       <SiteHeader
         brand={
           <a className="k-brand" href="#top">
@@ -256,7 +259,7 @@ function Gallery() {
         code="https://github.com/versatile-sh"
         action={{ href: '#start', label: 'Install' }}
       />
-      <main className="k-wide" id="top">
+      <main className="k-wide" id="main">
         <div className="g-hero">
           <Clay piece={piece('platypus')} size="clamp(9rem, 18vw, 15rem)" first arrives />
           <FirstWords>go toolchain</FirstWords>
@@ -513,6 +516,17 @@ function Gallery() {
               <p>From public repositories, with the command to run each one again.</p>
             </Fold>
           </Item>
+          <Item name="NotFound">
+            <NotFound
+              piece={piece('unplugged')}
+              title="Page not found"
+              say="The address may have changed."
+              action={{ href: '#page', label: 'Back to the docs' }}
+            />
+          </Item>
+          <Item name="SkipLink">
+            <p>Press Tab on a page that has just opened: it is the first thing the keyboard reaches.</p>
+          </Item>
           <Item name="Family">
             <Family
               lang="en"
@@ -598,7 +612,7 @@ function Gallery() {
         ]}
         outline={PHRASE.vxc}
       />
-    </>
+    </div>
   )
 }
 

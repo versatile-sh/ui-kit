@@ -10,8 +10,10 @@ import {
   LanguageSwitch,
   Lines,
   LinkProvider,
+  NotFound,
   RoundButton,
   SiteHeader,
+  SkipLink,
   ThemeSwitch,
   type LinkProps,
 } from '../kit'
@@ -497,6 +499,50 @@ describe('Tip', () => {
     expect(button.getAttribute('aria-describedby')).toBe(tip.id)
     await move('pointerout')
     expect(button.hasAttribute('aria-describedby')).toBe(false)
+  })
+})
+
+describe('SkipLink', () => {
+  const skip = async () => {
+    await click(get('.k-skip'))
+    return document.activeElement?.id
+  }
+
+  test('moves the focus to the page, or to the text of the docs', async () => {
+    await render(
+      <>
+        <SkipLink label="Skip to content" />
+        <header>
+          <a href="/">vxc</a>
+        </header>
+        <main id="main">Page</main>
+      </>,
+    )
+    expect(await skip()).toBe('main')
+    document.body.replaceChildren()
+    await render(
+      <>
+        <SkipLink label="Skip to content" />
+        <article id="nd-page">Docs</article>
+      </>,
+    )
+    expect(await skip()).toBe('nd-page')
+  })
+})
+
+describe('NotFound', () => {
+  test('says what happened and gives one way on', async () => {
+    await render(
+      <NotFound
+        piece={{ src: '/unplugged.webp', width: 440, height: 440 }}
+        title="Page not found"
+        say="The address may have changed."
+        action={{ href: '/docs', label: 'Back to the docs' }}
+      />,
+    )
+    expect(get('h1').textContent).toBe('Page not found')
+    expect(all('a').map((way) => way.getAttribute('href'))).toEqual(['/docs'])
+    expect(all('footer')).toHaveLength(0)
   })
 })
 

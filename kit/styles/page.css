@@ -3,6 +3,25 @@
     color: var(--fg);
   }
 }
+.k-site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.k-site > main {
+  flex: 1;
+}
+.k-lost {
+  display: grid;
+  justify-items: center;
+  padding-top: clamp(2.5rem, 9vh, 6rem);
+}
+.k-lost > .k-head {
+  padding-top: var(--gap-6);
+}
+.k-lost .k-button {
+  margin-top: var(--gap-3);
+}
 .k-page,
 .k-wide {
   width: min(100% - 2 * var(--side), var(--frame));
