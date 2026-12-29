@@ -1,5 +1,6 @@
 .k-button,
 .k-round {
+  position: relative;
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -49,8 +50,18 @@
 :is(.k-button:not([data-kind='main']), .k-round):hover {
   background: var(--wash);
 }
-:is(.k-button:not([data-kind='main']), .k-round):active {
+:is(.k-button, .k-round, .k-nav-link)::after {
+  content: '';
+  position: absolute;
+  inset: -1px -1px calc(-1px - var(--lift, 0px));
+  border-radius: inherit;
+  transition: inherit;
+}
+:is(.k-button:not([data-kind='main']), .k-round, .k-nav-link):active {
   scale: 0.97;
+}
+:is(.k-button:not([data-kind='main']), .k-round, .k-nav-link):active::after {
+  scale: calc(1 / 0.97);
 }
 .k-button[data-kind='quiet'],
 .k-round[data-kind='quiet'] {
@@ -58,22 +69,25 @@
 }
 .k-button[data-kind='main'] {
   --lift: 4px;
+  --sunk: 0px;
   border-color: var(--fg);
   background: var(--fg);
-  box-shadow: 0 var(--lift) 0 var(--accent-stroke);
+  box-shadow: 0 calc(var(--lift) - var(--sunk)) 0 var(--accent-stroke);
   color: var(--card);
   font-weight: 600;
+  translate: 0 var(--sunk);
   transition:
     translate var(--press) var(--settle),
     box-shadow var(--press) var(--settle);
 }
+.k-button[data-kind='main']::after {
+  translate: 0 calc(-1 * var(--sunk));
+}
 .k-button[data-kind='main']:hover {
-  translate: 0 2px;
-  box-shadow: 0 2px 0 var(--accent-stroke);
+  --sunk: 2px;
 }
 .k-button[data-kind='main']:active {
-  translate: 0 var(--lift);
-  box-shadow: 0 0 0 var(--accent-stroke);
+  --sunk: var(--lift);
 }
 .k-button[data-kind='main'] > .k-icon:last-child {
   transition: translate var(--press) var(--settle);
@@ -313,9 +327,6 @@ button.k-input {
   .k-segment {
     height: 2.75rem;
   }
-  .k-round {
-    position: relative;
-  }
   :is(.k-round, .k-check, .k-switch, .k-theme)::after {
     content: '';
     position: absolute;
@@ -327,10 +338,6 @@ button.k-input {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.k-button, .k-round):is(:hover, :active) {
-    translate: none;
-    scale: none;
-  }
   .k-button,
   .k-round,
   .k-segmented::before,

@@ -183,6 +183,57 @@ async function desktop() {
   say('no errors in the console', errors.length === 0, [...new Set(errors)].slice(0, 4).join(' | '))
 }
 
+/** A hand that trembles just inside an edge: the button may not run away from it, and a slow press there arrives. */
+async function edges() {
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage()
+  page.setDefaultTimeout(6000)
+  await page.goto(url, { waitUntil: 'networkidle' })
+  const shown = page.locator('section[aria-labelledby=buttons]')
+  const controls = {
+    Save: shown.getByRole('button', { name: 'Save' }).first(),
+    'Read the docs': shown.getByRole('button', { name: 'Read the docs' }).first(),
+    Close: shown.getByRole('button', { name: 'Close' }).first(),
+    'A way of the header': page.locator('.k-nav-link').first(),
+  }
+  for (const [name, button] of Object.entries(controls)) {
+    await button.evaluate((node: HTMLElement) => {
+      node.scrollIntoView({ block: 'center' })
+      node.addEventListener('click', () => (node.dataset['clicked'] = 'yes'))
+    })
+    const { x, y, width, height } = (await button.boundingBox())!
+    const lip = name === 'Save' ? 4 : 0
+    const places = {
+      '1 px in at the top': [x + width / 2, y + 1],
+      '3 px in at the top': [x + width / 2, y + 3],
+      '1 px in at the foot': [x + width / 2, y + height + lip - 1],
+      '1 px in at the left': [x + 1, y + height / 2],
+      '1 px in at the right': [x + width - 1, y + height / 2],
+    } as const
+    for (const [place, [left, top]] of Object.entries(places)) {
+      await page.mouse.move(5, 5)
+      await page.waitForTimeout(250)
+      await button.evaluate((node: HTMLElement) => delete node.dataset['clicked'])
+      const along = place.endsWith('left') || place.endsWith('right') ? [0, 1] : [1, 0]
+      const under: boolean[] = []
+      for (let step = 0; step < 12; step++) {
+        await page.mouse.move(left + (step % 2) * along[0]!, top + (step % 2) * along[1]!)
+        await page.waitForTimeout(40)
+        under.push(await button.evaluate((node) => node.matches(':hover')))
+      }
+      const fled = under.filter((is) => !is).length
+      await page.mouse.down()
+      await page.waitForTimeout(200)
+      await page.mouse.up()
+      const clicked = (await button.getAttribute('data-clicked')) === 'yes'
+      say(
+        `${name}: ${place}`,
+        fled === 0 && clicked,
+        `away in ${fled} of 12 moves, the click ${clicked ? 'arrived' : 'was lost'}`,
+      )
+    }
+  }
+}
+
 async function phone() {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -227,7 +278,7 @@ async function phone() {
 }
 
 await Promise.all(
-  [desktop(), phone()].map((run) =>
+  [desktop(), phone(), edges()].map((run) =>
     run.catch((error: unknown) =>
       say('ran to its end', false, String(error).split('\n').slice(0, 3).join(' ')),
     ),

@@ -53,6 +53,7 @@
   overflow: clip visible;
 }
 .k-nav-link {
+  position: relative;
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -70,9 +71,6 @@
 }
 .k-nav-link:hover {
   background: var(--wash);
-}
-.k-nav-link:active {
-  scale: 0.97;
 }
 .k-nav-link[aria-current] {
   background: var(--accent);

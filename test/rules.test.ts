@@ -38,6 +38,15 @@ describe('rules that only a real browser shows', () => {
     expect(/\.k-tools \.k-button \{[^}]*white-space: nowrap;/.test(sheet('header'))).toBe(true)
   })
 
+  test('a button that moves keeps the area a pointer hits where it was', () => {
+    const controls = sheet('controls')
+    const [, pressed] = /:active \{\s*scale: ([\d.]+);/.exec(controls) ?? []
+    expect(controls).toContain(`:active::after {\n  scale: calc(1 / ${pressed});`)
+    expect(controls).toContain('  translate: 0 var(--sunk);')
+    expect(controls).toContain('::after {\n  translate: 0 calc(-1 * var(--sunk));')
+    expect(controls).toContain('inset: -1px -1px calc(-1px - var(--lift, 0px));')
+  })
+
   test('a swipe that starts on a slider still scrolls the page', () => {
     expect(sheet('controls')).toContain('touch-action: pan-y;')
   })

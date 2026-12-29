@@ -38,9 +38,6 @@
     overflow-wrap: anywhere;
   }
 }
-.k-copy {
-  position: relative;
-}
 .k-copy > .k-icon {
   transition:
     opacity var(--fade),
