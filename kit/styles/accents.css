@@ -6,7 +6,7 @@
   --accent-wash: light-dark(#f8fde6, #12160a);
   --accent-ink: light-dark(#4d6a00, #c6f432);
   --on-accent: #0e1116;
-  --ring: light-dark(#111113, var(--accent));
+  --ring: var(--fg);
 }
 :is([data-product='mitoshi']) {
   --accent: light-dark(#d9ccff, #b9a2ff);

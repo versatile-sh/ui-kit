@@ -45,8 +45,11 @@
 }
 
 #nd-sidebar {
-  align-items: stretch;
+  align-items: flex-end;
   border: 0;
+}
+#nd-sidebar > * {
+  width: var(--fd-sidebar-width);
 }
 #nd-sidebar [data-id$='viewport'] {
   padding: var(--gap-6) var(--gap-5) var(--gap-7) 0;
