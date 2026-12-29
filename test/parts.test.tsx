@@ -571,6 +571,29 @@ describe('ThemeSwitch', () => {
     expect(checked()).toBe('false')
   })
 
+  test('follows another switch, and a choice made in another tab', async () => {
+    new Function('addEventListener', themeScript)(window.addEventListener.bind(window))
+    await render(
+      <>
+        <ThemeSwitch label="Header" />
+        <ThemeSwitch label="Menu" />
+      </>,
+    )
+    const checked = () => all('[role=switch]').map((node) => node.getAttribute('aria-checked'))
+    await click(get('[aria-label=Header]'))
+    expect(checked()).toEqual(['true', 'true'])
+    await act(async () => {
+      localStorage.setItem('theme', 'light')
+      window.dispatchEvent(new Event('storage'))
+    })
+    expect(checked()).toEqual(['false', 'false'])
+  })
+
+  test('the server writes it off, whatever the reader chose', () => {
+    document.documentElement.classList.add('dark')
+    expect(renderToStaticMarkup(<ThemeSwitch label="Dark theme" />)).toContain('aria-checked="false"')
+  })
+
   test('the script of the head is light unless the reader chose dark', () => {
     const run = () => new Function(themeScript)()
     run()

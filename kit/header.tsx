@@ -6,25 +6,23 @@ import { cx, vars } from './cx'
 import { Icon } from './icon'
 import { KitLink } from './link'
 import { Later, reach } from './reach'
-import { isDark, switchTheme } from './theme'
+import { switchTheme } from './theme'
+import { useDark } from './use-dark'
 
 const loadSheet = () => import('./header-sheet')
 
 export type Way = { href: string; label: string; current?: boolean }
 
-const tell = (node: HTMLElement | null) => node?.setAttribute('aria-checked', String(isDark()))
-
 /** Turns the page between light and dark, with the sun and the moon side by side. Its label names the dark theme, which is on or off. */
 export const ThemeSwitch = ({ label }: { label: string }) => (
   <button
-    ref={tell}
     type="button"
     role="switch"
-    aria-checked="false"
+    aria-checked={useDark()}
     className="k-turner k-theme"
     aria-label={label}
     title={label}
-    onClick={({ currentTarget }) => switchTheme(currentTarget, () => tell(currentTarget))}
+    onClick={({ currentTarget }) => switchTheme(currentTarget)}
   >
     <span className="k-turner-thumb" aria-hidden="true" />
     <span>
