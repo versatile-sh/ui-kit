@@ -5,28 +5,20 @@ import { RoundButton } from './button'
 import { vars } from './cx'
 import type { Drawing } from './icon'
 import { KitLink } from './link'
+import { playOnce } from './play-once'
 import { VERSATILE } from './wordmark'
 
-/** Draws the phrase once, when it comes into view, and lets go of it, so that its edges stay sharp. */
+/** Draws the phrase once and then lets go of it, so that its edges stay sharp. */
 function draw(node: HTMLDivElement | null) {
-  if (!node || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+  const stop = playOnce(node)
+  if (!node || !stop) return undefined
   const rest = () => {
     const moving = node.getAnimations({ subtree: true }).some(({ playState }) => playState !== 'finished')
     if (!moving) delete node.dataset['state']
   }
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry?.isIntersecting) return
-      node.dataset['state'] = 'drawn'
-      observer.disconnect()
-    },
-    { threshold: 0.35 },
-  )
-  node.dataset['state'] = 'armed'
   node.addEventListener('animationend', rest)
-  observer.observe(node)
   return () => {
-    observer.disconnect()
+    stop()
     node.removeEventListener('animationend', rest)
   }
 }

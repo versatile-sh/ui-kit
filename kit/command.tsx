@@ -33,20 +33,20 @@ export function CopyButton({ text, label, done }: { text: string; label: string;
   )
 }
 
-/** One command to run, with a prompt that is not part of its text and a button that copies it. */
+/** One command to run, with a prompt that is not part of its text and a button that copies it. A long text to copy, such as a prompt for an agent, stands behind the short words of `shown`. */
 export const Command = ({
   text,
+  shown,
   copy = 'Copy',
   copied = 'Copied',
-  prompt = true,
 }: {
   text: string
+  shown?: string | undefined
   copy?: string
   copied?: string
-  prompt?: boolean
 }) => (
   <div className="k-command">
-    <code data-prompt={prompt ? undefined : 'none'}>{text}</code>
+    <code data-prompt={shown ? 'none' : undefined}>{shown ?? text}</code>
     <CopyButton text={text} label={copy} done={copied} />
   </div>
 )

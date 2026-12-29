@@ -30,6 +30,12 @@
 .k-command > code[data-prompt='none']::before {
   content: none;
 }
+@media (width < 35em) {
+  .k-command > code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 .k-copy {
   position: relative;
 }

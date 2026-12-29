@@ -300,3 +300,56 @@ button.k-input {
 .k-toggled > .k-field-label {
   cursor: pointer;
 }
+
+.k-slider {
+  display: grid;
+  min-width: 0;
+}
+.k-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap-4);
+}
+.k-slider-value {
+  color: var(--fg);
+  font: 400 1.25rem / 1.3 var(--face-title);
+  font-variant-numeric: tabular-nums;
+}
+.k-slider-control {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.k-slider-track {
+  position: relative;
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 0.25rem 0.25rem 0.25rem 0.125rem;
+  background: var(--wash-strong);
+}
+.k-slider-filled {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-stroke);
+}
+.k-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--field-edge);
+  border-radius: 0.875rem 0.875rem 0.875rem 0.25rem;
+  background: var(--raised);
+  cursor: grab;
+}
+.k-slider-thumb:active {
+  cursor: grabbing;
+}
+.k-slider-thumb:hover {
+  border-color: var(--fg);
+}
+.k-slider-thumb:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}

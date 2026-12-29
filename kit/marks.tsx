@@ -39,3 +39,10 @@ export const Wordmark = ({ className, decorative }: { className?: string; decora
     <path d={VERSATILE.join('')} />
   </svg>
 )
+
+/** "a versatile …", the words of the family above the first title of a site. The footer says them again. */
+export const FirstWords = ({ children }: { children: ReactNode }) => (
+  <p className="k-first-words">
+    a <Wordmark /> {children}
+  </p>
+)
