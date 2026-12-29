@@ -3,6 +3,7 @@ import {
   appendFileSync,
   existsSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   unlinkSync,
@@ -30,7 +31,7 @@ const read = (site: string, file: string) => readFileSync(join(site, 'kit', file
 
 describe('bin/sync.ts', () => {
   test('copies the kit with only the wanted icons and clay', () => {
-    const site = siteWith({ to: 'kit', bundler: 'vite', clay: ['gauge', 'platypus-hello'], icons: ['gear'] })
+    const site = siteWith({ to: 'kit', bundler: 'vite', clay: ['gauge', 'rolling-pin'], icons: ['gear'] })
     expect(sync(site).exitCode).toBe(0)
     expect(has(site, 'button.tsx')).toBe(true)
     expect(has(site, 'docs/search.tsx')).toBe(false)
@@ -38,7 +39,7 @@ describe('bin/sync.ts', () => {
     expect(read(site, 'drawings.ts')).not.toContain("'flask':")
     expect(has(site, 'clay/gauge.webp')).toBe(true)
     expect(has(site, 'clay/ball.webp')).toBe(false)
-    expect(read(site, 'clay-pieces.ts')).toContain('platypusHello: { src: platypusHello, width:')
+    expect(read(site, 'clay-pieces.ts')).toContain('rollingPin: { src: rollingPin, width:')
     expect(verify(site).exitCode).toBe(0)
   })
 
@@ -97,4 +98,9 @@ describe('verify.mjs', () => {
     expect(result.exitCode).toBe(1)
     expect(result.stderr.toString()).toContain(message)
   })
+})
+
+test('the kit has no picture of the platypus without his hat', () => {
+  const his = readdirSync(join(root, 'clay')).filter((file) => file.startsWith('platypus'))
+  expect(his.sort()).toEqual(['platypus-tiny.webp', 'platypus.webp'])
 })
