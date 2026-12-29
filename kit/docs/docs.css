@@ -10,9 +10,9 @@
     color: var(--fg);
   }
   #nd-page > :last-child > a:hover,
-  .prose [data-card]:not(:is(h1, h2, h3, h4) > a):hover {
-    border-color: var(--line-strong);
-    background: var(--card);
+  .prose a[data-card]:not(:is(h1, h2, h3, h4) > a):hover {
+    background: var(--sheet);
+    translate: 0 -2px;
   }
   .prose a:not([data-card], .k-button, .k-round, .k-segment):hover {
     text-decoration-color: currentColor;
@@ -104,8 +104,9 @@
   color: var(--fg);
 }
 :is(#nd-sidebar, #nd-sidebar-mobile) :is([aria-current='page'], [data-active='true']):not(.k-round) {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--pigment);
+  box-shadow: var(--chip);
+  color: var(--on-pigment);
 }
 :is(#nd-sidebar, #nd-sidebar-mobile) :is(a, button, div)::before {
   content: none;
@@ -116,8 +117,7 @@
 #nd-sidebar-mobile {
   inset-inline: 0 auto;
   border: 0;
-  border-inline-end: 1px solid var(--control-edge);
-  background: var(--raised);
+  background: var(--sheet);
   box-shadow: none;
   --fd-sidebar-drawer-offset: -100%;
 }
@@ -210,11 +210,15 @@
 #nd-page > :last-child > a {
   gap: var(--gap-1);
   padding: var(--gap-4) var(--gap-5);
-  border: 1px solid var(--line);
-  border-radius: var(--round-card);
-  background: var(--card);
+  border: 0;
+  border-radius: var(--round-loaf);
+  background: var(--sheet);
+  box-shadow: var(--up);
   color: var(--fg);
   font-size: var(--size-body);
+  transition:
+    translate 0.5s var(--spring),
+    scale 0.5s var(--spring);
 }
 #nd-page > :last-child > a > p {
   color: var(--muted);
@@ -316,16 +320,17 @@
 .prose figure.shiki,
 .prose div:has(> [role='tablist']):has(figure.shiki) {
   margin-block: var(--gap-5);
-  border: 1px solid var(--line);
-  border-radius: var(--round-card);
-  background: var(--card);
-  box-shadow: none;
+  border: 0;
+  border-radius: var(--round-loaf);
+  background: var(--sheet);
+  box-shadow: var(--up);
 }
 .prose [role='tabpanel'] figure.shiki {
   margin: 0;
   border: 0;
   border-radius: 0;
   background: none;
+  box-shadow: none;
 }
 .prose figure.shiki figcaption {
   height: auto;
@@ -347,14 +352,15 @@
 .prose figure.shiki button {
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: var(--round-control);
-  background: var(--card);
-  color: var(--muted);
+  border-radius: var(--round-ball);
+  background: var(--slab);
+  box-shadow: var(--chip);
+  color: var(--on-slab);
   backdrop-filter: none;
 }
 .prose figure.shiki button[data-checked] {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--pigment);
+  color: var(--on-pigment);
 }
 .prose [role='tablist'] {
   gap: var(--gap-1);
@@ -370,8 +376,9 @@
   font-weight: 400;
 }
 .prose [role='tab']:is([aria-selected='true'], [data-active]) {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--pigment);
+  box-shadow: var(--chip);
+  color: var(--on-pigment);
 }
 .prose [role='tab'] > .absolute {
   display: none;
@@ -380,9 +387,10 @@
 .prose div:has(> table) {
   margin-block: var(--gap-5);
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--round-card);
-  background: var(--card);
+  border: 0;
+  border-radius: var(--round-loaf);
+  background: var(--sheet);
+  box-shadow: var(--up);
 }
 .prose table {
   width: 100%;
@@ -428,9 +436,9 @@
   margin-block: var(--gap-5);
   padding: var(--gap-4) var(--gap-5);
   border: 0;
-  border-radius: var(--round-card);
-  background: color-mix(in oklab, var(--callout-color) 9%, var(--card));
-  box-shadow: none;
+  border-radius: var(--round-loaf);
+  background: color-mix(in oklab, var(--callout-color) 12%, var(--sheet));
+  box-shadow: var(--up);
   color: var(--fg);
   font-size: var(--size-small);
 }
@@ -438,24 +446,33 @@
   display: none;
 }
 .prose [data-card]:not(:is(h1, h2, h3, h4) > a) {
-  border-radius: var(--round-card);
-  background: var(--card);
-  box-shadow: none;
+  border: 0;
+  border-radius: var(--round-loaf);
+  background: var(--sheet);
+  box-shadow: var(--up);
+  transition:
+    translate 0.5s var(--spring),
+    scale 0.5s var(--spring);
+}
+:is(#nd-page > :last-child > a, .prose a[data-card]):active {
+  scale: 1.015 0.96;
+  transition-duration: 0.08s;
 }
 .prose .fd-steps {
   border-color: var(--line);
 }
 .prose .fd-step::before {
-  background: var(--fg);
-  color: var(--ground);
-  border-radius: var(--round-control);
+  background: var(--block);
+  box-shadow: var(--chip);
+  color: var(--on-block);
+  border-radius: var(--round-ball);
 }
 
 .k-search {
-  border: 1px solid var(--control-edge);
-  border-radius: var(--round-window);
-  background: var(--raised);
-  box-shadow: var(--shade-popup);
+  border: 0;
+  border-radius: var(--round-loaf);
+  background: var(--sheet);
+  box-shadow: var(--up), var(--shade-popup);
 }
 .k-search-said {
   margin: 0;

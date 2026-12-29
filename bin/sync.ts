@@ -4,7 +4,14 @@ import { dirname, join, relative } from 'node:path'
 import { DRAWINGS, type Drawing } from '../kit/drawings'
 
 /** What a site says about its copy of the kit, in `kit.config.json` beside its package.json. */
-type Site = { to: string; bundler: 'vite' | 'next'; docs?: boolean; clay?: string[]; icons?: Drawing[] }
+type Site = {
+  to: string
+  bundler: 'vite' | 'next'
+  docs?: boolean
+  router?: boolean
+  clay?: string[]
+  icons?: Drawing[]
+}
 
 /** The drawings that the parts of the kit show by themselves. */
 const OWN: Drawing[] = [
@@ -32,6 +39,7 @@ const {
   to,
   bundler,
   docs = false,
+  router = false,
   clay = [],
   icons = [],
 }: Site = JSON.parse(readFileSync(join(site, 'kit.config.json'), 'utf8'))
@@ -76,6 +84,7 @@ if (existsSync(listed)) {
 
 for (const file of filesIn(join(root, 'kit'))) {
   if (!docs && file.startsWith('docs/')) continue
+  if (!router && file.startsWith('router/')) continue
   mkdirSync(dirname(join(target, file)), { recursive: true })
   cpSync(join(root, 'kit', file), join(target, file))
 }

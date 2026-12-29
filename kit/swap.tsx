@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { cx, vars } from './cx'
 import { Clay, type ClayPiece } from './clay'
+import './styles/stage.css'
 
 export type Alternative = { value: string; show: ReactNode }
 

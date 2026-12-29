@@ -55,7 +55,11 @@ const BUDGET: Record<string, number> = {
 }
 
 /** The sheets that a part brings by itself, so that a page without the part does not load them. */
-const OWN: Record<string, number> = { 'styles/select.css': 0.9, 'styles/slider.css': 0.7 }
+const OWN: Record<string, number> = {
+  'styles/select.css': 0.9,
+  'styles/slider.css': 0.7,
+  'styles/stage.css': 1.3,
+}
 
 describe('size, gzip', () => {
   test('JavaScript of each way into the kit', async () => {

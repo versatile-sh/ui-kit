@@ -102,5 +102,10 @@ describe('verify.mjs', () => {
 
 test('the kit has no picture of the platypus without his hat', () => {
   const his = readdirSync(join(root, 'clay')).filter((file) => file.startsWith('platypus'))
-  expect(his.sort()).toEqual(['platypus-tiny.webp', 'platypus.webp'])
+  expect(his.sort()).toEqual([
+    'platypus-tiny.webp',
+    'platypus-waits-tiny.webp',
+    'platypus-waits.webp',
+    'platypus.webp',
+  ])
 })

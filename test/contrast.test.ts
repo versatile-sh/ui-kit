@@ -89,6 +89,11 @@ const TEXT: Pair[] = [
   ['--bad-ink', '--ground'],
   ['--bad-ink', '--card'],
   ['--card', '--fg'],
+  ...['--slab', '--sheet', '--dip'].map((surface): Pair => ['--on-slab', surface]),
+  ...['--slab', '--sheet', '--dip'].map((surface): Pair => ['--fg-soft', surface]),
+  ['--muted', '--sheet'],
+  ['--on-block', '--block'],
+  ['--on-pigment', '--pigment'],
   ...['--code-name', '--code-word', '--code-text', '--code-quiet'].flatMap((text) =>
     ['--card', '--sunken', '--ground'].map((surface): Pair => [text, surface]),
   ),

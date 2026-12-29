@@ -75,7 +75,7 @@
   --round-control: 1.375rem 1.375rem 1.375rem 0.375rem;
   --round-item: 0.875rem 0.875rem 0.875rem 0.25rem;
   --round-mark: 0.9em 0.9em 0.9em 0.2em;
-  --round-key: 0.5rem 0.5rem 0.5rem 0.1875rem;
+  --round-key: 0.5rem 0.46rem 0.52rem 0.18rem / 0.48rem 0.52rem 0.46rem 0.2rem;
 
   --round-knead: 1.4rem 1.28rem 1.46rem 0.42rem / 1.32rem 1.46rem 1.26rem 0.46rem;
   --round-loaf: 1.75rem 1.6rem 1.8rem 0.5rem / 1.62rem 1.8rem 1.58rem 0.55rem;
@@ -86,7 +86,8 @@
   --round-ball: 50% 48% 51% 28% / 48% 51% 49% 30%;
   --round-bead: 50% 48% 51% 49% / 48% 51% 49% 50%;
   --round-gutter: 1.75rem 1.7rem 1.75rem 0.55rem / 1.7rem 1.75rem 1.65rem 0.6rem;
-  --round-stage: clamp(2.25rem, 4.4vw, 3.6rem) clamp(2.1rem, 4.2vw, 3.4rem) clamp(2.3rem, 4.5vw, 3.7rem) 0.75rem;
+  --round-stage: clamp(2.25rem, 4.4vw, 3.6rem) clamp(2.1rem, 4.2vw, 3.4rem) clamp(2.3rem, 4.5vw, 3.7rem)
+    0.75rem;
 
   --gap-1: 0.25rem;
   --gap-2: 0.5rem;
@@ -106,12 +107,16 @@
   --control-md: 2.75rem;
   --control-sm: 2.25rem;
 
+  --chip:
+    inset 0 1px 1px rgb(255 255 255 / 0.3), inset 0 -1.5px 1.5px rgb(0 0 0 / 0.16), 0 1px 1px var(--cast),
+    0 3px 4px -1px var(--cast);
   --shade-popup:
     0 1px 2px light-dark(rgb(20 20 28 / 0.06), rgb(0 0 0 / 0.4)),
     0 22px 44px -26px light-dark(rgb(20 20 28 / 0.34), rgb(0 0 0 / 0.9));
 
   --glide: cubic-bezier(0.45, 0, 0.15, 1);
   --settle: cubic-bezier(0.33, 1, 0.68, 1);
+  --groove: 3.25rem;
   --spring: linear(
     0,
     0.09,

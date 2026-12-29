@@ -5,7 +5,7 @@ const NAMES = `arrow-down arrow-left arrow-right arrow-up-right arrows-clockwise
 caret-down caret-right caret-up-down chart-bar chat-circle check check-circle clock code compass copy cube
 discord-logo download-simple envelope-simple eye file-text flask gauge gear git-branch github-logo globe graph heart
 house info lightning link linkedin-logo list list-checks lock-simple magnifying-glass markdown-logo microphone monitor
-moon note-pencil package paper-plane-tilt pause play plug plus prohibit puzzle-piece question rocket-launch scales
+minus moon note-pencil package paper-plane-tilt pause play plug plus prohibit puzzle-piece question rocket-launch scales
 seal-check shield-check sidebar-simple sliders-horizontal sparkle stack sun swap terminal-window timer translate trash
 users video-camera warning wrench x x-logo`
 
