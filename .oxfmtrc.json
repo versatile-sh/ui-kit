@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 110,
+  "semi": false,
+  "singleQuote": true,
+  "ignorePatterns": ["dist", "clay", "kit/drawings.ts", "kit/wordmark.ts", "gallery/phrase.ts", "kit/fonts"]
+}
