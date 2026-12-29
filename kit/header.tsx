@@ -58,7 +58,7 @@ export const LanguageSwitch = ({ label, tongues }: { label: string; tongues: Ton
         href={href}
         hrefLang={tag}
         lang={tag}
-        aria-label={name}
+        aria-label={`${short}, ${name}`}
         aria-current={current ? 'true' : undefined}
       >
         {short}

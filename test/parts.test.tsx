@@ -6,6 +6,7 @@ import {
   Command,
   CopyButton,
   Fold,
+  LanguageSwitch,
   Lines,
   LinkProvider,
   RoundButton,
@@ -63,6 +64,23 @@ describe('Lines', () => {
     )
     expect(get('h1').textContent?.trim()).toBe('Run anywhere. Be versatile.')
     expect(all('.k-underlined').map((mark) => mark.textContent)).toEqual(['Be versatile.'])
+  })
+})
+
+describe('LanguageSwitch', () => {
+  test('each language answers to the letters it shows', async () => {
+    await render(
+      <LanguageSwitch
+        label="Language"
+        tongues={[
+          { href: '/', tag: 'en', name: 'English', short: 'EN', current: true },
+          { href: '/pt', tag: 'pt-BR', name: 'Português', short: 'PT', current: false },
+        ]}
+      />,
+    )
+    const links = all('a')
+    expect(links.map((link) => nameOf(link))).toEqual(['EN, English', 'PT, Português'])
+    expect(links.map((link) => link.getAttribute('aria-current'))).toEqual(['true', null])
   })
 })
 
