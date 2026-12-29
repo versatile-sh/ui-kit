@@ -32,7 +32,7 @@ html.dark {
 }
 ::-webkit-scrollbar-thumb {
   border: 0.1875rem solid transparent;
-  border-radius: 1rem;
+  border-radius: var(--round-control);
   background: var(--accent-stroke) padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {

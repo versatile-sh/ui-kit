@@ -9,21 +9,16 @@
   min-height: var(--control-lg);
   padding: 0.25rem 0.375rem 0.25rem 1.25rem;
   border: 1px solid var(--control-edge);
-  border-radius: 1.625rem 1.625rem 1.625rem 0.5rem;
+  border-radius: var(--round-window);
   background: var(--card);
   text-align: start;
 }
 .k-command > code {
   min-width: 0;
-  overflow-x: auto;
   color: var(--fg);
   font-size: var(--size-small);
   line-height: 1.7;
-  white-space: nowrap;
-  scrollbar-width: none;
-}
-.k-command > code::-webkit-scrollbar {
-  display: none;
+  overflow-wrap: anywhere;
 }
 .k-command > code::before {
   content: '$ ';
@@ -31,12 +26,6 @@
 }
 .k-command > code[data-prompt='none']::before {
   content: none;
-}
-@media (width < 35em) {
-  .k-command > code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
 }
 .k-copy > .k-icon {
   transition:
@@ -66,4 +55,18 @@
   color: var(--fg);
   font: 400 var(--size-small) / 1.7 var(--face-code);
   tab-size: 2;
+}
+.k-output {
+  font-size: var(--size-meta);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.k-output [data-tone='quiet'] {
+  color: var(--muted);
+}
+.k-output [data-tone='good'] {
+  color: var(--good-ink);
+}
+.k-output [data-tone='bad'] {
+  color: var(--bad-ink);
 }

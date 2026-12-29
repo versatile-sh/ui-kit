@@ -51,11 +51,11 @@ const BUDGET: Record<string, number> = {
   'popups, loaded on reach': 101,
   segmented: 1,
   slider: 0.8,
-  css: 11.2,
+  css: 11,
 }
 
 /** The sheets that a part brings by itself, so that a page without the part does not load them. */
-const OWN: Record<string, number> = { 'styles/slider.css': 0.7 }
+const OWN: Record<string, number> = { 'styles/select.css': 0.9, 'styles/slider.css': 0.7 }
 
 describe('size, gzip', () => {
   test('JavaScript of each way into the kit', async () => {

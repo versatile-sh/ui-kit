@@ -13,15 +13,18 @@ type ClayProps = {
   arrives?: boolean
   /** It lies flat or hangs, so it has no shadow under it. */
   lies?: boolean
+  /** It stands at the foot of a square, so that what follows pieces of different shapes starts at one height. */
+  square?: boolean
   className?: string
 }
 
 /** One object of modelling clay. It leans when pointed at and is squashed when pressed, always in one smooth movement. */
-export const Clay = ({ piece, size, alt = '', first, arrives, lies, className }: ClayProps) => (
+export const Clay = ({ piece, size, alt = '', first, arrives, lies, square, className }: ClayProps) => (
   <span
     className={cx('k-clay', className)}
     data-arrives={arrives || undefined}
     data-lies={lies || undefined}
+    data-square={square || undefined}
     style={size ? vars({ '--clay': size }) : undefined}
   >
     <img

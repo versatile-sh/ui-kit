@@ -58,8 +58,10 @@
   --tracking-tighter: var(--tighter);
 
   --radius-*: initial;
+  --radius-window: var(--round-window);
   --radius-card: var(--round-card);
   --radius-control: var(--round-control);
+  --radius-item: var(--round-item);
   --radius-mark: var(--round-mark);
   --radius-key: var(--round-key);
 

@@ -3,6 +3,7 @@
 import { useId, useState, type ComponentProps, type FormEvent, type ReactNode } from 'react'
 import { cx } from './cx'
 import { Icon } from './icon'
+import './styles/select.css'
 
 type Labelled = {
   label: ReactNode

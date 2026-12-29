@@ -83,6 +83,16 @@ async function desktop() {
   say('the thumb arrives', Math.abs(parseFloat(after.left) - after.chosen) < 1, JSON.stringify(after))
   await os.getByText('Windows').click()
   say('a press chooses', await os.getByRole('radio', { name: 'Windows' }).isChecked())
+  await page.waitForTimeout(350)
+  const lines = await page.getByRole('radiogroup', { name: 'Where it runs' }).evaluate((node) => {
+    const [first, , last] = [...node.querySelectorAll<HTMLElement>('label')]
+    return { first: first!.offsetTop, last: last!.offsetTop, thumb: getComputedStyle(node, '::before').top }
+  })
+  say(
+    'segments that do not fit take a second line, and the thumb goes there',
+    lines.last > lines.first && Math.abs(parseFloat(lines.thumb) - lines.last) < 1,
+    JSON.stringify(lines),
+  )
 
   const tabs = page.getByRole('tablist', { name: 'How to install' })
   await tabs.getByRole('tab', { name: 'Go' }).focus()
@@ -294,6 +304,33 @@ async function arriving() {
   )
 }
 
+async function still() {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 900 } })
+  await page.goto(url, { waitUntil: 'networkidle' })
+  const boxes = await page
+    .locator('.k-clay[data-square]')
+    .evaluateAll((nodes) => nodes.map((node) => `${node.clientWidth} by ${node.clientHeight}`))
+  say('pieces of different shapes take the same square', new Set(boxes).size === 1, boxes.join(', '))
+  const row = page.locator('a.k-row').first()
+  await row.scrollIntoViewIfNeeded()
+  const look = () =>
+    row.evaluate((node) => {
+      const { height } = node.getBoundingClientRect()
+      const line = getComputedStyle(node.querySelector('b')!).textDecorationLine
+      return `${line} ${getComputedStyle(node.querySelector('svg')!).translate} ${height}`
+    })
+  const before = await look()
+  await row.hover()
+  await page.waitForTimeout(250)
+  const pointed = await look()
+  say(
+    'a row: its title and its arrow answer the pointer, and nothing around them moves',
+    before.replace('none none', 'underline 3px') === pointed,
+    `${before}, then ${pointed}`,
+  )
+  await page.close()
+}
+
 async function phone() {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -304,6 +341,10 @@ async function phone() {
   const page = await context.newPage()
   page.setDefaultTimeout(6000)
   await page.goto(url, { waitUntil: 'networkidle' })
+  const cut = await page
+    .locator('.k-segmented, .k-command > code')
+    .evaluateAll((nodes) => nodes.filter((node) => node.scrollWidth > node.clientWidth + 1).length)
+  say('phone: every choice and every command shows in full', cut === 0, `${cut} cut`)
   const menu = page.locator('.k-menu-button').first()
   await menu.tap()
   await page.getByRole('dialog').waitFor()
@@ -344,7 +385,7 @@ async function phone() {
 }
 
 await Promise.all(
-  [desktop(), phone(), edges(), arriving()].map((run) =>
+  [desktop(), phone(), edges(), arriving(), still()].map((run) =>
     run.catch((error: unknown) =>
       say('ran to its end', false, String(error).split('\n').slice(0, 3).join(' ')),
     ),
