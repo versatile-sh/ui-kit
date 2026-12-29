@@ -28,6 +28,19 @@ async function desktop() {
   await page.goto(url, { waitUntil: 'networkidle' })
   say('no UI SDK before a touch', fetched.length === 0, fetched.slice(0, 6).join(' '))
 
+  const folded = page.locator('[data-long=folded]')
+  await folded.scrollIntoViewIfNeeded()
+  await folded.getByRole('link', { name: 'PT, Português' }).click()
+  say(
+    'a header without its ways shows the rest, and changes the language in place',
+    !(await folded.locator('.k-nav').isVisible()) &&
+      !(await folded.locator('.k-menu-button').isVisible()) &&
+      (await folded.getByRole('button', { name: 'Discord' }).isVisible()) &&
+      (await folded.locator('.k-turner [aria-current]').innerText()) === 'PT' &&
+      !page.url().includes('#pt'),
+    page.url(),
+  )
+
   const os = page.getByRole('radiogroup', { name: 'System' })
   const thumb = () =>
     os.evaluate((node) => {

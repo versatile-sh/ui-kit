@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { RoundButton, SiteHeader } from '../kit'
 
 const labels = {
@@ -61,3 +62,33 @@ export const LongHeaders = () => (
     )}
   </>
 )
+
+/** A header whose ways stand only in the menu of a narrow window, and whose language changes in place. */
+export function FoldedHeader() {
+  const [tag, setTag] = useState('en')
+  return (
+    <div data-long="folded">
+      <p className="g-name k-wide">
+        Its ways only in the menu of a narrow window, its language changed in place
+      </p>
+      <SiteHeader
+        className="g-still"
+        brand={
+          <a className="k-brand" href="#top">
+            live
+          </a>
+        }
+        ways={['Rooms', 'Discord', 'Code'].map((label) => ({ href: `#${label}`, label }))}
+        instead={
+          <>
+            <RoundButton quiet icon="github-logo" label="Code" />
+            <RoundButton quiet icon="discord-logo" label="Discord" />
+          </>
+        }
+        words={{ menu: 'Menu folded', close: 'Close', theme: 'Theme', language: 'Language' }}
+        tongues={tongues(tag.slice(0, 2))}
+        onTongue={setTag}
+      />
+    </div>
+  )
+}

@@ -83,6 +83,26 @@ describe('LanguageSwitch', () => {
     expect(links.map((link) => nameOf(link))).toEqual(['EN, English', 'PT, Português'])
     expect(links.map((link) => link.getAttribute('aria-current'))).toEqual(['true', null])
   })
+
+  test('changes the language in place where a site asks for it, but a press for a new tab follows the link', async () => {
+    const chosen = mock<(tag: string) => void>(() => undefined)
+    await render(
+      <LanguageSwitch
+        label="Language"
+        tongues={[{ href: '#pt', tag: 'pt-BR', name: 'Português', short: 'PT' }]}
+        onSelect={chosen}
+      />,
+    )
+    const kept = async (more: MouseEventInit) => {
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true, ...more })
+      await act(async () => get('a').dispatchEvent(event))
+      return event.defaultPrevented
+    }
+    expect(await kept({ ctrlKey: true })).toBe(false)
+    expect(chosen).not.toHaveBeenCalled()
+    expect(await kept({})).toBe(true)
+    expect(chosen.mock.calls).toEqual([['pt-BR']])
+  })
 })
 
 describe('Fold', () => {
@@ -661,6 +681,39 @@ describe('SiteHeader', () => {
     const ways = ['a', 'b', 'c', 'd', 'e'].map((name) => ({ href: `/${name}`, label: name }))
     await render(<SiteHeader brand={<a href="/">vxc</a>} ways={ways} words={words} />)
     expect(get('.k-header').hasAttribute('data-long')).toBe(true)
+  })
+
+  test('its links stay still while the menu opens and closes', async () => {
+    const drawn = mock<(href: string) => void>(() => undefined)
+    const Counted = ({ children, ...props }: LinkProps) => {
+      drawn(props.href)
+      return <a {...props}>{children}</a>
+    }
+    await render(<LinkProvider link={Counted}>{header}</LinkProvider>)
+    const before = drawn.mock.calls.length
+    await click(get('.k-menu-button'))
+    await settle(50)
+    expect(get('.k-menu-button').parentElement!.hasAttribute('data-stays')).toBe(true)
+    expect(drawn.mock.calls.slice(before).flat()).toEqual(['/docs', '/start'])
+    await press('Escape')
+    await settle(50)
+    expect(open()).toBe('false')
+  })
+
+  test('shows something else in place of the ways, which are then in the menu', async () => {
+    await render(
+      <SiteHeader
+        brand={<a href="/">live</a>}
+        ways={[{ href: '/lobby', label: 'Rooms' }]}
+        instead={<RoundButton icon="github-logo" label="Stars" />}
+        words={words}
+      />,
+    )
+    expect(get('.k-header').hasAttribute('data-folded')).toBe(true)
+    expect(get('.k-tools').firstElementChild).toBe(get('[aria-label=Stars]'))
+    await click(get('.k-menu-button'))
+    await settle(50)
+    expect(get('[role=dialog] nav a').getAttribute('href')).toBe('/lobby')
   })
 
   test('the sheet of a phone is named, closes with Escape and gives the focus back', async () => {

@@ -101,7 +101,11 @@
 .k-tools .k-button[data-kind='main'] {
   --lift: 3px;
 }
-.k-menu-button {
+.k-menu {
+  display: contents;
+}
+.k-menu-button,
+.k-header[data-folded] .k-nav {
   display: none;
 }
 .k-turner {
@@ -192,7 +196,7 @@
 }
 @media (width < 60rem) and (scripting: enabled) {
   .k-header-row > .k-nav,
-  .k-tools > :not([data-stays], .k-menu-button) {
+  .k-tools > :not([data-stays]) {
     display: none;
   }
   .k-menu-button {
@@ -201,7 +205,7 @@
 }
 @media (width < 70rem) and (scripting: enabled) {
   .k-header[data-long] .k-header-row > .k-nav,
-  .k-header[data-long] .k-tools > :not([data-stays], .k-menu-button) {
+  .k-header[data-long] .k-tools > :not([data-stays]) {
     display: none;
   }
   .k-header[data-long] .k-menu-button {

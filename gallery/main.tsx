@@ -31,7 +31,7 @@ import { Dialog, Menu, Tip } from '../kit/popups'
 import { Panes, Segmented } from '../kit/segmented'
 import { Slider } from '../kit/slider'
 import { DocsSample } from './docs-sample'
-import { LongHeaders } from './long-headers'
+import { FoldedHeader, LongHeaders } from './long-headers'
 import { PHRASE } from './phrase'
 
 const files = import.meta.glob<string>('../clay/*.webp', { eager: true, import: 'default', query: '?url' })
@@ -566,6 +566,7 @@ function Gallery() {
         </h2>
       </main>
       <LongHeaders />
+      <FoldedHeader />
       <SiteFooter
         say="Made by versatile.sh"
         round={[

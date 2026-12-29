@@ -1,10 +1,11 @@
 'use client'
 
-import { useState, type ComponentProps, type ReactNode } from 'react'
+import { useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react'
 import { Button, RoundButton } from './button'
 import { cx, vars } from './cx'
 import { Icon } from './icon'
 import { KitLink } from './link'
+import type HeaderSheet from './header-sheet'
 import { Later, reach } from './reach'
 import { switchTheme } from './theme'
 import { useDark } from './use-dark'
@@ -12,6 +13,25 @@ import { useDark } from './use-dark'
 const loadSheet = () => import('./header-sheet')
 
 export type Way = { href: string; label: string; current?: boolean }
+
+/** The button and the menu of a phone. It alone knows whether the menu is open, so the header around it stays still. */
+function MenuButton(sheet: Omit<ComponentProps<typeof HeaderSheet>, 'open' | 'onOpenChange'>) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="k-menu" data-stays="">
+      <RoundButton
+        className="k-menu-button"
+        icon="list"
+        label={sheet.words.menu}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        {...reach({}, loadSheet)}
+        onClick={() => setOpen(true)}
+      />
+      <Later load={loadSheet} lost={() => setOpen(false)} part={{ ...sheet, open, onOpenChange: setOpen }} />
+    </div>
+  )
+}
 
 /** Turns the page between light and dark, with the sun and the moon side by side. Its label names the dark theme, which is on or off. */
 export const ThemeSwitch = ({ label }: { label: string }) => (
@@ -36,8 +56,20 @@ export const ThemeSwitch = ({ label }: { label: string }) => (
 
 export type Tongue = { href: string; tag: string; name: string; short: string; current?: boolean }
 
+const plain = ({ button, metaKey, ctrlKey, shiftKey, altKey }: MouseEvent) =>
+  button === 0 && !(metaKey || ctrlKey || shiftKey || altKey)
+
 /** The languages of the site side by side, each one a link to this same page in it. */
-export const LanguageSwitch = ({ label, tongues }: { label: string; tongues: Tongue[] }) => (
+export const LanguageSwitch = ({
+  label,
+  tongues,
+  onSelect,
+}: {
+  label: string
+  tongues: Tongue[]
+  /** For a site that changes its language in place: it hears the tag, and only a press that asks for a new tab follows the link. */
+  onSelect?: ((tag: string) => void) | undefined
+}) => (
   <div
     className="k-turner"
     role="group"
@@ -58,6 +90,14 @@ export const LanguageSwitch = ({ label, tongues }: { label: string; tongues: Ton
         lang={tag}
         aria-label={`${short}, ${name}`}
         aria-current={current ? 'true' : undefined}
+        onClick={
+          onSelect &&
+          ((event) => {
+            if (!plain(event)) return
+            event.preventDefault()
+            onSelect(tag)
+          })
+        }
       >
         {short}
       </KitLink>
@@ -69,8 +109,12 @@ type HeaderProps = Omit<ComponentProps<'header'>, 'children'> & {
   /** The mark and the name of the site, inside a link home. */
   brand: ReactNode
   ways: Way[]
+  /** What a wide window shows in place of the ways, which then stand only in the menu of a narrow one. */
+  instead?: ReactNode
   words: { menu: string; close: string; theme: string; language?: string; code?: string }
   tongues?: Tongue[] | undefined
+  /** For a site that changes its language in place. */
+  onTongue?: ((tag: string) => void) | undefined
   code?: string | undefined
   /** The one main action of the site. */
   action?: { href: string; label: string } | undefined
@@ -84,8 +128,10 @@ type HeaderProps = Omit<ComponentProps<'header'>, 'children'> & {
 export function SiteHeader({
   brand,
   ways,
+  instead,
   words,
   tongues,
+  onTongue,
   code,
   action,
   leading,
@@ -93,10 +139,13 @@ export function SiteHeader({
   className,
   ...rest
 }: HeaderProps) {
-  const [open, setOpen] = useState(false)
   const long = ways.length > 4
   const languages = tongues && tongues.length > 1 && (
-    <LanguageSwitch label={words.language ?? ''} tongues={tongues} />
+    <LanguageSwitch
+      label={words.language ?? tongues.map(({ name }) => name).join(', ')}
+      tongues={tongues}
+      onSelect={onTongue}
+    />
   )
   const repository = code && <RoundButton icon="github-logo" label={words.code ?? 'GitHub'} href={code} />
   const main = action && (
@@ -112,7 +161,12 @@ export function SiteHeader({
     </>
   )
   return (
-    <header {...rest} className={cx('k-header', className)} data-long={long || undefined}>
+    <header
+      {...rest}
+      className={cx('k-header', className)}
+      data-long={long || undefined}
+      data-folded={instead ? '' : undefined}
+    >
       <div className="k-header-row">
         {leading}
         {brand}
@@ -129,6 +183,7 @@ export function SiteHeader({
           ))}
         </nav>
         <div className="k-tools">
+          {instead}
           {tools && (
             <div className="k-tools-own" data-stays="">
               {tools}
@@ -140,30 +195,11 @@ export function SiteHeader({
           </div>
           {repository}
           {main}
-          <RoundButton
-            className="k-menu-button"
-            icon="list"
-            label={words.menu}
-            aria-haspopup="dialog"
-            aria-expanded={open}
-            {...reach({}, loadSheet)}
-            onClick={() => setOpen(true)}
-          />
+          <MenuButton until={long ? '70rem' : '60rem'} brand={brand} ways={ways} words={words}>
+            {more}
+          </MenuButton>
         </div>
       </div>
-      <Later
-        load={loadSheet}
-        lost={() => setOpen(false)}
-        part={{
-          open,
-          onOpenChange: setOpen,
-          until: long ? '70rem' : '60rem',
-          brand,
-          ways,
-          words,
-          children: more,
-        }}
-      />
     </header>
   )
 }
