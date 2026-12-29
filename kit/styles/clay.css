@@ -42,6 +42,14 @@
   height: auto;
   transform-origin: 50% 97%;
 }
+.k-clay[data-square] {
+  aspect-ratio: 1;
+}
+.k-clay[data-square] > img {
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
 .k-clay::after {
   content: '';
   position: absolute;

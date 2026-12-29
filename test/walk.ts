@@ -304,9 +304,13 @@ async function arriving() {
   )
 }
 
-async function rows() {
+async function still() {
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } })
   await page.goto(url, { waitUntil: 'networkidle' })
+  const boxes = await page
+    .locator('.k-clay[data-square]')
+    .evaluateAll((nodes) => nodes.map((node) => `${node.clientWidth} by ${node.clientHeight}`))
+  say('pieces of different shapes take the same square', new Set(boxes).size === 1, boxes.join(', '))
   const row = page.locator('a.k-row').first()
   await row.scrollIntoViewIfNeeded()
   const look = () =>
@@ -315,14 +319,14 @@ async function rows() {
       const line = getComputedStyle(node.querySelector('b')!).textDecorationLine
       return `${line} ${getComputedStyle(node.querySelector('svg')!).translate} ${height}`
     })
-  const still = await look()
+  const before = await look()
   await row.hover()
   await page.waitForTimeout(250)
   const pointed = await look()
   say(
     'a row: its title and its arrow answer the pointer, and nothing around them moves',
-    still.replace('none none', 'underline 3px') === pointed,
-    `${still}, then ${pointed}`,
+    before.replace('none none', 'underline 3px') === pointed,
+    `${before}, then ${pointed}`,
   )
   await page.close()
 }
@@ -381,7 +385,7 @@ async function phone() {
 }
 
 await Promise.all(
-  [desktop(), phone(), edges(), arriving(), rows()].map((run) =>
+  [desktop(), phone(), edges(), arriving(), still()].map((run) =>
     run.catch((error: unknown) =>
       say('ran to its end', false, String(error).split('\n').slice(0, 3).join(' ')),
     ),

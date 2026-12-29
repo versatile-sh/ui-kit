@@ -605,6 +605,17 @@ function Gallery() {
         </Group>
 
         <Group id="clay" title="Clay">
+          <Item name="Clay square, so that names under different shapes stand in one line">
+            <div className="g-row">
+              {['book', 'pencil', 'camera'].map((name) => (
+                <p key={name}>
+                  <Clay piece={piece(name)} size="7rem" square />
+                  <br />
+                  {name}
+                </p>
+              ))}
+            </div>
+          </Item>
           <Item name={`${pieces.length} pieces, with their -tiny`}>
             <ul className="g-named">
               {pieces.map((name) => (
