@@ -19,8 +19,9 @@ describe('rules that only a real browser shows', () => {
     expect(selectors.filter((selector) => !forced(name).includes(selector))).toEqual([])
   })
 
-  test('a command keeps its text at the start inside centred text', () => {
+  test('a command and a window keep their text at the start inside centred text', () => {
     expect(/\.k-command \{[^}]*text-align: start;/.test(sheet('code'))).toBe(true)
+    expect(/\.k-dialog,\s*\.k-sheet \{[^}]*text-align: start;/.test(sheet('popups'))).toBe(true)
   })
 
   test('a button wraps in a narrow column, and keeps one line in the header', () => {

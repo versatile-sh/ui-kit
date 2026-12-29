@@ -98,6 +98,7 @@
   border: 1px solid var(--control-edge);
   background: var(--raised);
   color: var(--fg-soft);
+  text-align: start;
   overscroll-behavior: contain;
 }
 .k-dialog::backdrop,
