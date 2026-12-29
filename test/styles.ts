@@ -20,4 +20,5 @@ export function selectorsOf(text: string) {
 export const filesOf = (suffix: RegExp) =>
   readdirSync(kit, { recursive: true, encoding: 'utf8' })
     .filter((file) => suffix.test(file))
+    .sort()
     .map((file) => ({ file: relative(kit, join(kit, file)), text: readFileSync(join(kit, file), 'utf8') }))

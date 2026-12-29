@@ -45,6 +45,8 @@
   --text-body--line-height: 1.7;
   --text-lead: var(--size-lead);
   --text-lead--line-height: 1.5;
+  --text-h4: var(--size-h4);
+  --text-h4--line-height: 1.3;
   --text-h3: var(--size-h3);
   --text-h3--line-height: 1.2;
   --text-h2: var(--size-h2);
@@ -58,8 +60,10 @@
   --tracking-tighter: var(--tighter);
 
   --radius-*: initial;
+  --radius-window: var(--round-window);
   --radius-card: var(--round-card);
   --radius-control: var(--round-control);
+  --radius-item: var(--round-item);
   --radius-mark: var(--round-mark);
   --radius-key: var(--round-key);
 

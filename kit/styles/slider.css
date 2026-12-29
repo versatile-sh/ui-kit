@@ -20,7 +20,7 @@
   }
   .k-slider-value {
     color: var(--fg);
-    font: 400 1.25rem / 1.3 var(--face-title);
+    font: 400 var(--size-h4) / 1.3 var(--face-title);
     font-variant-numeric: tabular-nums;
   }
   .k-slider-control {
@@ -37,12 +37,12 @@
   }
   .k-slider-control::-webkit-slider-runnable-track {
     height: var(--track);
-    border-radius: 0.25rem 0.25rem 0.25rem 0.125rem;
+    border-radius: var(--round-key);
     background: linear-gradient(to right, var(--accent-stroke) var(--filled), var(--wash-strong) 0);
   }
   .k-slider-control::-moz-range-track {
     height: var(--track);
-    border-radius: 0.25rem 0.25rem 0.25rem 0.125rem;
+    border-radius: var(--round-key);
     background: linear-gradient(to right, var(--accent-stroke) var(--filled), var(--wash-strong) 0);
   }
   .k-slider-control::-webkit-slider-thumb {
@@ -51,14 +51,14 @@
     height: var(--thumb);
     margin-top: calc((var(--track) - var(--thumb)) / 2);
     border: 1px solid var(--field-edge);
-    border-radius: 0.875rem 0.875rem 0.875rem 0.25rem;
+    border-radius: var(--round-item);
     background: var(--raised);
   }
   .k-slider-control::-moz-range-thumb {
     width: var(--thumb);
     height: var(--thumb);
     border: 1px solid var(--field-edge);
-    border-radius: 0.875rem 0.875rem 0.875rem 0.25rem;
+    border-radius: var(--round-item);
     background: var(--raised);
   }
   .k-slider-control:focus-visible {

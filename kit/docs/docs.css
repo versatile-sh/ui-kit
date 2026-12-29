@@ -92,7 +92,7 @@
 :is(#nd-sidebar, #nd-sidebar-mobile) :is(a, button):not(.k-round) {
   min-height: 2.125rem;
   padding: 0.3125rem var(--gap-3);
-  border-radius: 1.0625rem 1.0625rem 1.0625rem 0.3125rem;
+  border-radius: var(--round-control);
   color: var(--fg-soft);
   font-size: var(--size-small);
   line-height: 1.5rem;
@@ -243,11 +243,11 @@
   margin: clamp(3rem, 2.4rem + 2vw, 4.25rem) 0 var(--gap-4);
   padding: 0;
   border: 0;
-  font-size: clamp(1.5rem, 1.35rem + 0.7vw, 1.875rem);
+  font-size: var(--size-doc);
 }
 .prose h3 {
   margin: var(--gap-7) 0 var(--gap-3);
-  font-size: 1.25rem;
+  font-size: var(--size-h4);
 }
 .prose h4 {
   margin: var(--gap-6) 0 var(--gap-2);
@@ -277,7 +277,7 @@
 .prose :not(pre) > code {
   padding: 0.14em 0.4em;
   border: 0;
-  border-radius: 0.45em 0.45em 0.45em 0.15em;
+  border-radius: var(--round-key);
   background: var(--wash);
   color: var(--fg);
   font-size: 0.86em;
@@ -347,7 +347,7 @@
 .prose figure.shiki button {
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 1.125rem 1.125rem 1.125rem 0.3125rem;
+  border-radius: var(--round-control);
   background: var(--card);
   color: var(--muted);
   backdrop-filter: none;
@@ -364,7 +364,7 @@
   min-height: 2.125rem;
   padding: 0 var(--gap-3);
   border: 0;
-  border-radius: 1.0625rem 1.0625rem 1.0625rem 0.3125rem;
+  border-radius: var(--round-control);
   color: var(--fg-soft);
   font-size: var(--size-meta);
   font-weight: 400;
@@ -448,12 +448,12 @@
 .prose .fd-step::before {
   background: var(--fg);
   color: var(--ground);
-  border-radius: 1rem 1rem 1rem 0.3125rem;
+  border-radius: var(--round-control);
 }
 
 .k-search {
   border: 1px solid var(--control-edge);
-  border-radius: 1.75rem 1.75rem 1.75rem 0.5rem;
+  border-radius: var(--round-window);
   background: var(--raised);
   box-shadow: var(--shade-popup);
 }
@@ -467,7 +467,7 @@
   font-size: var(--size-body);
 }
 .k-search [aria-selected='true'] {
-  border-radius: 0.875rem 0.875rem 0.875rem 0.25rem;
+  border-radius: var(--round-item);
 }
 .k-search [role='option'] .prose {
   font-size: var(--size-small);

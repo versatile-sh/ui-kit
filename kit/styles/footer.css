@@ -148,7 +148,7 @@
 .k-family b {
   display: block;
   color: var(--fg);
-  font: 500 1.0625rem / 1.35 var(--face-title);
+  font: 500 var(--size-body) / 1.35 var(--face-title);
 }
 @media (pointer: coarse) {
   .k-footer-columns li a {
