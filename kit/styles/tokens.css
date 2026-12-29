@@ -19,7 +19,7 @@
 ) {
   --fg: light-dark(#111113, #fafafb);
   --fg-soft: light-dark(#3f4046, #c6c7cd);
-  --muted: light-dark(#5a5b63, #a6a7ae);
+  --muted: light-dark(#575860, #a6a7ae);
   --line: light-dark(#e6e6ea, #1f1f21);
   --line-strong: light-dark(#c6c6cd, #36363a);
   --wash: light-dark(rgb(20 20 28 / 0.05), rgb(255 255 255 / 0.055));
