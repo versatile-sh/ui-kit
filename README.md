@@ -82,7 +82,9 @@ from there before writing a component.
 1. Put `clay/<name>.webp` and `clay/<name>-tiny.webp` (168 px) in `clay/`. Both must be WebP with transparency
    in the extended format (`VP8X`), because the sync reads the size from the header.
 2. Look at it in the gallery, on white and on black.
-3. Name it in the `clay` list of the sites that use it and sync them.
+3. A lime piece for a violet site: `bun bin/tint.ts <name>` (needs ImageMagick) writes `<name>-violet.webp` and
+   `<name>-violet-tiny.webp`. Grey, cream, pink and black stay as they are. Run it again when the lime one changes.
+4. Name it in the `clay` list of the sites that use it and sync them.
 
 ## Add an icon
 
