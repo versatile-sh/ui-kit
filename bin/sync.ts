@@ -1,9 +1,13 @@
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
+import { DRAWINGS, type Drawing } from '../kit/drawings'
 
 /** What a site says about its copy of the kit, in `kit.json` beside its package.json. */
-type Site = { to: string; bundler: 'vite' | 'next'; docs?: boolean; clay: string[] }
+type Site = { to: string; bundler: 'vite' | 'next'; docs?: boolean; clay?: string[]; icons?: Drawing[] }
+
+/** The drawings that the parts of the kit show by themselves. */
+const OWN: Drawing[] = ['arrow-right', 'caret-down', 'check', 'copy', 'github-logo', 'list', 'moon', 'sidebar-simple', 'sun', 'x']
 
 const root = join(import.meta.dir, '..')
 const site = process.argv[2]
@@ -12,7 +16,7 @@ if (!site || !existsSync(join(site, 'kit.json'))) {
   process.exit(1)
 }
 
-const { to, bundler, docs = false, clay }: Site = JSON.parse(readFileSync(join(site, 'kit.json'), 'utf8'))
+const { to, bundler, docs = false, clay = [], icons = [] }: Site = JSON.parse(readFileSync(join(site, 'kit.json'), 'utf8'))
 const target = join(site, to)
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string }
 
@@ -44,6 +48,21 @@ for (const file of filesIn(join(root, 'kit'))) {
   mkdirSync(dirname(join(target, file)), { recursive: true })
   cpSync(join(root, 'kit', file), join(target, file))
 }
+
+const drawn = [...new Set([...OWN, ...icons])].sort()
+const unknown = drawn.filter((name) => !(name in DRAWINGS))
+if (unknown.length > 0) throw new Error(`the kit has no drawing named ${unknown.join(', ')}: add it in bin/icons.ts`)
+writeFileSync(
+  join(target, 'drawings.ts'),
+  [
+    ...readFileSync(join(root, 'kit/drawings.ts'), 'utf8').split('\n').slice(0, 2),
+    ...drawn.map((name) => `  '${name}':\n    '${DRAWINGS[name]}',`),
+    '} as const',
+    '',
+    'export type Drawing = keyof typeof DRAWINGS',
+    '',
+  ].join('\n'),
+)
 
 if (clay.length > 0) {
   mkdirSync(join(target, 'clay'), { recursive: true })
