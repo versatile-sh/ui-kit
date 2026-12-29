@@ -83,6 +83,16 @@ async function desktop() {
   say('the thumb arrives', Math.abs(parseFloat(after.left) - after.chosen) < 1, JSON.stringify(after))
   await os.getByText('Windows').click()
   say('a press chooses', await os.getByRole('radio', { name: 'Windows' }).isChecked())
+  await page.waitForTimeout(350)
+  const lines = await page.getByRole('radiogroup', { name: 'Where it runs' }).evaluate((node) => {
+    const [first, , last] = [...node.querySelectorAll<HTMLElement>('label')]
+    return { first: first!.offsetTop, last: last!.offsetTop, thumb: getComputedStyle(node, '::before').top }
+  })
+  say(
+    'segments that do not fit take a second line, and the thumb goes there',
+    lines.last > lines.first && Math.abs(parseFloat(lines.thumb) - lines.last) < 1,
+    JSON.stringify(lines),
+  )
 
   const tabs = page.getByRole('tablist', { name: 'How to install' })
   await tabs.getByRole('tab', { name: 'Go' }).focus()
@@ -304,6 +314,10 @@ async function phone() {
   const page = await context.newPage()
   page.setDefaultTimeout(6000)
   await page.goto(url, { waitUntil: 'networkidle' })
+  const cut = await page
+    .locator('.k-segmented, .k-command > code')
+    .evaluateAll((nodes) => nodes.filter((node) => node.scrollWidth > node.clientWidth + 1).length)
+  say('phone: every choice and every command shows in full', cut === 0, `${cut} cut`)
   const menu = page.locator('.k-menu-button').first()
   await menu.tap()
   await page.getByRole('dialog').waitFor()

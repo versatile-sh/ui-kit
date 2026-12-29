@@ -15,15 +15,10 @@
 }
 .k-command > code {
   min-width: 0;
-  overflow-x: auto;
   color: var(--fg);
   font-size: var(--size-small);
   line-height: 1.7;
-  white-space: nowrap;
-  scrollbar-width: none;
-}
-.k-command > code::-webkit-scrollbar {
-  display: none;
+  overflow-wrap: anywhere;
 }
 .k-command > code::before {
   content: '$ ';
@@ -31,12 +26,6 @@
 }
 .k-command > code[data-prompt='none']::before {
   content: none;
-}
-@media (width < 35em) {
-  .k-command > code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
 }
 .k-copy > .k-icon {
   transition:

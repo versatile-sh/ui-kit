@@ -113,16 +113,12 @@
   --on-chosen: var(--on-accent);
   position: relative;
   display: inline-flex;
+  flex-wrap: wrap;
   max-width: 100%;
   isolation: isolate;
   padding: 3px;
-  overflow-x: auto;
   border: 1px solid var(--control-edge);
   border-radius: var(--round-control);
-  scrollbar-width: none;
-}
-.k-segmented::-webkit-scrollbar {
-  display: none;
 }
 .k-segmented[data-quiet] {
   --chosen: var(--wash-strong);
@@ -152,7 +148,12 @@
   display: flex;
 }
 .k-segmented[data-fill] > .k-segment {
-  flex: 1 0 auto;
+  flex-grow: 1;
+}
+@media (width < 40rem) {
+  .k-segment {
+    flex-grow: 1;
+  }
 }
 .k-segment:is([aria-selected='true'], [aria-pressed='true'], [aria-current], :has(:checked)) {
   background: var(--chosen);

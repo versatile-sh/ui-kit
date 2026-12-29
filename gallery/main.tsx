@@ -207,6 +207,11 @@ function Choosing() {
           <Segmented label="Who hears" fill value={os} onChange={setOs} choices={choices} />
         </div>
       </Item>
+      <Item name="Segmented, more than one line holds">
+        <div style={{ maxWidth: '13rem' }}>
+          <Segmented label="Where it runs" value={os} onChange={setOs} choices={choices} />
+        </div>
+      </Item>
       <Item name="Panes">
         <Panes
           label="How to install"
@@ -385,6 +390,15 @@ function Gallery() {
           </Item>
           <Item name="Command">
             <Command text="go install versatile.sh/vxc@latest" copy="Copy" copied="Copied" />
+          </Item>
+          <Item name="Command, longer than its place">
+            <div style={{ maxWidth: '20rem' }}>
+              <Command
+                text="curl -fsSL https://vxc.versatile.sh/install.sh | sh -s -- --version latest"
+                copy="Copy"
+                copied="Copied"
+              />
+            </div>
           </Item>
           <Item name="Command with another text shown">
             <Command
