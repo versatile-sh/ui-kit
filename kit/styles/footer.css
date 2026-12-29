@@ -18,19 +18,19 @@
   font-weight: 600;
   line-height: 1.5;
 }
-.k-footer ul {
+.k-footer-columns ul {
   margin: var(--gap-2) 0 0;
   padding: 0;
   list-style: none;
 }
-.k-footer li a {
+.k-footer-columns li a {
   display: inline-flex;
   align-items: center;
   min-height: 2.25rem;
   color: inherit;
   text-decoration: none;
 }
-.k-footer li a:hover,
+.k-footer-columns li a:hover,
 .k-footer-maker a:not(.k-round) {
   color: var(--fg);
   text-decoration: underline;
@@ -113,7 +113,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: var(--gap-3);
-  margin: 0;
+  margin: var(--gap-7) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -123,12 +123,13 @@
   align-items: center;
   gap: var(--gap-4);
   height: 100%;
-  padding: var(--gap-4) var(--gap-5);
+  min-height: 5.25rem;
+  padding: var(--gap-3) var(--gap-5);
   border: 1px solid var(--line);
   border-radius: var(--round-card);
   background: var(--card);
-  color: var(--fg-soft);
-  font-size: var(--size-small);
+  color: var(--muted);
+  font-size: var(--size-meta);
   line-height: 1.45;
   text-decoration: none;
   transition: border-color var(--fade);
@@ -138,7 +139,8 @@
 }
 .k-family b {
   display: block;
-  font: 500 1.125rem / 1.3 var(--face-title);
+  color: var(--fg);
+  font: 500 1.0625rem / 1.35 var(--face-title);
 }
 @media (width < 60rem) {
   .k-footer-columns {

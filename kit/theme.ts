@@ -1,12 +1,14 @@
 const KEY = 'theme'
+const BAR = { light: '#f8f8f9', dark: '#010101' }
 
-/** Runs before the first paint: a page is light, whatever the system says, unless the reader chose dark. */
-export const themeScript = `(()=>{const f=()=>{let t;try{t=localStorage.getItem("${KEY}")}catch{}document.documentElement.classList.toggle("dark",t==="dark")};f();addEventListener("storage",f)})()`
+/** Runs before the first paint: a page is light, whatever the system says, unless the reader chose dark. Put it after the `theme-color` tag, which it keeps in step. */
+export const themeScript = `(()=>{const f=()=>{let t;try{t=localStorage.getItem("${KEY}")}catch{}const d=t==="dark";document.documentElement.classList.toggle("dark",d);document.querySelector('meta[name="theme-color"]')?.setAttribute("content",d?"${BAR.dark}":"${BAR.light}")};f();addEventListener("storage",f)})()`
 
 function turn(): void {
-  const dark = document.documentElement.classList.toggle('dark')
+  const theme = document.documentElement.classList.toggle('dark') ? 'dark' : 'light'
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[theme])
   try {
-    localStorage.setItem(KEY, dark ? 'dark' : 'light')
+    localStorage.setItem(KEY, theme)
   } catch {
     return
   }
