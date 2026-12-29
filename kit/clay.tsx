@@ -16,7 +16,7 @@ type ClayProps = {
   className?: string
 }
 
-/** One object of modelling clay. It is squashed when pressed and moves like stop motion, never like the interface around it. */
+/** One object of modelling clay. It leans when pointed at and is squashed when pressed, always in one smooth movement. */
 export const Clay = ({ piece, size, alt = '', first, arrives, lies, className }: ClayProps) => (
   <span
     className={cx('k-clay', className)}
