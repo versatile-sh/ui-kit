@@ -168,3 +168,13 @@
   display: inline-flex;
   margin-inline-start: auto;
 }
+@media (forced-colors: active) {
+  .k-popup-item:is([data-highlighted], [data-selected]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .k-tip {
+    border: 1px solid;
+  }
+}

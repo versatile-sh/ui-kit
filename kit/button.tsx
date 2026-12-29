@@ -49,7 +49,7 @@ export function RoundButton({ icon, label, quiet, size, className, children, ...
     'data-kind': quiet ? 'quiet' : undefined,
     'data-size': size,
     'aria-label': label,
-    title: label,
+    title: rest.title ?? label,
   }
   const inside = (
     <>

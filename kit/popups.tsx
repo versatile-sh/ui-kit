@@ -1,6 +1,6 @@
 'use client'
 
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import { cloneElement, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 import {
   Dialog as DialogRoot,
   DialogBackdrop,
@@ -110,10 +110,10 @@ export const Tip = ({
 }: {
   words: ReactNode
   side?: ComponentProps<typeof TooltipContent>['side']
-  children: ReactElement
+  children: ReactElement<{ title?: string }>
 }) => (
   <Tooltip>
-    <TooltipTrigger render={children} />
+    <TooltipTrigger render={cloneElement(children, { title: '' })} />
     <TooltipContent className="k-tip" side={side} sideOffset={8} collisionPadding={12}>
       {words}
     </TooltipContent>

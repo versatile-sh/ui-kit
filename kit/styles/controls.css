@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--gap-2);
+  max-width: 100%;
   height: var(--control-md);
   margin: 0;
   padding: 0 var(--gap-5);
@@ -271,6 +272,25 @@ button.k-input {
   width: 0.875rem;
   height: 0.875rem;
 }
+@media (width < 30rem) {
+  .k-button {
+    height: auto;
+    min-height: var(--control-md);
+    padding-block: var(--gap-2);
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    white-space: normal;
+  }
+  .k-button[data-size='small'] {
+    height: auto;
+    min-height: var(--control-sm);
+  }
+  .k-button[data-size='large'] {
+    height: auto;
+    min-height: var(--control-lg);
+  }
+}
 @media (pointer: coarse) {
   .k-segment {
     height: 2.5rem;
@@ -352,4 +372,30 @@ button.k-input {
 .k-slider-thumb:has(:focus-visible) {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .k-segmented-thumb,
+  .k-segmented[data-quiet] > .k-segmented-thumb,
+  .k-switch[data-checked],
+  .k-check[data-checked],
+  .k-slider-filled {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .k-segment:is([data-checked], [data-selected], [aria-current]),
+  .k-segmented[data-quiet] > .k-segment:is([data-checked], [data-selected], [aria-current]),
+  .k-check[data-checked] {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .k-switch > * {
+    background: ButtonText;
+  }
+  .k-switch[data-checked] > * {
+    background: HighlightText;
+  }
+  .k-slider-track {
+    outline: 1px solid ButtonBorder;
+  }
 }

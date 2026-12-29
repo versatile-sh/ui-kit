@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from '@ui-sdk/react/dialog'
 import { Icon } from './icon'
 import { KitLink } from './link'
@@ -22,10 +22,20 @@ export default function HeaderSheet({
   words: { menu: string; close: string }
   children?: ReactNode
 }) {
+  useEffect(() => {
+    if (!open) return undefined
+    const wide = matchMedia('(width >= 60rem)')
+    const shut = () => wide.matches && onOpenChange(false)
+    wide.addEventListener('change', shut)
+    return () => wide.removeEventListener('change', shut)
+  }, [open, onOpenChange])
   return (
     <Dialog open={open} onOpenChange={(next: boolean) => onOpenChange(next)}>
       <DialogBackdrop className="k-veil" />
-      <DialogContent className="k-sheet">
+      <DialogContent
+        className="k-sheet"
+        onClick={({ target }) => target instanceof Element && target.closest('a') && onOpenChange(false)}
+      >
         <DialogTitle className="k-hidden">{words.menu}</DialogTitle>
         <div className="k-sheet-head">
           {brand}
@@ -35,12 +45,7 @@ export default function HeaderSheet({
         </div>
         <nav className="k-sheet-nav" aria-label={words.menu}>
           {ways.map(({ href, label, current }) => (
-            <KitLink
-              key={href}
-              href={href}
-              aria-current={current ? 'page' : undefined}
-              onClick={() => onOpenChange(false)}
-            >
+            <KitLink key={href} href={href} aria-current={current ? 'page' : undefined}>
               {label}
             </KitLink>
           ))}
