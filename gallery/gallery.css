@@ -1,0 +1,46 @@
+@import '@ui-sdk/core/layer.css';
+@import '../kit/styles/index.css';
+
+.g-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-4);
+}
+.g-hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--gap-5);
+  padding-block: clamp(2.5rem, 8vh, 6rem) var(--gap-6);
+  text-align: center;
+}
+.g-hero h1 {
+  max-width: 14em;
+}
+.g-form {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--gap-5);
+}
+.g-clay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: var(--gap-6);
+}
+.g-accents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--gap-5);
+}
+.g-accents > * {
+  display: grid;
+  align-content: start;
+  gap: var(--gap-4);
+  justify-items: start;
+}
+.g-accents h3 {
+  font-size: var(--size-h2);
+}
