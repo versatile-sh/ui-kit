@@ -66,7 +66,9 @@ from there before writing a component.
 - White and quiet. Light is the default, dark is black. No glow, gradient text or decorative shadow.
 - One large thin sentence, then space. No label above a title, no section numbers, no all caps.
 - One main button in a view. Everything else is quiet.
-- The accent marks and does not colour. As text on white it is `--accent-ink`. Green, yellow and red are results.
+- The accent marks and does not colour. As text on white it is `--accent-ink`. Green, yellow and red are results:
+  `--good` is the fill, `--good-ink` the words on it, `--good-mark` a bar, a dot or a line. `--wait` and `--bad`
+  have the same three.
 - Three round corners and one small one: `--round-card`, `--round-control`, `--round-mark`, `--round-key`.
 - Colour, type size and corner come from `kit/styles/tokens.css` and from nowhere else.
 - Motion answers a touch, 0.12 to 0.3 s, transform and opacity. Everything works with reduced motion and without

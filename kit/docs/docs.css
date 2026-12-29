@@ -16,10 +16,10 @@
   --color-fd-accent-foreground: var(--fg);
   --color-fd-ring: var(--ring);
   --color-fd-info: var(--code-name);
-  --color-fd-success: var(--good-ink);
-  --color-fd-warning: var(--wait-ink);
-  --color-fd-error: var(--bad-ink);
-  --color-fd-idea: var(--wait-ink);
+  --color-fd-success: var(--good-mark);
+  --color-fd-warning: var(--wait-mark);
+  --color-fd-error: var(--bad-mark);
+  --color-fd-idea: var(--wait-mark);
 }
 
 #nd-notebook-layout {

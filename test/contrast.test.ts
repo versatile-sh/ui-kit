@@ -94,7 +94,7 @@ const TEXT: Pair[] = [
   ),
 ]
 
-const EDGES: Pair[] = ['--field-edge', '--ring'].flatMap((edge) =>
+const EDGES: Pair[] = ['--field-edge', '--ring', '--good-mark', '--bad-mark', '--wait-mark'].flatMap((edge) =>
   SURFACES.map((surface): Pair => [edge, surface]),
 )
 
@@ -118,7 +118,7 @@ describe.each(cases)('$accent $scheme', ({ scheme, values }) => {
     expect(short(TEXT, 4.5)).toEqual([])
   })
 
-  test('the edges of fields and the focus ring show at 3 to 1', () => {
+  test('the edges of fields, the focus ring and the bars and dots of a result show at 3 to 1', () => {
     expect(short(EDGES, 3)).toEqual([])
   })
 })

@@ -225,7 +225,7 @@ textarea.k-input {
   outline-offset: 1px;
 }
 .k-input:is([data-invalid], [aria-invalid='true']) {
-  border-color: var(--bad-ink);
+  border-color: var(--bad-mark);
 }
 button.k-input {
   display: inline-flex;

@@ -22,6 +22,9 @@
   --bad-ink: light-dark(#a3150b, #ffa89f);
   --wait: light-dark(#ffea80, #433600);
   --wait-ink: light-dark(#594400, #ffe16b);
+  --good-mark: light-dark(#159a55, #4fd58a);
+  --bad-mark: light-dark(#e23b2e, #ff7466);
+  --wait-mark: light-dark(#b07f00, #ffd83d);
 
   --code-name: light-dark(#1a55b0, #9cc4f2);
   --code-word: light-dark(#7a2f9c, #dba9f2);

@@ -51,7 +51,7 @@ const BUDGET: Record<string, number> = {
   'popups, loaded on reach': 101,
   segmented: 1,
   slider: 0.8,
-  css: 11,
+  css: 11.2,
 }
 
 describe('size, gzip', () => {

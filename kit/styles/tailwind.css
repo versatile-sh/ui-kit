@@ -23,6 +23,9 @@
   --color-bad-ink: var(--bad-ink);
   --color-wait: var(--wait);
   --color-wait-ink: var(--wait-ink);
+  --color-good-mark: var(--good-mark);
+  --color-bad-mark: var(--bad-mark);
+  --color-wait-mark: var(--wait-mark);
   --color-accent: var(--accent);
   --color-accent-stroke: var(--accent-stroke);
   --color-accent-hover: var(--accent-hover);
