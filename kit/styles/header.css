@@ -84,7 +84,10 @@
   gap: var(--gap-2);
   margin-inline-start: auto;
 }
-.k-tools .k-button,
+.k-tools .k-button {
+  min-height: var(--control-sm);
+  white-space: nowrap;
+}
 .k-tools .k-round {
   height: var(--control-sm);
 }
@@ -176,7 +179,7 @@
     display: none;
   }
 }
-@media (60rem <= width < 76rem) {
+@media (60rem <= width < 82rem) {
   .k-header-row {
     gap: var(--gap-3);
   }
@@ -193,6 +196,15 @@
     display: none;
   }
   .k-menu-button {
+    display: inline-flex;
+  }
+}
+@media (width < 70rem) and (scripting: enabled) {
+  .k-header[data-long] .k-header-row > .k-nav,
+  .k-header[data-long] .k-tools > :not([data-stays], .k-menu-button) {
+    display: none;
+  }
+  .k-header[data-long] .k-menu-button {
     display: inline-flex;
   }
 }

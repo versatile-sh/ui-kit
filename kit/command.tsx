@@ -16,20 +16,22 @@ export function CopyButton({ text, label, done }: { text: string; label: string;
     timer.current = setTimeout(() => setCopied(false), 1600)
   }
   return (
-    <RoundButton
-      className="k-copy"
-      icon="copy"
-      label={label}
-      quiet
-      size="small"
-      data-done={copied || undefined}
-      onClick={() => void copy().catch(() => undefined)}
-    >
-      <Icon name="check" />
+    <>
+      <RoundButton
+        className="k-copy"
+        icon="copy"
+        label={label}
+        quiet
+        size="small"
+        data-done={copied || undefined}
+        onClick={() => void copy().catch(() => undefined)}
+      >
+        <Icon name="check" />
+      </RoundButton>
       <span className="k-hidden" role="status">
         {copied ? done : ''}
       </span>
-    </RoundButton>
+    </>
   )
 }
 

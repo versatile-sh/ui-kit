@@ -5,21 +5,26 @@ import { Button, RoundButton } from './button'
 import { cx, vars } from './cx'
 import { Icon } from './icon'
 import { KitLink } from './link'
-import { switchTheme } from './theme'
+import { isDark, switchTheme } from './theme'
 
 const load = () => import('./header-sheet')
 const HeaderSheet = lazy(load)
 
 export type Way = { href: string; label: string; current?: boolean }
 
-/** Turns the page between light and dark, with the sun and the moon side by side. */
+const tell = (node: HTMLElement | null) => node?.setAttribute('aria-checked', String(isDark()))
+
+/** Turns the page between light and dark, with the sun and the moon side by side. Its label names the dark theme, which is on or off. */
 export const ThemeSwitch = ({ label }: { label: string }) => (
   <button
+    ref={tell}
     type="button"
+    role="switch"
+    aria-checked="false"
     className="k-turner k-theme"
     aria-label={label}
     title={label}
-    onClick={({ currentTarget }) => switchTheme(currentTarget)}
+    onClick={({ currentTarget }) => switchTheme(currentTarget, () => tell(currentTarget))}
   >
     <span className="k-turner-thumb" aria-hidden="true" />
     <span>
@@ -39,7 +44,12 @@ export const LanguageSwitch = ({ label, tongues }: { label: string; tongues: Ton
     className="k-turner"
     role="group"
     aria-label={label}
-    style={vars({ '--at': Math.max(0, tongues.findIndex(({ current }) => current)) })}
+    style={vars({
+      '--at': Math.max(
+        0,
+        tongues.findIndex(({ current }) => current),
+      ),
+    })}
   >
     <span className="k-turner-thumb" aria-hidden="true" />
     {tongues.map(({ href, tag, name, short, current }) => (
@@ -88,11 +98,12 @@ export function SiteHeader({
   const [open, setOpen] = useState(false)
   const [wanted, setWanted] = useState(false)
   const ready = () => void load()
+  const long = ways.length > 4
   const languages = tongues && tongues.length > 1 && (
     <LanguageSwitch label={words.language ?? ''} tongues={tongues} />
   )
   return (
-    <header {...rest} className={cx('k-header', className)}>
+    <header {...rest} className={cx('k-header', className)} data-long={long || undefined}>
       <div className="k-header-row">
         {leading}
         {brand}
@@ -141,7 +152,14 @@ export function SiteHeader({
       </div>
       {wanted && (
         <Suspense>
-          <HeaderSheet open={open} onOpenChange={setOpen} brand={brand} ways={ways} words={words}>
+          <HeaderSheet
+            open={open}
+            onOpenChange={setOpen}
+            until={long ? '70rem' : '60rem'}
+            brand={brand}
+            ways={ways}
+            words={words}
+          >
             {languages}
             {code && <RoundButton icon="github-logo" label={words.code ?? 'GitHub'} href={code} />}
             {action && (

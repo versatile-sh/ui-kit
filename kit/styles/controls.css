@@ -6,16 +6,17 @@
   justify-content: center;
   gap: var(--gap-2);
   max-width: 100%;
-  height: var(--control-md);
+  min-height: var(--control-md);
   margin: 0;
-  padding: 0 var(--gap-5);
+  padding: var(--gap-2) var(--gap-5);
   border: 1px solid var(--control-edge);
   border-radius: var(--round-control);
   background: transparent;
   color: var(--fg);
-  font: 400 var(--size-small) / 1 var(--face-text);
+  font: 400 var(--size-small) / 1.25 var(--face-text);
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
+  text-wrap: balance;
   cursor: pointer;
   transition:
     background-color var(--fade),
@@ -24,23 +25,24 @@
 }
 .k-round {
   width: var(--control-md);
+  height: var(--control-md);
+  min-height: 0;
   padding: 0;
 }
 .k-round > .k-icon {
   width: 1.25rem;
   height: 1.25rem;
 }
-.k-button[data-size='small'],
-.k-round[data-size='small'] {
-  height: var(--control-sm);
+.k-button[data-size='small'] {
+  min-height: var(--control-sm);
   padding-inline: var(--gap-4);
 }
 .k-round[data-size='small'] {
   width: var(--control-sm);
-  padding: 0;
+  height: var(--control-sm);
 }
 .k-button[data-size='large'] {
-  height: var(--control-lg);
+  min-height: var(--control-lg);
   padding-inline: 1.75rem;
   font-size: var(--size-body);
 }
@@ -272,28 +274,22 @@ button.k-input {
   width: 0.875rem;
   height: 0.875rem;
 }
-@media (width < 30rem) {
-  .k-button {
-    height: auto;
-    min-height: var(--control-md);
-    padding-block: var(--gap-2);
-    line-height: 1.25;
-    text-align: center;
-    text-wrap: balance;
-    white-space: normal;
-  }
-  .k-button[data-size='small'] {
-    height: auto;
-    min-height: var(--control-sm);
-  }
-  .k-button[data-size='large'] {
-    height: auto;
-    min-height: var(--control-lg);
-  }
-}
 @media (pointer: coarse) {
   .k-segment {
-    height: 2.5rem;
+    height: 2.75rem;
+  }
+  .k-round,
+  .k-check {
+    position: relative;
+  }
+  :is(.k-round, .k-check, .k-switch, .k-theme)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: 2.75rem;
+    translate: -50% -50%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -341,7 +337,7 @@ button.k-input {
   align-items: center;
   height: 2.5rem;
   cursor: pointer;
-  touch-action: pan-y;
+  touch-action: pan-y !important;
 }
 .k-slider-track {
   position: relative;

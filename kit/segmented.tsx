@@ -66,12 +66,7 @@ export const Panes = ({
     <TabsList className="k-segmented" aria-label={label}>
       <TabsIndicator className="k-segmented-thumb" />
       {panes.map((pane) => (
-        <TabsTab
-          key={pane.value}
-          className="k-segment"
-          value={pane.value}
-          disabled={pane.disabled ?? false}
-        >
+        <TabsTab key={pane.value} className="k-segment" value={pane.value} disabled={pane.disabled ?? false}>
           {pane.label}
         </TabsTab>
       ))}

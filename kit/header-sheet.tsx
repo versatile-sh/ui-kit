@@ -10,6 +10,7 @@ import type { Way } from './header'
 export default function HeaderSheet({
   open,
   onOpenChange,
+  until,
   brand,
   ways,
   words,
@@ -17,6 +18,8 @@ export default function HeaderSheet({
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
+  /** The width of the window from which the header shows its links by itself. */
+  until: string
   brand: ReactNode
   ways: Way[]
   words: { menu: string; close: string }
@@ -24,11 +27,11 @@ export default function HeaderSheet({
 }) {
   useEffect(() => {
     if (!open) return undefined
-    const wide = matchMedia('(width >= 60rem)')
+    const wide = matchMedia(`(width >= ${until})`)
     const shut = () => wide.matches && onOpenChange(false)
     wide.addEventListener('change', shut)
     return () => wide.removeEventListener('change', shut)
-  }, [open, onOpenChange])
+  }, [open, onOpenChange, until])
   return (
     <Dialog open={open} onOpenChange={(next: boolean) => onOpenChange(next)}>
       <DialogBackdrop className="k-veil" />

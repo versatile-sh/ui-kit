@@ -142,6 +142,11 @@
   color: var(--fg);
   font: 500 1.0625rem / 1.35 var(--face-title);
 }
+@media (pointer: coarse) {
+  .k-footer-columns li a {
+    min-height: 2.75rem;
+  }
+}
 @media (width < 60rem) {
   .k-footer-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));

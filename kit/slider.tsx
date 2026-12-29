@@ -36,6 +36,7 @@ export const Slider = ({
       min={min}
       max={max}
       step={step}
+      thumbAlignment="edge"
       {...(format ? { format } : {})}
     >
       <div className="k-slider-head">
