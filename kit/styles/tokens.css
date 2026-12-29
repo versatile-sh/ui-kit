@@ -10,7 +10,6 @@
   --line-strong: light-dark(#c6c6cd, #36363a);
   --wash: light-dark(rgb(20 20 28 / 0.05), rgb(255 255 255 / 0.055));
   --wash-strong: light-dark(rgb(20 20 28 / 0.09), rgb(255 255 255 / 0.1));
-  --control: light-dark(#f7f7f8, #131314);
   --control-edge: light-dark(#dcdce2, #27272a);
   --field-edge: light-dark(#85868f, #74757d);
   --veil: light-dark(rgb(17 17 19 / 0.32), rgb(0 0 0 / 0.66));

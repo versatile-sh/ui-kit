@@ -12,34 +12,30 @@ html {
 html.dark {
   color-scheme: dark;
 }
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent-stroke) transparent;
-}
-@supports selector(::-webkit-scrollbar) {
+@supports not selector(::-webkit-scrollbar) {
   * {
-    scrollbar-width: auto;
-    scrollbar-color: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-stroke) transparent;
   }
-  ::-webkit-scrollbar {
-    width: 0.75rem;
-    height: 0.75rem;
-  }
-  ::-webkit-scrollbar-button {
-    display: none;
-  }
-  ::-webkit-scrollbar-track,
-  ::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    border: 0.1875rem solid transparent;
-    border-radius: 1rem;
-    background: var(--accent-stroke) padding-box;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    border-width: 0.125rem;
-  }
+}
+::-webkit-scrollbar {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 0.1875rem solid transparent;
+  border-radius: 1rem;
+  background: var(--accent-stroke) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 0.125rem;
 }
 [id] {
   scroll-margin-top: calc(var(--header-h) + var(--gap-4));

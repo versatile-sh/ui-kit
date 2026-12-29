@@ -83,10 +83,10 @@
   clip-path: inset(0 100% 0 0);
 }
 .k-phrase[data-state='seen'] .k-phrase-ink {
-  animation: k-phrase-ink 0.8s cubic-bezier(0.55, 0, 0.3, 1) calc(var(--letter) * 0.08s + 0.4s) both;
+  animation: k-phrase-ink 0.8s var(--glide) calc(var(--letter) * 0.08s + 0.4s) both;
 }
 .k-phrase[data-state='seen'] .k-phrase-trace {
-  animation: k-phrase-trace 1.1s cubic-bezier(0.55, 0, 0.3, 1) calc(var(--letter) * 0.08s) both;
+  animation: k-phrase-trace 1.1s var(--glide) calc(var(--letter) * 0.08s) both;
 }
 @keyframes k-phrase-ink {
   from {

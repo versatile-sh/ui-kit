@@ -1,27 +1,23 @@
 @font-face {
   font-family: 'Space Grotesk';
-  font-style: normal;
   font-display: fallback;
   font-weight: 300 700;
   src: url('../fonts/space-grotesk.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Noto Sans';
-  font-style: normal;
   font-display: fallback;
   font-weight: 100 500;
   src: url('../fonts/noto-sans-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Noto Sans';
-  font-style: normal;
   font-display: fallback;
   font-weight: 600 900;
   src: url('../fonts/noto-sans-600.woff2') format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
-  font-style: normal;
   font-display: fallback;
   font-weight: 100 800;
   src: url('../fonts/jetbrains-mono.woff2') format('woff2');
