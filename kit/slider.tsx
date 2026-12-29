@@ -2,6 +2,7 @@
 
 import { useId, type ReactNode } from 'react'
 import { vars } from './cx'
+import './styles/slider.css'
 
 /** A number on a scale, with its label and its value above the track. */
 export function Slider({

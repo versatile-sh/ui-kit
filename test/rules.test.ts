@@ -8,20 +8,13 @@ const forced = (name: string) => sheet(name).split('@media (forced-colors: activ
 
 describe('rules that only a real browser shows', () => {
   test.each([
-    [
-      'controls',
-      [
-        '.k-segmented::before',
-        ':is(.k-switch, .k-check):checked',
-        '.k-slider-control',
-        '--chosen: Highlight;',
-      ],
-    ],
+    ['controls', ['.k-segmented::before', ':is(.k-switch, .k-check):checked', '--chosen: Highlight;']],
     [
       'header',
       ['.k-nav-link[aria-current]', '.k-turner > .k-turner-thumb', '.k-sheet-nav > a[aria-current]'],
     ],
     ['popups', ['.k-popup-item', '.k-tip']],
+    ['slider', ['.k-slider-control']],
   ])('%s keeps its chosen states in forced colours', (name, selectors) => {
     expect(selectors.filter((selector) => !forced(name).includes(selector))).toEqual([])
   })
@@ -48,7 +41,7 @@ describe('rules that only a real browser shows', () => {
   })
 
   test('a swipe that starts on a slider still scrolls the page', () => {
-    expect(sheet('controls')).toContain('touch-action: pan-y;')
+    expect(sheet('slider')).toContain('touch-action: pan-y;')
   })
 
   test('a chosen segment shows its colour where the thumb cannot follow it', () => {

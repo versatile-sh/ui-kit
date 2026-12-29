@@ -54,6 +54,9 @@ const BUDGET: Record<string, number> = {
   css: 11.2,
 }
 
+/** The sheets that a part brings by itself, so that a page without the part does not load them. */
+const OWN: Record<string, number> = { 'styles/slider.css': 0.7 }
+
 describe('size, gzip', () => {
   test('JavaScript of each way into the kit', async () => {
     const entries = {
@@ -73,10 +76,11 @@ describe('size, gzip', () => {
     expect(Object.entries(sizes).filter(([name, size]) => size > (BUDGET[name] ?? 0))).toEqual([])
   }, 60_000)
 
-  test('all the style sheets', () => {
+  test('the style sheets a site loads', () => {
     const size = kB(
       zipped(
         filesOf(/\.css$/)
+          .filter(({ file }) => !(file in OWN))
           .map(({ text }) => text)
           .join('\n'),
       ),
@@ -84,4 +88,16 @@ describe('size, gzip', () => {
     console.log('kB gzip css', size)
     expect(size).toBeLessThanOrEqual(BUDGET['css'] ?? 0)
   })
+
+  test.each(Object.entries(OWN))(
+    '%s comes with its part and keeps the order of the layers',
+    (file, budget) => {
+      const own = filesOf(/\.css$/).find((sheet) => sheet.file === file)!.text
+      const brought = filesOf(/\.tsx$/).filter(({ text }) => text.includes(`import './${file}'`))
+      console.log('kB gzip', file, kB(zipped(own)))
+      expect(kB(zipped(own))).toBeLessThanOrEqual(budget)
+      expect(brought).toHaveLength(1)
+      expect(own).toStartWith('@layer ui-sdk, theme, base, kit, components, utilities;\n@layer kit {')
+    },
+  )
 })
