@@ -1,3 +1,8 @@
+@media (hover: hover) {
+  .k-popup-item:hover {
+    background: var(--wash);
+  }
+}
 .k-popup {
   box-sizing: border-box;
   min-width: max(12rem, var(--anchor-width, 0rem));
@@ -40,7 +45,7 @@
   text-decoration: none;
   cursor: pointer;
 }
-.k-popup-item:is([data-highlighted], :hover) {
+.k-popup-item[data-highlighted] {
   background: var(--wash);
   outline: none;
 }
@@ -228,15 +233,20 @@
     white-space: normal;
     cursor: pointer;
   }
-  .k-select option:is(:hover, :focus-visible) {
+  .k-select option:focus-visible {
     outline: none;
     background: var(--wash);
+  }
+  @media (hover: hover) {
+    .k-select option:not(:checked):hover {
+      background: var(--wash);
+    }
   }
   .k-select option:checked {
     background: var(--accent);
     color: var(--on-accent);
   }
-  .k-select option:checked:is(:hover, :focus-visible) {
+  .k-select option:checked:focus-visible {
     background: var(--accent-hover);
     box-shadow: inset 0 0 0 1px var(--accent-stroke);
   }

@@ -1,5 +1,13 @@
 @layer ui-sdk, theme, base, kit, components, utilities;
 @layer kit {
+  @media (hover: hover) {
+    .k-slider-control:enabled:hover::-webkit-slider-thumb {
+      border-color: var(--fg);
+    }
+    .k-slider-control:enabled:hover::-moz-range-thumb {
+      border-color: var(--fg);
+    }
+  }
   .k-slider {
     display: grid;
     min-width: 0;
@@ -52,12 +60,6 @@
     border: 1px solid var(--field-edge);
     border-radius: 0.875rem 0.875rem 0.875rem 0.25rem;
     background: var(--raised);
-  }
-  .k-slider-control:enabled:hover::-webkit-slider-thumb {
-    border-color: var(--fg);
-  }
-  .k-slider-control:enabled:hover::-moz-range-thumb {
-    border-color: var(--fg);
   }
   .k-slider-control:focus-visible {
     outline: none;

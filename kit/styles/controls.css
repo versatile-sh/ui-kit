@@ -1,3 +1,20 @@
+@media (hover: hover) {
+  :is(.k-button:not([data-kind='main']), .k-round):hover {
+    background: var(--wash);
+  }
+  .k-button[data-kind='main']:hover {
+    --sunk: 2px;
+  }
+  .k-button[data-kind='main']:hover > .k-icon:last-child {
+    translate: 3px 0;
+  }
+  .k-segment:hover {
+    color: var(--fg);
+  }
+  .k-input:hover {
+    border-color: var(--fg-soft);
+  }
+}
 .k-button,
 .k-round {
   position: relative;
@@ -47,9 +64,6 @@
   padding-inline: 1.75rem;
   font-size: var(--size-body);
 }
-:is(.k-button:not([data-kind='main']), .k-round):hover {
-  background: var(--wash);
-}
 :is(.k-button, .k-round, .k-nav-link)::after {
   content: '';
   position: absolute;
@@ -83,17 +97,11 @@
 .k-button[data-kind='main']::after {
   translate: 0 calc(-1 * var(--sunk));
 }
-.k-button[data-kind='main']:hover {
-  --sunk: 2px;
-}
 .k-button[data-kind='main']:active {
   --sunk: var(--lift);
 }
 .k-button[data-kind='main'] > .k-icon:last-child {
   transition: translate var(--press) var(--settle);
-}
-.k-button[data-kind='main']:hover > .k-icon:last-child {
-  translate: 3px 0;
 }
 :is(.k-button, .k-round):is(:disabled, [aria-disabled='true']) {
   opacity: 0.5;
@@ -145,9 +153,6 @@
 }
 .k-segmented[data-fill] > .k-segment {
   flex: 1 0 auto;
-}
-.k-segment:hover {
-  color: var(--fg);
 }
 .k-segment:is([aria-selected='true'], [aria-pressed='true'], [aria-current], :has(:checked)) {
   background: var(--chosen);
@@ -231,9 +236,6 @@ textarea.k-input {
 .k-input::placeholder {
   color: var(--muted);
   opacity: 1;
-}
-.k-input:hover {
-  border-color: var(--fg-soft);
 }
 .k-input:focus-visible {
   outline-offset: 1px;

@@ -1,3 +1,8 @@
+@media (hover: hover) {
+  .k-fold > summary:hover > .k-icon {
+    color: var(--fg);
+  }
+}
 .k-page,
 .k-wide {
   width: min(100% - 2 * var(--side), var(--frame));
@@ -108,9 +113,6 @@
   margin-inline-start: auto;
   color: var(--muted);
   transition: rotate var(--close) var(--settle);
-}
-.k-fold > summary:hover > .k-icon {
-  color: var(--fg);
 }
 .k-fold[open] > summary > .k-icon {
   rotate: 180deg;

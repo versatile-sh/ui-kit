@@ -1,3 +1,23 @@
+@media (hover: hover) {
+  :is(#nd-sidebar, #nd-sidebar-mobile)
+    :is(a, button):not(.k-round, [aria-current='page'], [data-active='true']):hover,
+  .prose figure.shiki button:hover,
+  .prose [role='tab']:hover {
+    background: var(--wash);
+    color: var(--fg);
+  }
+  :is(#nd-toc, [data-toc-popover]) a:hover {
+    color: var(--fg);
+  }
+  #nd-page > :last-child > a:hover,
+  .prose [data-card]:not(:is(h1, h2, h3, h4) > a):hover {
+    border-color: var(--line-strong);
+    background: var(--card);
+  }
+  .prose a:not([data-card], .k-button, .k-round, .k-segment):hover {
+    text-decoration-color: currentColor;
+  }
+}
 :root {
   --color-fd-background: var(--ground);
   --color-fd-foreground: var(--fg);
@@ -77,10 +97,6 @@
   font-size: var(--size-small);
   line-height: 1.5rem;
 }
-:is(#nd-sidebar, #nd-sidebar-mobile) :is(a, button):not(.k-round):hover {
-  background: var(--wash);
-  color: var(--fg);
-}
 :is(#nd-sidebar, #nd-sidebar-mobile) :is(a, button):focus-visible {
   outline-offset: -2px;
 }
@@ -88,10 +104,6 @@
   color: var(--fg);
 }
 :is(#nd-sidebar, #nd-sidebar-mobile) :is([aria-current='page'], [data-active='true']):not(.k-round) {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-:is(#nd-sidebar, #nd-sidebar-mobile) :is([aria-current='page'], [data-active='true']):not(.k-round):hover {
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -139,7 +151,7 @@
   font-size: var(--size-meta);
   line-height: 1.45;
 }
-:is(#nd-toc, [data-toc-popover]) a:is(:hover, [data-active='true']) {
+:is(#nd-toc, [data-toc-popover]) a[data-active='true'] {
   color: var(--fg);
 }
 :is(#nd-toc, [data-toc-popover]) code {
@@ -204,10 +216,6 @@
   color: var(--fg);
   font-size: var(--size-body);
 }
-#nd-page > :last-child > a:hover {
-  border-color: var(--line-strong);
-  background: var(--card);
-}
 #nd-page > :last-child > a > p {
   color: var(--muted);
   font-size: var(--size-meta);
@@ -258,9 +266,6 @@
   text-decoration-color: var(--accent-stroke);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.28em;
-}
-.prose a:not([data-card], .k-button, .k-round, .k-segment):hover {
-  text-decoration-color: currentColor;
 }
 .prose :is(h1, h2, h3, h4) > a[data-card] {
   text-decoration: none;
@@ -347,10 +352,6 @@
   color: var(--muted);
   backdrop-filter: none;
 }
-.prose figure.shiki button:hover {
-  background: var(--wash);
-  color: var(--fg);
-}
 .prose figure.shiki button[data-checked] {
   background: var(--accent);
   color: var(--on-accent);
@@ -367,10 +368,6 @@
   color: var(--fg-soft);
   font-size: var(--size-meta);
   font-weight: 400;
-}
-.prose [role='tab']:hover {
-  background: var(--wash);
-  color: var(--fg);
 }
 .prose [role='tab']:is([aria-selected='true'], [data-active]) {
   background: var(--accent);
@@ -444,10 +441,6 @@
   border-radius: var(--round-card);
   background: var(--card);
   box-shadow: none;
-}
-.prose [data-card]:not(:is(h1, h2, h3, h4) > a):hover {
-  border-color: var(--line-strong);
-  background: var(--card);
 }
 .prose .fd-steps {
   border-color: var(--line);

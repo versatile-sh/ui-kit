@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { VERSATILE } from '../kit/wordmark'
-import { filesOf } from './styles'
+import { filesOf, selectorsOf } from './styles'
 
 const sheet = (name: string) => filesOf(/\.css$/).find(({ file }) => file === `styles/${name}.css`)!.text
 const docs = filesOf(/\.css$/).find(({ file }) => file === 'docs/docs.css')!.text
@@ -38,6 +38,18 @@ describe('rules that only a real browser shows', () => {
     expect(controls).toContain('  translate: 0 var(--sunk);')
     expect(controls).toContain('::after {\n  translate: 0 calc(-1 * var(--sunk));')
     expect(controls).toContain('inset: -1px -1px calc(-1px - var(--lift, 0px));')
+  })
+
+  test('a look for hover stands only where something can hover, and a tap leaves no flash', () => {
+    const loose = filesOf(/\.css$/).flatMap(({ file, text }) =>
+      selectorsOf(text)
+        .filter(
+          ({ selector, under }) => selector.includes(':hover') && !under.includes('@media (hover: hover)'),
+        )
+        .map(({ selector }) => `${file}: ${selector}`),
+    )
+    expect(loose).toEqual(['styles/base.css: ::-webkit-scrollbar-thumb:hover'])
+    expect(sheet('base')).toContain('-webkit-tap-highlight-color: transparent;')
   })
 
   test('a swipe that starts on a slider still scrolls the page', () => {
