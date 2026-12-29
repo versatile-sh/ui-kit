@@ -37,7 +37,9 @@ from somewhere else.
 5. In the head: `<meta name="theme-color" content="#f8f8f9">`, then `themeScript` inline.
 6. `<html data-product="mitoshi|bench|setsuzoku">` picks the accent. Without it the accent is lime.
 7. One `LinkProvider` at the root, with the link of the site's router.
-8. Add `node app/kit/verify.mjs` to the site's check. It fails when the copy was edited, or has a file more or less.
+8. With Vite, keep the pictures out of the scripts:
+   `build: { assetsInlineLimit: (file) => (file.endsWith('.webp') ? false : undefined) }`.
+9. Add `node app/kit/verify.mjs` to the site's check. It fails when the copy was edited, or has a file more or less.
 
 Never edit the copy. A change goes here and is synced again. What only one site needs goes in that site's own CSS.
 
