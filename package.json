@@ -1,6 +1,6 @@
 {
   "name": "ui-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "The shared look of every Versatile website",
@@ -26,6 +26,7 @@
     "opentype.js": "2.0.2",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
+    "playwright-core": "1.66.1",
     "typescript": "7.1.2",
     "vite": "8.4.4"
   },
@@ -37,6 +38,7 @@
     "format": "oxfmt bin kit test gallery",
     "format:check": "oxfmt --check bin kit test gallery",
     "test": "bun test",
+    "walk": "bun test/walk.ts",
     "check": "bun run types && bun run lint && bun run format:check && bun run test"
   }
 }

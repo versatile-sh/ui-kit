@@ -5,6 +5,8 @@
 - Look in the gallery (`bun run gallery`) before adding a part. A new part or state gets an entry there and a test.
 - `kit/drawings.ts` comes from `bin/icons.ts`, `gallery/phrase.ts` from `bin/phrase.ts`. Do not edit them by hand.
 - No new dependency in `package.json` without a reason a reviewer can check.
-- Run `bun run check` before saying something works, and look at the changed screens at 390 and 1440, light and dark.
+- What the browser has is used as it is: a field, a list, a range, a radio. UI SDK is only for what opens over the
+  page, in a file of its own that `Later` fetches. Never import it from a part that shows at once.
+- Run `bun run check` and `bun run walk` before saying something works, and look at the changed screens at 390 and 1440, light and dark.
 - A size over budget is a finding. Do not raise the budget to pass.
 - No inline comments. A short doc comment on an exported symbol, kept true.

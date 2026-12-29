@@ -6,7 +6,7 @@ import { Icon } from './icon'
 import { KitLink } from './link'
 import type { Way } from './header'
 
-/** The menu of a phone. It is a file of its own, so that a page loads it only when somebody reaches for the menu. */
+/** The menu of a phone. It is a file of its own, so that a page fetches it only when somebody reaches for the menu. */
 export default function HeaderSheet({
   open,
   onOpenChange,
@@ -37,6 +37,7 @@ export default function HeaderSheet({
       <DialogBackdrop className="k-veil" />
       <DialogContent
         className="k-sheet"
+        finalFocus=".k-menu-button"
         onClick={({ target }) => target instanceof Element && target.closest('a') && onOpenChange(false)}
       >
         <DialogTitle className="k-hidden">{words.menu}</DialogTitle>

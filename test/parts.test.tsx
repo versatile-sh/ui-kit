@@ -13,10 +13,11 @@ import {
 } from '../kit'
 import { Check, Select, Switch, TextArea, TextField } from '../kit/form'
 import { Dialog, Menu, Tip } from '../kit/popups'
+import { Later } from '../kit/reach'
 import { Panes, Segmented } from '../kit/segmented'
 import { Slider } from '../kit/slider'
 import { themeScript } from '../kit/theme'
-import { all, click, get, nameOf, press, render, settle } from './dom'
+import { all, appears, click, get, hasFocus, nameOf, press, render, settle, write } from './dom'
 
 const happy = (window as unknown as { happyDOM: { setViewport(size: { width: number }): void } }).happyDOM
 const Routed = ({ children, ...props }: LinkProps) => (
@@ -80,15 +81,25 @@ describe('Segmented', () => {
     )
   }
 
-  test('is a named group of radios moved by the arrows', async () => {
+  test('is a named group of radios that share one name, so the browser moves them by the arrows', async () => {
     await render(<Held />)
     expect(nameOf(get('[role=radiogroup]'))).toBe('System')
-    const [linux, mac] = all('[role=radio]')
+    const [linux, mac] = all('input[type=radio]') as HTMLInputElement[]
     expect([linux, mac].map((radio) => nameOf(radio!))).toEqual(['Linux', 'macOS'])
-    act(() => linux!.focus())
-    await press('ArrowRight')
-    expect(document.activeElement).toBe(mac!)
-    expect(mac!.getAttribute('aria-checked')).toBe('true')
+    expect(linux!.name).not.toBe('')
+    expect(mac!.name).toBe(linux!.name)
+    await click(mac!)
+    expect([linux!.checked, mac!.checked]).toEqual([false, true])
+  })
+
+  test('two of them on one page do not share their name', async () => {
+    await render(
+      <>
+        <Held />
+        <Held />
+      </>,
+    )
+    expect(new Set((all('input[type=radio]') as HTMLInputElement[]).map(({ name }) => name)).size).toBe(2)
   })
 })
 
@@ -106,12 +117,33 @@ describe('Panes', () => {
     expect(nameOf(get('[role=tablist]'))).toBe('Install')
     expect(all('[role=tabpanel]').map((pane) => pane.textContent)).toEqual(['go install', 'brew install'])
     const [go, brew] = all('[role=tab]')
+    expect(all('[role=tab]').map((tab) => tab.tabIndex)).toEqual([0, -1])
     act(() => go!.focus())
     await press('ArrowRight')
-    expect(document.activeElement).toBe(brew!)
-    await click(brew!)
+    expect(hasFocus(brew)).toBe(true)
     expect(brew!.getAttribute('aria-selected')).toBe('true')
-    expect(all('[role=tabpanel]')[0]!.hidden).toBe(true)
+    expect(all('[role=tab]').map((tab) => tab.tabIndex)).toEqual([-1, 0])
+    expect(all('[role=tabpanel]').map((pane) => pane.hidden)).toEqual([true, false])
+    await press('ArrowRight')
+    expect(hasFocus(go)).toBe(true)
+    await press('End')
+    expect(hasFocus(brew)).toBe(true)
+    await press('Home')
+    expect(go!.getAttribute('aria-selected')).toBe('true')
+  })
+
+  test('shows the first pane without a script', () => {
+    const html = renderToStaticMarkup(
+      <Panes
+        label="Install"
+        panes={[
+          { value: 'go', label: 'Go', pane: 'go install' },
+          { value: 'brew', label: 'Homebrew', pane: 'brew install' },
+        ]}
+      />,
+    )
+    expect(html.match(/hidden=""/g)).toHaveLength(1)
+    expect(html).toContain('go install')
   })
 })
 
@@ -128,9 +160,9 @@ describe('form', () => {
     )
     expect(nameOf(get('input.k-input'))).toBe('Name')
     expect(nameOf(get('textarea'))).toBe('Message')
-    expect(nameOf(get('[role=combobox]'))).toContain('Team')
+    expect(nameOf(get('select'))).toBe('Team')
     expect(nameOf(get('[role=switch]'))).toBe('Clean my voice')
-    expect(nameOf(get('[role=checkbox]'))).toBe('Remember me')
+    expect(nameOf(get('input.k-check'))).toBe('Remember me')
     const described = get('input.k-input').getAttribute('aria-describedby') ?? ''
     expect(document.getElementById(described)?.textContent).toBe('Shown to everybody.')
   })
@@ -144,44 +176,93 @@ describe('form', () => {
       </>,
     )
     await click(get('[role=switch]'))
-    await click(get('[role=checkbox]'))
+    await click(get('.k-check'))
     expect(heard.mock.calls.map(([next]) => next)).toEqual([true, false])
   })
 
-  test('Select opens on intent, chooses, and gives the focus back', async () => {
+  test('Select reports the choice, and shows its placeholder until there is one', async () => {
     const chosen = mock<(next: string) => void>(() => undefined)
-    await render(<Select label="Team" items={items} value="5" onChange={chosen} />)
-    expect(all('[role=option]').filter((o) => !o.closest('[hidden]'))).toHaveLength(0)
-    const trigger = get('[role=combobox]')
-    await click(trigger)
-    expect(all('[role=option]').map((option) => nameOf(option))).toEqual(['5 people', '10 people'])
-    await press('Escape')
-    await settle(50)
-    expect(trigger.getAttribute('aria-expanded')).toBe('false')
-    expect(document.activeElement).toBe(trigger)
+    await render(
+      <>
+        <Select label="Team" items={items} value="5" onChange={chosen} />
+        <Select label="Plan" items={items} placeholder="Choose one" />
+      </>,
+    )
+    const [team, plan] = all('select') as HTMLSelectElement[]
+    expect([...team!.options].map(({ text }) => text)).toEqual(['5 people', '10 people'])
+    expect(team!.value).toBe('5')
+    await write(team!, '10')
+    expect(chosen).toHaveBeenCalledWith('10')
+    expect([plan!.value, plan!.options[0]!.text, plan!.options[0]!.disabled]).toEqual([
+      '',
+      'Choose one',
+      true,
+    ])
+  })
+
+  test('says in the page why a value cannot be sent, and takes the reader to the first one', async () => {
+    await render(
+      <form>
+        <TextField label="Name" />
+        <TextField label="Email" note="With an at sign." required />
+        <TextField label="Company" required />
+      </form>,
+    )
+    const [, email, company] = all('input') as HTMLInputElement[]
+    await act(async () => get<HTMLFormElement>('form').requestSubmit())
+    await settle()
+    expect(hasFocus(email)).toBe(true)
+    expect(all('.k-field-error')).toHaveLength(2)
+    expect([email, company].map((field) => field!.getAttribute('aria-invalid'))).toEqual(['true', 'true'])
+    const said = (email!.getAttribute('aria-describedby') ?? '')
+      .split(' ')
+      .map((id) => document.getElementById(id)?.className)
+    expect(said).toEqual(['k-field-note', 'k-field-error'])
+    await write(email!, 'ada@go.dev')
+    expect(all('.k-field-error')).toHaveLength(1)
+    expect(email!.hasAttribute('aria-invalid')).toBe(false)
+  })
+
+  test('shows the error of the site', async () => {
+    await render(<TextField label="Email" error="This address is taken." />)
+    const input = get('input')
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    expect(document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
+      'This address is taken.',
+    )
   })
 })
 
 describe('Slider', () => {
-  test('is named and moves by the keyboard to both ends', async () => {
+  test('is named, reports a number and says its value in words', async () => {
+    const heard = mock<(next: number) => void>(() => undefined)
     const Held = () => {
       const [value, setValue] = useState(10)
-      return <Slider label="People" min={5} max={50} step={5} value={value} onChange={setValue} />
+      const change = (next: number) => {
+        heard(next)
+        setValue(next)
+      }
+      return (
+        <Slider
+          label="People"
+          min={5}
+          max={50}
+          step={5}
+          value={value}
+          onChange={change}
+          format={(people) => `${people} people`}
+        />
+      )
     }
     await render(<Held />)
-    const thumb = get('input[type=range]')
-    const now = () => (thumb as HTMLInputElement).value
-    expect(nameOf(thumb)).toBe('People')
-    act(() => thumb.focus())
-    await press('ArrowRight')
-    expect(now()).toBe('15')
-    await press('End')
-    expect(now()).toBe('50')
-    await press('ArrowRight')
-    expect(now()).toBe('50')
-    await press('Home')
-    expect(now()).toBe('5')
-    expect(get('.k-slider-value').textContent).toBe('5')
+    const range = get<HTMLInputElement>('input[type=range]')
+    expect(nameOf(range)).toBe('People')
+    expect([range.min, range.max, range.step]).toEqual(['5', '50', '5'])
+    await write(range, '50')
+    expect(heard).toHaveBeenCalledWith(50)
+    expect(range.getAttribute('aria-valuetext')).toBe('50 people')
+    expect(get('.k-slider-value').textContent).toBe('50 people')
+    expect(range.style.getPropertyValue('--part')).toBe('1')
   })
 })
 
@@ -194,14 +275,50 @@ describe('Dialog', () => {
     )
     const trigger = get('button')
     expect(document.querySelector('[role=dialog]:not([hidden])')).toBeNull()
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
     await click(trigger)
-    const dialog = get('[role=dialog]')
+    const dialog = await appears('[role=dialog]')
+    expect(trigger.getAttribute('aria-expanded')).toBe('true')
     expect(nameOf(dialog)).toBe('Talk to us')
     expect(dialog.contains(document.activeElement)).toBe(true)
     await press('Escape')
     await settle(100)
     expect(document.querySelector('[role=dialog]:not([hidden])')).toBeNull()
-    expect(document.activeElement).toBe(trigger)
+    expect(hasFocus(trigger)).toBe(true)
+  })
+})
+
+describe('Later', () => {
+  test('closes again when its file does not come, and asks again at the next press', async () => {
+    let tries = 0
+    const load = async () => {
+      if (++tries === 1) throw new Error('offline')
+      return { default: ({ open }: { open: boolean }) => <p id="late">{String(open)}</p> }
+    }
+    const Held = () => {
+      const [open, setOpen] = useState(false)
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>{String(open)}</button>
+          <Later load={load} lost={() => setOpen(false)} part={{ open }} />
+        </>
+      )
+    }
+    await render(<Held />)
+    await click(get('button'))
+    expect([get('button').textContent, all('#late').length]).toEqual(['false', 0])
+    await click(get('button'))
+    expect(get('#late').textContent).toBe('true')
+  })
+})
+
+describe('Dialog held outside', () => {
+  test('opens without a trigger and asks to close', async () => {
+    const asked = mock<(open: boolean) => void>(() => undefined)
+    await render(<Dialog open onOpenChange={asked} title="Settings" close="Close" />)
+    await appears('[role=dialog]')
+    await click(get('[role=dialog] button'))
+    expect(asked).toHaveBeenCalledWith(false)
   })
 })
 
@@ -219,14 +336,37 @@ describe('Menu', () => {
       />,
     )
     const trigger = get('button')
+    const shown = () => trigger.getAttribute('aria-expanded')
+    expect([trigger.getAttribute('aria-haspopup'), shown()]).toEqual(['menu', 'false'])
     await click(trigger)
+    await appears('[role=menuitem]')
+    expect(shown()).toBe('true')
     expect(all('[role=menuitem]').map((item) => nameOf(item))).toEqual(['English', 'Português'])
     await press('Escape')
     await settle(50)
-    expect(document.activeElement).toBe(trigger)
+    expect(hasFocus(trigger)).toBe(true)
+    expect(shown()).toBe('false')
     await click(trigger)
     await click(all('[role=menuitem]')[0]!)
     expect(acted).toHaveBeenCalledWith('en')
+    expect(shown()).toBe('false')
+  })
+
+  test('opens at its last item with the arrow up', async () => {
+    await render(
+      <Menu
+        trigger={<Button>Language</Button>}
+        actions={[
+          { value: 'en', label: 'English' },
+          { value: 'pt', label: 'Português' },
+        ]}
+      />,
+    )
+    act(() => get('button').focus())
+    await press('ArrowUp')
+    await appears('[role=menuitem]')
+    await settle(50)
+    expect(nameOf(document.activeElement!)).toBe('Português')
   })
 })
 
@@ -239,6 +379,28 @@ describe('Tip', () => {
     )
     expect(get('button').getAttribute('title')).toBe('')
     expect(nameOf(get('button'))).toBe('Help')
+  })
+
+  test('says its words when the pointer rests, and leaves at once', async () => {
+    await render(
+      <Tip words="Opens the help">
+        <RoundButton icon="question" label="Help" />
+      </Tip>,
+    )
+    const button = get('button')
+    const move = (type: string) =>
+      act(
+        async () =>
+          void button.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: 'mouse' })),
+      )
+    await move('pointerover')
+    await settle(100)
+    expect(all('[role=tooltip]')).toHaveLength(0)
+    const tip = await appears('[role=tooltip]')
+    expect(tip.textContent).toBe('Opens the help')
+    expect(button.getAttribute('aria-describedby')).toBe(tip.id)
+    await move('pointerout')
+    expect(button.hasAttribute('aria-describedby')).toBe(false)
   })
 })
 

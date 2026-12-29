@@ -44,15 +44,13 @@ async function weigh(entry: string) {
 }
 
 const BUDGET: Record<string, number> = {
-  'header and footer': 20,
-  'header and footer, loaded on reach': 62,
-  form: 88,
-  'form, loaded on reach': 17,
-  popups: 83,
-  'popups, loaded on reach': 16,
-  segmented: 36,
-  slider: 36,
-  'slider, loaded on reach': 1,
+  'header and footer': 19.5,
+  'header and footer, loaded on reach': 61,
+  form: 13,
+  popups: 2.5,
+  'popups, loaded on reach': 101,
+  segmented: 1,
+  slider: 0.8,
   css: 11,
 }
 

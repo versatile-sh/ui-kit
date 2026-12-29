@@ -1,14 +1,14 @@
 'use client'
 
-import { lazy, Suspense, useState, type ComponentProps, type ReactNode } from 'react'
+import { useState, type ComponentProps, type ReactNode } from 'react'
 import { Button, RoundButton } from './button'
 import { cx, vars } from './cx'
 import { Icon } from './icon'
 import { KitLink } from './link'
+import { Later, reach } from './reach'
 import { isDark, switchTheme } from './theme'
 
-const load = () => import('./header-sheet')
-const HeaderSheet = lazy(load)
+const loadSheet = () => import('./header-sheet')
 
 export type Way = { href: string; label: string; current?: boolean }
 
@@ -96,11 +96,22 @@ export function SiteHeader({
   ...rest
 }: HeaderProps) {
   const [open, setOpen] = useState(false)
-  const [wanted, setWanted] = useState(false)
-  const ready = () => void load()
   const long = ways.length > 4
   const languages = tongues && tongues.length > 1 && (
     <LanguageSwitch label={words.language ?? ''} tongues={tongues} />
+  )
+  const repository = code && <RoundButton icon="github-logo" label={words.code ?? 'GitHub'} href={code} />
+  const main = action && (
+    <Button main href={action.href}>
+      {action.label}
+    </Button>
+  )
+  const more = (languages || repository || main) && (
+    <>
+      {languages}
+      {repository}
+      {main}
+    </>
   )
   return (
     <header {...rest} className={cx('k-header', className)} data-long={long || undefined}>
@@ -129,47 +140,32 @@ export function SiteHeader({
           <div className="k-tools-theme" data-stays="">
             <ThemeSwitch label={words.theme} />
           </div>
-          {code && <RoundButton icon="github-logo" label={words.code ?? 'GitHub'} href={code} />}
-          {action && (
-            <Button main href={action.href}>
-              {action.label}
-            </Button>
-          )}
+          {repository}
+          {main}
           <RoundButton
             className="k-menu-button"
             icon="list"
             label={words.menu}
             aria-haspopup="dialog"
             aria-expanded={open}
-            onPointerEnter={ready}
-            onFocus={ready}
-            onClick={() => {
-              setWanted(true)
-              setOpen(true)
-            }}
+            {...reach({}, loadSheet)}
+            onClick={() => setOpen(true)}
           />
         </div>
       </div>
-      {wanted && (
-        <Suspense>
-          <HeaderSheet
-            open={open}
-            onOpenChange={setOpen}
-            until={long ? '70rem' : '60rem'}
-            brand={brand}
-            ways={ways}
-            words={words}
-          >
-            {languages}
-            {code && <RoundButton icon="github-logo" label={words.code ?? 'GitHub'} href={code} />}
-            {action && (
-              <Button main href={action.href}>
-                {action.label}
-              </Button>
-            )}
-          </HeaderSheet>
-        </Suspense>
-      )}
+      <Later
+        load={loadSheet}
+        lost={() => setOpen(false)}
+        part={{
+          open,
+          onOpenChange: setOpen,
+          until: long ? '70rem' : '60rem',
+          brand,
+          ways,
+          words,
+          children: more,
+        }}
+      />
     </header>
   )
 }

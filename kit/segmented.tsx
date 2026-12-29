@@ -1,17 +1,11 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import {
-  SegmentedControl,
-  SegmentedControlIndicator,
-  SegmentedControlItem,
-} from '@ui-sdk/react/segmented-control'
-import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
+import { useId, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 export type Choice = { value: string; label: ReactNode; disabled?: boolean }
 
 /** One choice out of a few. The thumb glides to it. A setting of the page is `quiet`: its thumb is grey, not the accent. */
-export const Segmented = ({
+export function Segmented({
   label,
   choices,
   value,
@@ -25,33 +19,38 @@ export const Segmented = ({
   onChange: (value: string) => void
   quiet?: boolean
   name?: string
-}) => (
-  <SegmentedControl
-    className="k-segmented"
-    aria-label={label}
-    value={value}
-    onValueChange={(next) => next !== null && onChange(next)}
-    data-quiet={quiet || undefined}
-    {...(name === undefined ? {} : { name })}
-  >
-    <SegmentedControlIndicator className="k-segmented-thumb" />
-    {choices.map((choice) => (
-      <SegmentedControlItem
-        key={choice.value}
-        className="k-segment"
-        value={choice.value}
-        disabled={choice.disabled ?? false}
-      >
-        {choice.label}
-      </SegmentedControlItem>
-    ))}
-  </SegmentedControl>
-)
+}) {
+  const own = useId()
+  return (
+    <div className="k-segmented" role="radiogroup" aria-label={label} data-quiet={quiet || undefined}>
+      {choices.map((choice) => (
+        <label key={choice.value} className="k-segment">
+          <input
+            type="radio"
+            name={name ?? own}
+            value={choice.value}
+            checked={choice.value === value}
+            disabled={choice.disabled}
+            onChange={() => onChange(choice.value)}
+          />
+          {choice.label}
+        </label>
+      ))}
+    </div>
+  )
+}
 
 export type Pane = Choice & { pane: ReactNode }
 
+const STEPS: Record<string, (at: number, last: number) => number> = {
+  ArrowRight: (at, last) => (at === last ? 0 : at + 1),
+  ArrowLeft: (at, last) => (at === 0 ? last : at - 1),
+  Home: () => 0,
+  End: (_, last) => last,
+}
+
 /** Panes that share one place, each behind its own tab. Every pane is in the page from the start. */
-export const Panes = ({
+export function Panes({
   label,
   panes,
   first,
@@ -61,20 +60,49 @@ export const Panes = ({
   panes: Pane[]
   first?: string
   className?: string
-}) => (
-  <Tabs className={className} defaultValue={first ?? panes[0]?.value ?? ''}>
-    <TabsList className="k-segmented" aria-label={label}>
-      <TabsIndicator className="k-segmented-thumb" />
-      {panes.map((pane) => (
-        <TabsTab key={pane.value} className="k-segment" value={pane.value} disabled={pane.disabled ?? false}>
-          {pane.label}
-        </TabsTab>
+}) {
+  const own = useId()
+  const [open, setOpen] = useState(first ?? panes[0]?.value ?? '')
+  const walk = (event: KeyboardEvent<HTMLDivElement>) => {
+    const tabs = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role=tab]:not([disabled])')]
+    const to = STEPS[event.key]?.(tabs.indexOf(event.target as HTMLButtonElement), tabs.length - 1)
+    if (to === undefined) return
+    event.preventDefault()
+    tabs[to]?.focus()
+    tabs[to]?.click()
+  }
+  return (
+    <div className={className}>
+      <div className="k-segmented" role="tablist" aria-label={label} tabIndex={-1} onKeyDown={walk}>
+        {panes.map(({ value, label: name, disabled }, at) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            id={`${own}tab${at}`}
+            className="k-segment"
+            aria-selected={value === open}
+            aria-controls={`${own}pane${at}`}
+            tabIndex={value === open ? 0 : -1}
+            disabled={disabled}
+            onClick={() => setOpen(value)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      {panes.map(({ value, pane }, at) => (
+        <div
+          key={value}
+          role="tabpanel"
+          id={`${own}pane${at}`}
+          className="k-pane"
+          aria-labelledby={`${own}tab${at}`}
+          hidden={value !== open}
+        >
+          {pane}
+        </div>
       ))}
-    </TabsList>
-    {panes.map((pane) => (
-      <TabsPanel key={pane.value} className="k-pane" value={pane.value} keepMounted>
-        {pane.pane}
-      </TabsPanel>
-    ))}
-  </Tabs>
-)
+    </div>
+  )
+}

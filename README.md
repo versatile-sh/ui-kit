@@ -1,6 +1,7 @@
 # ui-kit
 
-The shared look of every Versatile website: tokens, styles, React parts built on UI SDK, clay objects and icons.
+The shared look of every Versatile website: tokens, styles, React parts, clay objects and icons. The parts are the
+browser's own controls with our look. Only what opens over the page is built on UI SDK.
 A site copies the kit into its own tree. Nothing is published to a registry and nothing is loaded at run time
 from somewhere else.
 
@@ -9,11 +10,18 @@ from somewhere else.
 1. Write `<site>/kit.config.json`:
 
    ```json
-   { "to": "app/kit", "bundler": "vite", "docs": true, "clay": ["platypus", "unplugged"], "icons": ["book-open"] }
+   {
+     "to": "app/kit",
+     "bundler": "vite",
+     "docs": true,
+     "clay": ["platypus", "unplugged"],
+     "icons": ["book-open"]
+   }
    ```
 
    `bundler` is `vite` or `next`. `docs` is only for a site on Fumadocs. Clay names are the files of `clay/`,
    icon names are in `bin/icons.ts`. An unknown name is refused before anything is written.
+
 2. `bun <ui-kit>/bin/sync.ts <site folder>`
 3. Depend on `@ui-sdk/core` and `@ui-sdk/react`, both `0.1.0-beta.26`.
 4. Load the styles in this order:
@@ -35,16 +43,20 @@ Never edit the copy. A change goes here and is synced again. What only one site 
 
 ## Parts
 
-| From | Parts |
-| --- | --- |
-| `kit` | `SiteHeader` `SiteFooter` `Phrase` `Family` `PageHead` `Part` `Card` `Facts` `Fold` |
-| `kit` | `Button` `RoundButton` `Command` `CopyButton` `ThemeSwitch` `LanguageSwitch` `KitLink` `LinkProvider` |
-| `kit` | `Badge` `Marked` `Underlined` `FirstWords` `Wordmark` `Clay` `Icon` `playOnce` `cx` `vars` |
-| `kit/form` | `TextField` `TextArea` `Select` `Switch` `Check` |
-| `kit/popups` | `Dialog` `Menu` `Tip` |
-| `kit/segmented` | `Segmented` `Panes` |
-| `kit/slider` | `Slider` |
-| `kit/docs/*` | `DocsMenu`, the search dialog, `codeTheme` |
+| From            | Parts                                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| `kit`           | `SiteHeader` `SiteFooter` `Phrase` `Family` `PageHead` `Part` `Card` `Facts` `Fold`                   |
+| `kit`           | `Button` `RoundButton` `Command` `CopyButton` `ThemeSwitch` `LanguageSwitch` `KitLink` `LinkProvider` |
+| `kit`           | `Badge` `Marked` `Underlined` `FirstWords` `Wordmark` `Clay` `Icon` `playOnce` `cx` `vars`            |
+| `kit/form`      | `TextField` `TextArea` `Select` `Switch` `Check`                                                      |
+| `kit/popups`    | `Dialog` `Menu` `Tip`                                                                                 |
+| `kit/segmented` | `Segmented` `Panes`                                                                                   |
+| `kit/slider`    | `Slider`                                                                                              |
+| `kit/docs/*`    | `DocsMenu`, the search dialog, `codeTheme`                                                            |
+
+A page pays for what it shows. Fields, switches, sliders and segments are native, 0.5 to 2 kB each beside the icons.
+`Dialog`, `Menu`, `Tip` and the menu of the phone fetch UI SDK when somebody reaches for them, by pointer or by
+keyboard. A fetch that fails closes the popup again and leaves the page alone.
 
 `bun run gallery` shows every part with its name, in both themes and the three accents, on port 7820. Choose
 from there before writing a component.
@@ -87,4 +99,7 @@ site. A part of the kit that shows a new drawing by itself also needs it in `OWN
 both themes), undefined tokens and unused classes; they run the sync in a temporary folder, drive the parts in
 happy-dom and hold the compressed size under a budget (`test/size.test.ts`).
 
-What they do not see: layout, real focus trapping, forced colours, touch and motion. Look at those in a browser.
+`bun run walk` drives the gallery in Chromium by mouse, keyboard and touch: the gliding thumb, the list, the focus
+that comes back, the second press on a menu, a fetch that fails. Start the gallery first.
+
+What neither sees: whether it looks right, forced colours and a screen reader. Look at those yourself.

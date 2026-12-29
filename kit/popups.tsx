@@ -1,25 +1,43 @@
 'use client'
 
-import { cloneElement, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 import {
-  Dialog as DialogRoot,
-  DialogBackdrop,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from '@ui-sdk/react/dialog'
-import { Menu as MenuRoot, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip'
-import { cx } from './cx'
-import { Icon, type Drawing } from './icon'
+  cloneElement,
+  useEffect,
+  useId,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
+import type { Drawing } from './icon'
+import { both, Later, reach } from './reach'
 
-type DialogProps = {
-  /** The control that opens it, for example a kit `Button`. Leave it out when `open` is held outside. */
-  trigger?: ReactElement
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
+const loadDialog = () => import('./dialog-window')
+const loadMenu = () => import('./menu-list')
+const loadTip = () => import('./tip-words')
+
+/** What a popup adds to the control that opens it. */
+type Control = {
+  title?: string
+  'aria-haspopup'?: 'dialog' | 'menu'
+  'aria-expanded'?: boolean
+  'aria-describedby'?: string | undefined
+  onClick?: (event: MouseEvent<HTMLElement>) => void
+  onKeyDown?: (event: KeyboardEvent<HTMLElement>) => void
+  onPointerEnter?: (event: PointerEvent<HTMLElement>) => void
+  onPointerLeave?: (event: PointerEvent<HTMLElement>) => void
+  onPointerDown?: (event: PointerEvent<HTMLElement>) => void
+  onFocus?: (event: FocusEvent<HTMLElement>) => void
+  onBlur?: (event: FocusEvent<HTMLElement>) => void
+}
+
+const extend = (control: ReactElement, more: (props: Control) => Control) =>
+  cloneElement(control as ReactElement<Control>, more((control as ReactElement<Control>).props))
+
+export type DialogWords = {
   title: ReactNode
   say?: ReactNode
   close: string
@@ -28,34 +46,44 @@ type DialogProps = {
 }
 
 /** A task of its own over the page. It holds the focus, closes with Escape and gives the focus back. */
-export const Dialog = ({
+export function Dialog({
   trigger,
   open,
   onOpenChange,
-  title,
-  say,
-  close,
-  className,
-  children,
-}: DialogProps) => (
-  <DialogRoot
-    {...(open === undefined ? {} : { open })}
-    {...(onOpenChange ? { onOpenChange: (next: boolean) => onOpenChange(next) } : {})}
-  >
-    {trigger && <DialogTrigger render={trigger} />}
-    <DialogBackdrop className="k-veil" />
-    <DialogContent className={cx('k-dialog', className)}>
-      <div className="k-dialog-head">
-        <DialogTitle className="k-dialog-title">{title}</DialogTitle>
-        <DialogClose className="k-round" data-kind="quiet" data-size="small" aria-label={close} title={close}>
-          <Icon name="x" />
-        </DialogClose>
-      </div>
-      {say && <DialogDescription className="k-dialog-say">{say}</DialogDescription>}
-      {children}
-    </DialogContent>
-  </DialogRoot>
-)
+  ...words
+}: DialogWords & {
+  /** The control that opens it, for example a kit `Button`. Leave it out when `open` is held outside. */
+  trigger?: ReactElement
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+}) {
+  const [own, setOwn] = useState(false)
+  const [from, setFrom] = useState<HTMLElement>()
+  const shown = open ?? own
+  const turn = (next: boolean) => {
+    setOwn(next)
+    onOpenChange?.(next)
+  }
+  return (
+    <>
+      {trigger &&
+        extend(trigger, (props) => ({
+          ...reach(props, loadDialog),
+          'aria-haspopup': 'dialog',
+          'aria-expanded': shown,
+          onClick: both(props.onClick, ({ currentTarget }) => {
+            setFrom(currentTarget)
+            turn(true)
+          }),
+        }))}
+      <Later
+        load={loadDialog}
+        lost={() => turn(false)}
+        part={{ ...words, from, open: shown, onOpenChange: turn }}
+      />
+    </>
+  )
+}
 
 export type Action = {
   value: string
@@ -66,9 +94,12 @@ export type Action = {
   render?: ReactElement
   chosen?: boolean
 }
+export type Asked = { anchor: HTMLElement; focus: 'first' | 'last' | 'popup' }
+
+const FROM_KEYS: Record<string, Asked['focus']> = { ArrowDown: 'first', ArrowUp: 'last' }
 
 /** Actions behind one button. It opens under it, and the arrow keys and typing find an item. */
-export const Menu = ({
+export function Menu({
   trigger,
   actions,
   onAction,
@@ -78,44 +109,95 @@ export const Menu = ({
   actions: Action[]
   onAction?: (value: string) => void
   align?: 'start' | 'center' | 'end'
-}) => (
-  <MenuRoot {...(onAction ? { onAction: (value: string) => onAction(value) } : {})}>
-    <MenuTrigger render={trigger} />
-    <MenuContent className="k-popup" side="bottom" align={align} sideOffset={8} collisionPadding={16}>
-      {actions.map(({ value, label, note, icon, render, chosen }) => (
-        <MenuItem
-          key={value}
-          className="k-popup-item"
-          value={value}
-          data-chosen={chosen || undefined}
-          {...(render ? { render } : {})}
-        >
-          {icon && <Icon name={icon} />}
-          <span>
-            {label}
-            {note && <small>{note}</small>}
-          </span>
-          {chosen && <Icon name="check" />}
-        </MenuItem>
-      ))}
-    </MenuContent>
-  </MenuRoot>
-)
+}) {
+  const [asked, setAsked] = useState<Asked>()
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+  const ask = (anchor: HTMLElement, focus: Asked['focus']) => {
+    setAsked({ anchor, focus })
+    setOpen(true)
+  }
+  return (
+    <>
+      {extend(trigger, (props) => ({
+        ...reach(props, loadMenu),
+        'aria-haspopup': 'menu',
+        'aria-expanded': open,
+        onClick: both(props.onClick, ({ currentTarget, detail }) => {
+          if (open) close()
+          else ask(currentTarget, detail === 0 ? 'first' : 'popup')
+        }),
+        onKeyDown: both(props.onKeyDown, (event) => {
+          const focus = FROM_KEYS[event.key]
+          if (!focus) return
+          event.preventDefault()
+          ask(event.currentTarget, focus)
+        }),
+      }))}
+      {asked && (
+        <Later
+          load={loadMenu}
+          lost={close}
+          part={{ asked, open, onClose: close, actions, onAction, align }}
+        />
+      )}
+    </>
+  )
+}
+
+export type Side = 'top' | 'bottom' | 'left' | 'right'
+
+const REST = 400
 
 /** A few words about a control, shown when the pointer rests on it or the keyboard reaches it. */
-export const Tip = ({
+export function Tip({
   words,
   side = 'top',
   children,
 }: {
   words: ReactNode
-  side?: ComponentProps<typeof TooltipContent>['side']
-  children: ReactElement<{ title?: string }>
-}) => (
-  <Tooltip>
-    <TooltipTrigger render={cloneElement(children, { title: '' })} />
-    <TooltipContent className="k-tip" side={side} sideOffset={8} collisionPadding={12}>
-      {words}
-    </TooltipContent>
-  </Tooltip>
-)
+  side?: Side
+  children: ReactElement
+}) {
+  const id = useId()
+  const [under, setUnder] = useState<HTMLElement>()
+  const [anchor, setAnchor] = useState<HTMLElement>()
+  const [open, setOpen] = useState(false)
+  const hide = () => {
+    setUnder(undefined)
+    setOpen(false)
+  }
+  useEffect(() => {
+    if (!under) return undefined
+    const wait = setTimeout(() => {
+      setAnchor(under)
+      setOpen(true)
+    }, REST)
+    return () => clearTimeout(wait)
+  }, [under])
+  return (
+    <>
+      {extend(children, (props) => {
+        const ready = reach(props, loadTip)
+        return {
+          title: '',
+          'aria-describedby': open ? id : props['aria-describedby'],
+          onPointerEnter: both(ready.onPointerEnter, ({ currentTarget, pointerType }) => {
+            if (pointerType !== 'touch') setUnder(currentTarget)
+          }),
+          onPointerLeave: both(props.onPointerLeave, hide),
+          onPointerDown: both(props.onPointerDown, hide),
+          onFocus: both(ready.onFocus, ({ currentTarget, target }) => {
+            if (!target.matches(':focus-visible')) return
+            setAnchor(currentTarget)
+            setOpen(true)
+          }),
+          onBlur: both(props.onBlur, hide),
+        }
+      })}
+      {anchor && (
+        <Later load={loadTip} lost={hide} part={{ id, anchor, open, onClose: hide, side, children: words }} />
+      )}
+    </>
+  )
+}

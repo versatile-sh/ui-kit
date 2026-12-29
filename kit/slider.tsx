@@ -1,18 +1,10 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import { Field, FieldLabel } from '@ui-sdk/react/field'
-import {
-  Slider as SliderRoot,
-  SliderControl,
-  SliderIndicator,
-  SliderThumb,
-  SliderTrack,
-  SliderValue,
-} from '@ui-sdk/react/slider'
+import { useId, type ReactNode } from 'react'
+import { vars } from './cx'
 
 /** A number on a scale, with its label and its value above the track. */
-export const Slider = ({
+export function Slider({
   label,
   value,
   onChange,
@@ -20,6 +12,7 @@ export const Slider = ({
   max,
   step = 1,
   format,
+  disabled,
 }: {
   label: ReactNode
   value: number
@@ -27,28 +20,35 @@ export const Slider = ({
   min: number
   max: number
   step?: number
-  format?: Intl.NumberFormatOptions
-}) => (
-  <Field className="k-slider">
-    <SliderRoot
-      value={value}
-      onValueChange={(next) => onChange(next)}
-      min={min}
-      max={max}
-      step={step}
-      thumbAlignment="edge"
-      {...(format ? { format } : {})}
-    >
+  /** The value in words, for example with its unit. */
+  format?: (value: number) => string
+  disabled?: boolean
+}) {
+  const id = useId()
+  const words = format ? format(value) : String(value)
+  return (
+    <div className="k-slider">
       <div className="k-slider-head">
-        <FieldLabel className="k-field-label">{label}</FieldLabel>
-        <SliderValue className="k-slider-value" />
+        <label className="k-field-label" htmlFor={id}>
+          {label}
+        </label>
+        <output className="k-slider-value" htmlFor={id}>
+          {words}
+        </output>
       </div>
-      <SliderControl className="k-slider-control">
-        <SliderTrack className="k-slider-track">
-          <SliderIndicator className="k-slider-filled" />
-          <SliderThumb className="k-slider-thumb" />
-        </SliderTrack>
-      </SliderControl>
-    </SliderRoot>
-  </Field>
-)
+      <input
+        id={id}
+        className="k-slider-control"
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        disabled={disabled}
+        aria-valuetext={format ? words : undefined}
+        style={vars({ '--part': max > min ? (value - min) / (max - min) : 0 })}
+        onChange={({ target }) => onChange(target.valueAsNumber)}
+      />
+    </div>
+  )
+}

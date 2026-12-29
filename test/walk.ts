@@ -1,0 +1,238 @@
+import { chromium } from 'playwright-core'
+
+/** Drives the parts of the gallery in a real browser, by mouse, keyboard and touch: `bun run walk [address]`. */
+const url = process.argv[2] ?? 'http://127.0.0.1:7820/'
+const browser = await chromium.launch({ executablePath: process.env['CHROMIUM'] ?? '/usr/bin/chromium' })
+const wrong: string[] = []
+const say = (name: string, right: boolean, more = '') => {
+  console.log(right ? 'ok   ' : 'WRONG', name, more)
+  if (!right) wrong.push(name)
+}
+
+async function desktop() {
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage()
+  page.setDefaultTimeout(6000)
+  const errors: string[] = []
+  page.on(
+    'console',
+    (message) => ['error', 'warning'].includes(message.type()) && errors.push(message.text().slice(0, 220)),
+  )
+  page.on('pageerror', (error) => errors.push(String(error).slice(0, 220)))
+  const fetched: string[] = []
+  page.on(
+    'request',
+    (request) =>
+      /ui-sdk_react|dialog-window|menu-list|tip-words|header-sheet/.test(request.url()) &&
+      fetched.push(request.url()),
+  )
+  await page.goto(url, { waitUntil: 'networkidle' })
+  say('no UI SDK before a touch', fetched.length === 0, fetched.slice(0, 6).join(' '))
+
+  const os = page.getByRole('radiogroup', { name: 'System' })
+  const thumb = () =>
+    os.evaluate((node) => {
+      const style = getComputedStyle(node, '::before')
+      const chosen = node.querySelector<HTMLElement>('label:has(:checked)')!
+      return {
+        left: style.left,
+        right: style.right,
+        width: style.width,
+        chosen: chosen.offsetLeft,
+        of: chosen.offsetWidth,
+        colour: style.backgroundColor,
+      }
+    })
+  await os.scrollIntoViewIfNeeded()
+  const before = await thumb()
+  say(
+    'the thumb lies under the chosen segment',
+    Math.abs(parseFloat(before.left) - before.chosen) < 1 &&
+      Math.abs(parseFloat(before.width) - before.of) < 1,
+    JSON.stringify(before),
+  )
+  await os.getByRole('radio', { name: 'Linux' }).focus()
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(80)
+  const during = await thumb()
+  await page.waitForTimeout(400)
+  const after = await thumb()
+  say('the arrow key chooses the next', await os.getByRole('radio', { name: 'macOS' }).isChecked())
+  say(
+    'the thumb glides',
+    parseFloat(during.left) > parseFloat(before.left) && parseFloat(during.left) < parseFloat(after.left),
+    `${before.left} ${during.left} ${after.left}`,
+  )
+  say('the thumb arrives', Math.abs(parseFloat(after.left) - after.chosen) < 1, JSON.stringify(after))
+  await os.getByText('Windows').click()
+  say('a press chooses', await os.getByRole('radio', { name: 'Windows' }).isChecked())
+
+  const tabs = page.getByRole('tablist', { name: 'How to install' })
+  await tabs.getByRole('tab', { name: 'Go' }).focus()
+  await page.keyboard.press('ArrowRight')
+  say(
+    'the arrow key opens the next pane',
+    (await tabs.getByRole('tab', { name: 'Homebrew' }).getAttribute('aria-selected')) === 'true',
+  )
+  say('only one pane shows', (await page.locator('.k-pane:visible').count()) === 1)
+
+  const team = page.getByRole('combobox', { name: 'Team' })
+  await team.scrollIntoViewIfNeeded()
+  await team.click()
+  await page.waitForTimeout(300)
+  say('the list opens', await team.evaluate((node) => node.matches(':open')))
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(300)
+  say('the list chooses by keyboard', (await team.inputValue()) === '50', await team.inputValue())
+  say(
+    'the list closes and keeps the focus',
+    await team.evaluate((node) => !node.matches(':open') && document.activeElement === node),
+  )
+
+  const voice = page.getByRole('switch', { name: 'Clean my voice' })
+  const was = await voice.isChecked()
+  await page.getByText('Clean my voice').click()
+  say('the label turns the switch', (await voice.isChecked()) === !was)
+  await voice.focus()
+  await page.keyboard.press('Space')
+  say('the space bar turns it back', (await voice.isChecked()) === was)
+  await page.getByRole('checkbox', { name: 'Remember me here' }).click()
+  say('the box answers', !(await page.getByRole('checkbox', { name: 'Remember me here' }).isChecked()))
+
+  const people = page.getByRole('slider', { name: 'People' })
+  await people.focus()
+  await page.keyboard.press('ArrowRight')
+  say('the slider moves by one step', (await people.inputValue()) === '25', await people.inputValue())
+  await page.keyboard.press('End')
+  say('and to its end', (await people.inputValue()) === '50')
+
+  const dialogTrigger = page
+    .locator(
+      '#popups ~ * button[aria-haspopup=dialog], section[aria-labelledby=popups] button[aria-haspopup=dialog]',
+    )
+    .first()
+  await dialogTrigger.scrollIntoViewIfNeeded()
+  await dialogTrigger.click()
+  await page.getByRole('dialog').waitFor()
+  say(
+    'the dialog takes the focus',
+    await page.getByRole('dialog').evaluate((node) => node.contains(document.activeElement)),
+  )
+  await page.waitForTimeout(350)
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(450)
+  say(
+    'Escape closes it and gives the focus back',
+    (await page.getByRole('dialog').count()) === 0 &&
+      (await dialogTrigger.evaluate((node) => document.activeElement === node)),
+  )
+
+  const menuTrigger = page.locator('section[aria-labelledby=popups] button[aria-haspopup=menu]').first()
+  await menuTrigger.click()
+  await page.getByRole('menu').waitFor()
+  await page.waitForTimeout(300)
+  const box = (await menuTrigger.boundingBox())!
+  const list = (await page.getByRole('menu').boundingBox())!
+  say(
+    'the menu opens under its button',
+    Math.abs(list.x - box.x) < 2 && list.y >= box.y + box.height,
+    JSON.stringify([box, list]),
+  )
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await page.waitForTimeout(450)
+  say(
+    'a second press closes it',
+    (await page.getByRole('menu').count()) === 0 &&
+      (await menuTrigger.getAttribute('aria-expanded')) === 'false',
+  )
+  await menuTrigger.focus()
+  await page.keyboard.press('ArrowUp')
+  await page.waitForTimeout(350)
+  say(
+    'the arrow up opens at the last item',
+    await page
+      .getByRole('menuitem')
+      .last()
+      .evaluate((node) => document.activeElement === node || node.hasAttribute('data-highlighted')),
+  )
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(350)
+  say(
+    'Escape gives the focus back to its button',
+    await menuTrigger.evaluate((node) => document.activeElement === node),
+  )
+
+  const tipped = page.locator('section[aria-labelledby=popups] button[title=""]').first()
+  await tipped.hover()
+  await page.waitForTimeout(200)
+  const early = await page.getByRole('tooltip').count()
+  await page.getByRole('tooltip').waitFor()
+  await page.waitForTimeout(250)
+  say('the tip waits, then shows', early === 0, await page.getByRole('tooltip').innerText())
+  await page.mouse.move(5, 500)
+  await page.waitForTimeout(350)
+  say('and leaves', (await page.getByRole('tooltip').count()) === 0)
+  await tipped.focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Tab')
+  await page.waitForTimeout(400)
+  say('the tip shows on the keyboard', (await page.getByRole('tooltip').count()) === 1)
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(300)
+  say('Escape hides it', (await page.getByRole('tooltip').count()) === 0)
+  say('no errors in the console', errors.length === 0, [...new Set(errors)].slice(0, 4).join(' | '))
+}
+
+async function phone() {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    deviceScaleFactor: 2,
+  })
+  const page = await context.newPage()
+  page.setDefaultTimeout(6000)
+  await page.goto(url, { waitUntil: 'networkidle' })
+  const menu = page.locator('.k-menu-button').first()
+  await menu.tap()
+  await page.getByRole('dialog').waitFor()
+  await page.waitForTimeout(400)
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(450)
+  say(
+    'phone: the menu opens, closes and gives the focus back',
+    (await page.getByRole('dialog').count()) === 0 &&
+      (await menu.evaluate((node) => document.activeElement === node)),
+  )
+  const actions = page.locator('section[aria-labelledby=popups] button[aria-haspopup=menu]').first()
+  await actions.scrollIntoViewIfNeeded()
+  await actions.tap()
+  await page.getByRole('menu').waitFor()
+  await page.waitForTimeout(350)
+  await actions.tap({ force: true })
+  await page.waitForTimeout(450)
+  say('phone: a second tap closes the menu', (await page.getByRole('menu').count()) === 0)
+  await context.route(/dialog-window/, (route) => route.abort())
+  const again = await context.newPage()
+  await again.goto(url, { waitUntil: 'networkidle' })
+  const trigger = again.locator('section[aria-labelledby=popups] button[aria-haspopup=dialog]').first()
+  await trigger.scrollIntoViewIfNeeded()
+  await trigger.tap()
+  await again.waitForTimeout(400)
+  say(
+    'a dialog that cannot be fetched leaves the page alone',
+    (await trigger.getAttribute('aria-expanded')) === 'false' &&
+      (await again.locator('h1').first().isVisible()),
+  )
+}
+
+await Promise.all(
+  [desktop(), phone()].map((run) =>
+    run.catch((error: unknown) =>
+      say('ran to its end', false, String(error).split('\n').slice(0, 3).join(' ')),
+    ),
+  ),
+)
+await browser.close()
+console.log(wrong.length ? `${wrong.length} wrong` : 'all right')
+process.exit(wrong.length ? 1 : 0)

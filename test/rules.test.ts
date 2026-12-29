@@ -8,7 +8,12 @@ describe('rules that only a real browser shows', () => {
   test.each([
     [
       'controls',
-      ['.k-segmented-thumb', '.k-switch[data-checked]', '.k-check[data-checked]', '.k-slider-filled'],
+      [
+        '.k-segmented::before',
+        ':is(.k-switch, .k-check):checked',
+        '.k-slider-control',
+        '--chosen: Highlight;',
+      ],
     ],
     [
       'header',
@@ -32,7 +37,13 @@ describe('rules that only a real browser shows', () => {
   })
 
   test('a swipe that starts on a slider still scrolls the page', () => {
-    expect(sheet('controls')).toContain('touch-action: pan-y !important;')
+    expect(sheet('controls')).toContain('touch-action: pan-y;')
+  })
+
+  test('a chosen segment shows its colour where the thumb cannot follow it', () => {
+    const [before = '', after = ''] = sheet('controls').split('@supports (anchor-name: --k-chosen)')
+    expect(before).toContain('background: var(--chosen);')
+    expect(after).toContain('position-anchor: --k-chosen;')
   })
 
   test('small controls answer in 44 pixels under a finger', () => {

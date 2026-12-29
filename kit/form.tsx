@@ -1,42 +1,74 @@
 'use client'
 
-import type { ComponentProps, ReactNode } from 'react'
-import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
-import { Field, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/react/field'
-import { Input } from '@ui-sdk/react/input'
-import {
-  Select as SelectRoot,
-  SelectContent,
-  SelectItem,
-  SelectItemIndicator,
-  SelectTrigger,
-  SelectValue,
-} from '@ui-sdk/react/select'
-import { Switch as SwitchRoot, SwitchThumb } from '@ui-sdk/react/switch'
-import { Textarea } from '@ui-sdk/react/textarea'
+import { useId, useState, type ComponentProps, type FormEvent, type ReactNode } from 'react'
 import { cx } from './cx'
 import { Icon } from './icon'
 
-type Labelled = { label: ReactNode; note?: ReactNode | undefined; className?: string | undefined }
+type Labelled = {
+  label: ReactNode
+  note?: ReactNode | undefined
+  /** What is wrong with the value. Without it, the browser says why a value cannot be sent. */
+  error?: string | undefined
+  className?: string | undefined
+}
+type Told = Pick<ComponentProps<'input'>, 'id' | 'aria-invalid' | 'aria-describedby'>
+type Written = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
 
-const Framed = ({ label, note, className, children }: Labelled & { children: ReactNode }) => (
-  <Field className={cx('k-field', className)}>
-    <FieldLabel className="k-field-label">{label}</FieldLabel>
-    {children}
-    {note && <FieldDescription className="k-field-note">{note}</FieldDescription>}
-    <FieldError className="k-field-error" />
-  </Field>
-)
+/** Ties a control to its label, its note and its error, and says in the page why a value cannot be sent. */
+function Framed({
+  label,
+  note,
+  error,
+  className,
+  of,
+  children,
+}: Labelled & { of: Told; children: (told: Told) => ReactNode }) {
+  const own = useId()
+  const [refused, setRefused] = useState('')
+  const id = of.id ?? own
+  const said = error || refused
+  const refuse = (event: FormEvent) => {
+    const field = event.target as Written
+    event.preventDefault()
+    setRefused(field.validationMessage)
+    const wrong = [...(field.form?.elements ?? [])].find((one) => !(one as Written).validity.valid)
+    if (wrong === field) field.focus()
+  }
+  return (
+    <div className={cx('k-field', className)} onInvalidCapture={refuse} onInput={() => setRefused('')}>
+      <label className="k-field-label" htmlFor={id}>
+        {label}
+      </label>
+      {children({
+        id,
+        'aria-invalid': said ? true : of['aria-invalid'],
+        'aria-describedby':
+          cx(of['aria-describedby'], note && `${id}-note`, said && `${id}-error`) || undefined,
+      })}
+      {note && (
+        <p className="k-field-note" id={`${id}-note`}>
+          {note}
+        </p>
+      )}
+      {said && (
+        <p className="k-field-error" id={`${id}-error`}>
+          {said}
+        </p>
+      )}
+    </div>
+  )
+}
 
 /** A line of text with its label, its note and the error it shows. */
 export const TextField = ({
   label,
   note,
+  error,
   className,
   ...rest
-}: Labelled & Omit<ComponentProps<typeof Input>, 'className'>) => (
-  <Framed label={label} note={note} className={className}>
-    <Input {...rest} className="k-input" />
+}: Labelled & Omit<ComponentProps<'input'>, 'className'>) => (
+  <Framed label={label} note={note} error={error} className={className} of={rest}>
+    {(told) => <input {...rest} {...told} className="k-input" />}
   </Framed>
 )
 
@@ -44,97 +76,108 @@ export const TextField = ({
 export const TextArea = ({
   label,
   note,
+  error,
   className,
   ...rest
-}: Labelled & Omit<ComponentProps<typeof Textarea>, 'className'>) => (
-  <Framed label={label} note={note} className={className}>
-    <Textarea {...rest} className="k-input" />
+}: Labelled & Omit<ComponentProps<'textarea'>, 'className'>) => (
+  <Framed label={label} note={note} error={error} className={className} of={rest}>
+    {(told) => <textarea {...rest} {...told} className="k-input" />}
   </Framed>
 )
 
 export type Item = { value: string; label: string }
 
-/** One value out of a list that opens under its button. */
+type SelectProps = Labelled &
+  Omit<ComponentProps<'select'>, 'className' | 'children' | 'value' | 'defaultValue' | 'onChange'> & {
+    items: Item[]
+    value?: string | undefined
+    onChange?: ((value: string) => void) | undefined
+    placeholder?: string | undefined
+  }
+
+/** One value out of a list that opens under its button. A browser that cannot dress the list shows its own. */
 export const Select = ({
   label,
   note,
+  error,
   className,
   items,
   value,
   onChange,
   placeholder,
-  name,
-}: Labelled & {
-  items: Item[]
-  value?: string
-  onChange?: (value: string) => void
-  placeholder?: string
-  name?: string
-}) => (
-  <Framed label={label} note={note} className={className}>
-    <SelectRoot
-      items={items}
-      {...(value === undefined ? {} : { value })}
-      {...(placeholder === undefined ? {} : { placeholder })}
-      {...(name === undefined ? {} : { name })}
-      {...(onChange ? { onValueChange: (next: string | null) => next !== null && onChange(next) } : {})}
-    >
-      <SelectTrigger className="k-input">
-        <SelectValue />
+  ...rest
+}: SelectProps) => (
+  <Framed label={label} note={note} error={error} className={className} of={rest}>
+    {(told) => (
+      <span className="k-select">
+        <select
+          {...rest}
+          {...told}
+          {...(value !== undefined ? { value } : placeholder ? { defaultValue: '' } : {})}
+          className="k-input"
+          onChange={({ target }) => onChange?.(target.value)}
+        >
+          {placeholder && (
+            <option value="" disabled hidden>
+              {placeholder}
+            </option>
+          )}
+          {items.map((item) => (
+            <option key={item.value} value={item.value}>
+              {item.label}
+            </option>
+          ))}
+        </select>
         <Icon name="caret-down" />
-      </SelectTrigger>
-      <SelectContent className="k-popup" sideOffset={8} collisionPadding={16}>
-        {items.map((item) => (
-          <SelectItem key={item.value} className="k-popup-item" value={item.value}>
-            {item.label}
-            <SelectItemIndicator className="k-popup-check">
-              <Icon name="check" />
-            </SelectItemIndicator>
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </SelectRoot>
+      </span>
+    )}
   </Framed>
 )
 
-type Toggled = {
+type Toggled = Omit<ComponentProps<'input'>, 'type' | 'role' | 'checked' | 'onChange' | 'children'> & {
   checked: boolean
   onChange: (checked: boolean) => void
   label: ReactNode
   note?: ReactNode
-  disabled?: boolean
+}
+
+function Toggle({
+  look,
+  checked,
+  onChange,
+  label,
+  note,
+  className,
+  ...rest
+}: Toggled & { look: 'k-switch' | 'k-check' }) {
+  const own = useId()
+  const id = rest.id ?? own
+  return (
+    <div className={cx('k-toggled', className)}>
+      <input
+        {...rest}
+        role={look === 'k-switch' ? 'switch' : undefined}
+        id={id}
+        type="checkbox"
+        className={look}
+        checked={checked}
+        onChange={({ target }) => onChange(target.checked)}
+        aria-describedby={cx(rest['aria-describedby'], note && `${id}-note`) || undefined}
+      />
+      <label className="k-field-label" htmlFor={id}>
+        {label}
+      </label>
+      {note && (
+        <p className="k-field-note" id={`${id}-note`}>
+          {note}
+        </p>
+      )}
+    </div>
+  )
 }
 
 /** Something that is on or off and takes effect at once. */
-export const Switch = ({ checked, onChange, label, note, disabled = false }: Toggled) => (
-  <Field className="k-toggled">
-    <SwitchRoot
-      className="k-switch"
-      checked={checked}
-      onCheckedChange={(next) => onChange(next)}
-      disabled={disabled}
-    >
-      <SwitchThumb />
-    </SwitchRoot>
-    <FieldLabel className="k-field-label">{label}</FieldLabel>
-    {note && <FieldDescription className="k-field-note">{note}</FieldDescription>}
-  </Field>
-)
+export const Switch = (props: Toggled) => <Toggle {...props} look="k-switch" />
 
 /** Something that is agreed to or picked, and sent with the form. */
-export const Check = ({ checked, onChange, label, note, disabled = false }: Toggled) => (
-  <Field className="k-toggled">
-    <Checkbox
-      className="k-check"
-      checked={checked}
-      onCheckedChange={(next) => onChange(next === true)}
-      disabled={disabled}
-    >
-      <CheckboxIndicator>
-        <Icon name="check" />
-      </CheckboxIndicator>
-    </Checkbox>
-    <FieldLabel className="k-field-label">{label}</FieldLabel>
-    {note && <FieldDescription className="k-field-note">{note}</FieldDescription>}
-  </Field>
-)
+export const Check = (props: Toggled) => <Toggle {...props} look="k-check" />

@@ -29,7 +29,32 @@ export function get<E extends HTMLElement = HTMLElement>(selector: string, from:
   return found
 }
 
+/** Waits for something that its own file brings, for two seconds at most. */
+export async function appears(selector: string): Promise<HTMLElement> {
+  for (let tries = 0; tries < 80; tries++) {
+    const found = document.querySelector<HTMLElement>(`${selector}:not([hidden])`)
+    if (found) return found
+    await settle(25)
+  }
+  throw new Error(`${selector} did not appear`)
+}
+
+/** Gives a control a value as a person does, so that React hears it. */
+export async function write(
+  control: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
+  value: string,
+) {
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(control), 'value')?.set?.call(control, value)
+    control.dispatchEvent(new Event('input', { bubbles: true }))
+    control.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await settle()
+}
+
 export const all = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)]
+
+export const hasFocus = (node: Element | undefined) => document.activeElement === node
 
 /** The name a screen reader says, for the simple cases of the kit. */
 export function nameOf(node: Element): string {
