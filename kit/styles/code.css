@@ -43,18 +43,18 @@
     opacity var(--fade),
     scale var(--fade) var(--settle);
 }
-.k-copy > .k-icon + .k-icon {
+@starting-style {
+  .k-copy:not([data-state='idle']) > .k-icon {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+.k-copy[data-note]::before {
+  content: attr(data-note);
   position: absolute;
-  opacity: 0;
-  scale: 0.6;
-}
-.k-copy[data-done] > .k-icon {
-  opacity: 0;
-  scale: 0.6;
-}
-.k-copy[data-done] > .k-icon + .k-icon {
-  opacity: 1;
-  scale: 1;
+  right: 0;
+  bottom: calc(100% + var(--gap-2));
+  width: max-content;
 }
 .k-code {
   margin: 0;

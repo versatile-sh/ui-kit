@@ -1,35 +1,49 @@
 'use client'
 
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment } from 'react'
 import { RoundButton } from './button'
-import { Icon } from './icon'
+import type { Drawing } from './icon'
+import { useCopy, type Copying } from './use-copy'
 
-/** Copies a text and shows a check for a moment. The words tell a screen reader what happened. */
-export function CopyButton({ text, label, done }: { text: string; label: string; done: string }) {
-  const [copied, setCopied] = useState(false)
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  useEffect(() => () => clearTimeout(timer.current), [])
-  const copy = async () => {
-    await navigator.clipboard.writeText(text)
-    setCopied(true)
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setCopied(false), 1600)
-  }
+const LOOK: Record<Copying, Drawing> = { idle: 'copy', copied: 'check', failed: 'x' }
+const REFUSED: Record<string, string> = {
+  en: 'Could not copy',
+  pt: 'Não deu para copiar',
+  es: 'No se pudo copiar',
+}
+
+/** The words of a refusal in the language of the page. They are read only after a press, so the server never writes them. */
+const refused = () => REFUSED[document.documentElement.lang.slice(0, 2)] ?? REFUSED['en']!
+
+/** Copies a text and shows for a moment how it went. A screen reader hears it, and a refusal also stands over the button. */
+export function CopyButton({
+  text,
+  label,
+  done,
+  failed,
+}: {
+  text: string
+  label: string
+  done: string
+  /** What a refusal says. Without it the kit says it in the language of the page. */
+  failed?: string | undefined
+}) {
+  const { state, copy } = useCopy(text)
+  const refusal = state === 'failed' ? (failed ?? refused()) : undefined
   return (
     <>
       <RoundButton
         className="k-copy"
-        icon="copy"
+        icon={LOOK[state]}
         label={label}
         quiet
         size="small"
-        data-done={copied || undefined}
-        onClick={() => void copy().catch(() => undefined)}
-      >
-        <Icon name="check" />
-      </RoundButton>
+        data-state={state}
+        data-note={refusal}
+        onClick={() => void copy()}
+      />
       <span className="k-hidden" role="status">
-        {copied ? done : ''}
+        {state === 'copied' ? done : refusal}
       </span>
     </>
   )
@@ -48,16 +62,18 @@ const breakable = (text: string) =>
 export const Command = ({
   text,
   shown,
-  copy = 'Copy',
-  copied = 'Copied',
+  copy,
+  copied,
+  failed,
 }: {
   text: string
   shown?: string | undefined
-  copy?: string
-  copied?: string
+  copy: string
+  copied: string
+  failed?: string | undefined
 }) => (
   <div className="k-command">
     <code data-prompt={shown ? 'none' : undefined}>{shown ?? breakable(text)}</code>
-    <CopyButton text={text} label={copy} done={copied} />
+    <CopyButton text={text} label={copy} done={copied} failed={failed} />
   </div>
 )

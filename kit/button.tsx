@@ -53,7 +53,7 @@ export function RoundButton({ icon, label, quiet, size, className, children, ...
   }
   const inside = (
     <>
-      <Icon name={icon} />
+      <Icon key={icon} name={icon} />
       {children}
     </>
   )

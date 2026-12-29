@@ -47,6 +47,13 @@ const accents = [
   { value: 'bench', label: 'Pink', who: 'bench, setsuzoku', clay: 'gauge' },
 ]
 
+/** Lets the browser refuse the copy of this one press, to show what the button says then. */
+const refuseOnce = () => {
+  const writeText = () => Promise.reject(new Error('refused'))
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+  setTimeout(() => Reflect.deleteProperty(navigator, 'clipboard'))
+}
+
 const colours = [
   'ground',
   'card',
@@ -202,8 +209,16 @@ function Choosing() {
         <Panes
           label="How to install"
           panes={[
-            { value: 'go', label: 'Go', pane: <Command text="go install versatile.sh/vxc@latest" /> },
-            { value: 'brew', label: 'Homebrew', pane: <Command text="brew install versatile-sh/tap/vxc" /> },
+            {
+              value: 'go',
+              label: 'Go',
+              pane: <Command text="go install versatile.sh/vxc@latest" copy="Copy" copied="Copied" />,
+            },
+            {
+              value: 'brew',
+              label: 'Homebrew',
+              pane: <Command text="brew install versatile-sh/tap/vxc" copy="Copy" copied="Copied" />,
+            },
           ]}
         />
       </Item>
@@ -366,16 +381,23 @@ function Gallery() {
             </div>
           </Item>
           <Item name="Command">
-            <Command text="go install versatile.sh/vxc@latest" />
+            <Command text="go install versatile.sh/vxc@latest" copy="Copy" copied="Copied" />
           </Item>
           <Item name="Command with another text shown">
             <Command
               text="Read https://vxc.versatile.sh and set up the linter in this repository."
               shown="Copy the prompt for your agent"
+              copy="Copy"
+              copied="Copied"
             />
           </Item>
           <Item name="CopyButton">
             <CopyButton text="versatile" label="Copy the name" done="Copied" />
+          </Item>
+          <Item name="CopyButton, when the browser refuses">
+            <div onClickCapture={refuseOnce}>
+              <CopyButton text="versatile" label="Copy it, refused" done="Copied" />
+            </div>
           </Item>
         </Group>
 

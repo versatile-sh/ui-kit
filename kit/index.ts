@@ -11,3 +11,4 @@ export { Badge, FirstWords, Lines, Marked, Underlined, Wordmark, type Tone } fro
 export { Card, Facts, Fold, PageHead, Part } from './page'
 export { playOnce } from './play-once'
 export { switchTheme, themeScript } from './theme'
+export { useCopy, type Copying } from './use-copy'

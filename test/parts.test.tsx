@@ -481,23 +481,61 @@ describe('Tip', () => {
 
 describe('Command', () => {
   test('may break after a slash and keeps the text whole', async () => {
-    await render(<Command text="curl -fsSL https://go.dev/install | sh" />)
+    await render(<Command text="curl -fsSL https://go.dev/install | sh" copy="Copy" copied="Copied" />)
     expect(get('code').textContent).toBe('curl -fsSL https://go.dev/install | sh')
     expect(get('code').innerHTML).toBe('curl -fsSL https://go.dev/<wbr>install | sh')
   })
 })
 
 describe('CopyButton', () => {
-  test('says that it copied', async () => {
+  const clipboard = (value: unknown) =>
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value })
+  const said = () => [
+    get('button').getAttribute('data-state'),
+    get('[role=status]').textContent,
+    get('button').getAttribute('data-note'),
+  ]
+
+  test('says that it copied, and only of the text it copied', async () => {
     const written = mock<(text: string) => Promise<void>>(async () => undefined)
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: written } })
-    await render(<CopyButton text="go install" label="Copy" done="Copied" />)
-    expect(get('[role=status]').textContent).toBe('')
+    clipboard({ writeText: written })
+    function Turned() {
+      const [text, setText] = useState('go install')
+      return (
+        <>
+          <CopyButton text={text} label="Copy" done="Copied" />
+          <Button onClick={() => setText('brew install')}>Another way</Button>
+        </>
+      )
+    }
+    await render(<Turned />)
+    expect(said()).toEqual(['idle', '', null])
     await click(get('button'))
     expect(written).toHaveBeenCalledWith('go install')
-    expect(get('[role=status]').textContent).toBe('Copied')
+    expect(said()).toEqual(['copied', 'Copied', null])
     expect(get('button').querySelector('[role=status]')).toBeNull()
-    expect(get('button').hasAttribute('data-done')).toBe(true)
+    await click(get('.k-button'))
+    expect(said()).toEqual(['idle', '', null])
+  })
+
+  test('says a refusal in the language of the page, or in the words of the site', async () => {
+    document.documentElement.lang = 'pt-BR'
+    clipboard({ writeText: () => Promise.reject(new Error('refused')) })
+    await render(<CopyButton text="go install" label="Copiar" done="Copiado" />)
+    await click(get('button'))
+    expect(said()).toEqual(['failed', 'Não deu para copiar', 'Não deu para copiar'])
+    document.body.replaceChildren()
+    await render(<CopyButton text="go install" label="Copiar" done="Copiado" failed="Copie à mão" />)
+    await click(get('button'))
+    expect(said()).toEqual(['failed', 'Copie à mão', 'Copie à mão'])
+    document.documentElement.lang = 'en'
+  })
+
+  test('says a refusal where the browser has no clipboard', async () => {
+    clipboard(undefined)
+    await render(<CopyButton text="go install" label="Copy" done="Copied" />)
+    await click(get('button'))
+    expect(said()).toEqual(['failed', 'Could not copy', 'Could not copy'])
   })
 })
 

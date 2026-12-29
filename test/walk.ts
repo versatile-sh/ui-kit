@@ -50,17 +50,22 @@ async function desktop() {
       Math.abs(parseFloat(before.width) - before.of) < 1,
     JSON.stringify(before),
   )
+  await os.evaluate((node: HTMLElement) =>
+    node.addEventListener('transitionrun', ({ propertyName, pseudoElement }) => {
+      if (pseudoElement === '::before')
+        node.dataset['glides'] = `${node.dataset['glides'] ?? ''} ${propertyName}`
+    }),
+  )
   await os.getByRole('radio', { name: 'Linux' }).focus()
   await page.keyboard.press('ArrowRight')
-  await page.waitForTimeout(80)
-  const during = await thumb()
-  await page.waitForTimeout(400)
+  await page.waitForTimeout(500)
   const after = await thumb()
   say('the arrow key chooses the next', await os.getByRole('radio', { name: 'macOS' }).isChecked())
+  const glides = (await os.getAttribute('data-glides')) ?? ''
   say(
     'the thumb glides',
-    parseFloat(during.left) > parseFloat(before.left) && parseFloat(during.left) < parseFloat(after.left),
-    `${before.left} ${during.left} ${after.left}`,
+    glides.includes('left') && parseFloat(before.left) < parseFloat(after.left),
+    `${before.left} ${after.left}, by${glides}`,
   )
   say('the thumb arrives', Math.abs(parseFloat(after.left) - after.chosen) < 1, JSON.stringify(after))
   await os.getByText('Windows').click()
@@ -234,6 +239,36 @@ async function edges() {
   }
 }
 
+async function copying() {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  const page = await context.newPage()
+  page.setDefaultTimeout(6000)
+  await page.goto(url, { waitUntil: 'networkidle' })
+  const copy = page.getByRole('button', { name: 'Copy the name' })
+  await copy.click()
+  await page.waitForTimeout(100)
+  say(
+    'the copy arrives and shows its check',
+    (await copy.getAttribute('data-state')) === 'copied' &&
+      (await page.evaluate(() => navigator.clipboard.readText())) === 'versatile',
+  )
+  await page.waitForTimeout(1700)
+  say('and the button goes quiet again', (await copy.getAttribute('data-state')) === 'idle')
+  const refused = page.getByRole('button', { name: 'Copy it, refused' })
+  await refused.click()
+  await page.waitForTimeout(100)
+  const note = await refused.evaluate((node) => {
+    const { content, position, width } = getComputedStyle(node, '::before')
+    return { content, position, wide: parseFloat(width) }
+  })
+  say(
+    'a refusal stands over its button',
+    note.content.includes('Could not copy') && note.position === 'absolute' && note.wide > 80,
+    JSON.stringify(note),
+  )
+}
+
 async function phone() {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -255,6 +290,12 @@ async function phone() {
     (await page.getByRole('dialog').count()) === 0 &&
       (await menu.evaluate((node) => document.activeElement === node)),
   )
+  const rest = page.locator('section[aria-labelledby=buttons]').getByRole('button', { name: 'Close' })
+  const ground = () => rest.evaluate((node) => getComputedStyle(node).backgroundColor)
+  const untouched = await ground()
+  await rest.tap()
+  await page.waitForTimeout(300)
+  say('phone: a tap leaves no look of hover', (await ground()) === untouched, untouched)
   const actions = page.locator('section[aria-labelledby=popups] button[aria-haspopup=menu]').first()
   await actions.scrollIntoViewIfNeeded()
   await actions.tap()
@@ -278,7 +319,7 @@ async function phone() {
 }
 
 await Promise.all(
-  [desktop(), phone(), edges()].map((run) =>
+  [desktop(), phone(), edges(), copying()].map((run) =>
     run.catch((error: unknown) =>
       say('ran to its end', false, String(error).split('\n').slice(0, 3).join(' ')),
     ),

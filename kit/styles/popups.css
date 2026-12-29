@@ -62,7 +62,8 @@
 .k-popup-item > .k-icon:last-child {
   margin-inline-start: auto;
 }
-.k-tip {
+.k-tip,
+.k-copy[data-note]::before {
   max-width: 18rem;
   padding: var(--gap-2) var(--gap-3);
   border: 0;
@@ -269,7 +270,8 @@
     background: Highlight;
     color: HighlightText;
   }
-  .k-tip {
+  .k-tip,
+  .k-copy[data-note]::before {
     border: 1px solid;
   }
 }
