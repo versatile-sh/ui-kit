@@ -62,6 +62,10 @@ describe('rules that only a real browser shows', () => {
     expect(wide).toContain(":has(#nd-page[data-full='true'])")
   })
 
+  test('a list of tasks shows its boxes and no bullets', () => {
+    expect(/\.contains-task-list \{[^}]*list-style: none;/.test(docs)).toBe(true)
+  })
+
   test('the docs keep one link that skips to the content', () => {
     expect(/> \.sr-only\[href='#nd-page'\] \{\s*display: none;/.test(docs)).toBe(true)
   })

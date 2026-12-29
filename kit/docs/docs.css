@@ -281,6 +281,14 @@
 .prose :is(ul, ol) {
   padding-inline-start: 1.375rem;
 }
+.prose .contains-task-list {
+  padding-inline-start: 0;
+  list-style: none;
+}
+.prose .task-list-item > input {
+  margin-inline-end: var(--gap-2);
+  vertical-align: -0.1em;
+}
 .prose li::marker {
   color: var(--muted);
 }
