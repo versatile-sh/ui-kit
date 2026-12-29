@@ -49,6 +49,12 @@
   .k-roll[data-tone='block'] {
     border-image-source: url('../matter/roll-coal.webp');
   }
+  :is(.k-roll[data-short], .k-tile)[data-tone='block'] {
+    background-image: url('../matter/tile-coal.webp');
+  }
+  .k-bead[data-tone='block'] {
+    background-image: url('../matter/bead-coal.webp');
+  }
   .k-roll[data-tone='pigment'] {
     border-image-source: url('../matter/roll-lime.webp');
   }
