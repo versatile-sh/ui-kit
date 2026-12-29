@@ -91,7 +91,7 @@ const TEXT: Pair[] = [
   ['--card', '--fg'],
   ...['--slab', '--sheet', '--dip'].map((surface): Pair => ['--on-slab', surface]),
   ...['--slab', '--sheet', '--dip'].map((surface): Pair => ['--fg-soft', surface]),
-  ['--muted', '--sheet'],
+  ...['--slab', '--sheet', '--dip', '--paper', '--paper-low', '--paper-dip'].map((surface): Pair => ['--muted', surface]),
   ['--on-block', '--block'],
   ['--on-pigment', '--pigment'],
   ...['--code-name', '--code-word', '--code-text', '--code-quiet'].flatMap((text) =>
