@@ -60,11 +60,12 @@
   color: var(--wait-ink);
 }
 .k-word {
+  --tall: 1.3em;
   display: inline-block;
   width: auto;
-  height: 1.3em;
+  height: var(--tall);
   fill: var(--fg);
-  vertical-align: -0.36em;
+  vertical-align: calc(var(--tall) * -0.0335);
 }
 .k-first-words {
   margin: 0;
@@ -72,9 +73,8 @@
   font: 300 1.25rem / 1.4 var(--face-title);
 }
 .k-first-words > .k-word {
-  height: 1.55em;
+  --tall: 1.55em;
   margin-inline: 0.12em;
-  vertical-align: -0.42em;
 }
 .k-icon {
   flex: none;

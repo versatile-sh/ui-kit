@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { VERSATILE } from '../kit/wordmark'
 import { filesOf } from './styles'
 
 const sheet = (name: string) => filesOf(/\.css$/).find(({ file }) => file === `styles/${name}.css`)!.text
@@ -64,6 +65,23 @@ describe('rules that only a real browser shows', () => {
 
   test('a list of tasks shows its boxes and no bullets', () => {
     expect(/\.contains-task-list \{[^}]*list-style: none;/.test(docs)).toBe(true)
+  })
+
+  test('the word versatile stands on the line of the text beside it', () => {
+    const foot = Number(/^M[\d.]+ ([\d.]+)/.exec(VERSATILE[2]!)![1])
+    const under = (155 - foot) / 110
+    const [, used] = /vertical-align: calc\(var\(--tall\) \* -([\d.]+)\)/.exec(sheet('marks')) ?? []
+    expect(Number(used)).toBeCloseTo(under, 3)
+    expect(sheet('marks').match(/vertical-align/g)).toHaveLength(1)
+  })
+
+  test('nothing moves in steps, which reads as a slow computer', () => {
+    const stepped = /steps\(|step-(start|end)/
+    expect(
+      filesOf(/\.css$/)
+        .filter(({ text }) => stepped.test(text))
+        .map(({ file }) => file),
+    ).toEqual([])
   })
 
   test('the docs keep one link that skips to the content', () => {
