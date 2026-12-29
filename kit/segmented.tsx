@@ -1,28 +1,40 @@
 'use client'
 
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { cx } from './cx'
 
-export type Choice = { value: string; label: ReactNode; disabled?: boolean }
+export type Choice<Value extends string = string> = { value: Value; label: ReactNode; disabled?: boolean }
 
 /** One choice out of a few. The thumb glides to it. A setting of the page is `quiet`: its thumb is grey, not the accent. */
-export function Segmented({
+export function Segmented<Value extends string>({
   label,
   choices,
   value,
   onChange,
   quiet,
+  fill,
   name,
+  className,
 }: {
   label: string
-  choices: Choice[]
-  value: string
-  onChange: (value: string) => void
+  choices: Choice<Value>[]
+  value: Value
+  onChange: (value: Value) => void
   quiet?: boolean
+  /** The segments share the whole width of the place in equal parts. */
+  fill?: boolean
   name?: string
+  className?: string
 }) {
   const own = useId()
   return (
-    <div className="k-segmented" role="radiogroup" aria-label={label} data-quiet={quiet || undefined}>
+    <div
+      className={cx('k-segmented', className)}
+      role="radiogroup"
+      aria-label={label}
+      data-quiet={quiet || undefined}
+      data-fill={fill || undefined}
+    >
       {choices.map((choice) => (
         <label key={choice.value} className="k-segment">
           <input

@@ -12,6 +12,7 @@ export function Slider({
   max,
   step = 1,
   format,
+  note,
   disabled,
 }: {
   label: ReactNode
@@ -22,6 +23,7 @@ export function Slider({
   step?: number
   /** The value in words, for example with its unit. */
   format?: (value: number) => string
+  note?: ReactNode
   disabled?: boolean
 }) {
   const id = useId()
@@ -46,9 +48,15 @@ export function Slider({
         value={value}
         disabled={disabled}
         aria-valuetext={format ? words : undefined}
+        aria-describedby={note ? `${id}-note` : undefined}
         style={vars({ '--part': max > min ? (value - min) / (max - min) : 0 })}
         onChange={({ target }) => onChange(target.valueAsNumber)}
       />
+      {note && (
+        <p className="k-field-note" id={`${id}-note`}>
+          {note}
+        </p>
+      )}
     </div>
   )
 }

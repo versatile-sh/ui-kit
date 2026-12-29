@@ -153,6 +153,16 @@ function Fields() {
       <Item name="Slider: moving, at its start, at its end">
         <div className="g-form">
           <Slider label="People" min={5} max={50} step={5} value={people} onChange={setPeople} />
+          <Slider
+            label="Volume"
+            min={-80}
+            max={-20}
+            value={-50}
+            onChange={() => undefined}
+            format={(value) => `${value} dB`}
+            note="With words, a note and disabled."
+            disabled
+          />
           <Slider label="At the start" min={0} max={100} value={0} onChange={() => undefined} />
           <Slider label="At the end" min={0} max={100} value={100} onChange={() => undefined} />
         </div>
@@ -181,6 +191,11 @@ function Choosing() {
           onChange={setOs}
           choices={choices.map((choice, at) => ({ ...choice, disabled: at === 2 }))}
         />
+      </Item>
+      <Item name="Segmented fill, in a narrow panel">
+        <div style={{ maxWidth: '22rem' }}>
+          <Segmented label="Who hears" fill value={os} onChange={setOs} choices={choices} />
+        </div>
       </Item>
       <Item name="Panes">
         <Panes

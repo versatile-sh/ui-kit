@@ -92,6 +92,30 @@ describe('Segmented', () => {
     expect([linux!.checked, mac!.checked]).toEqual([false, true])
   })
 
+  test('shares the whole width of its place only when asked to fill it', async () => {
+    const choices = [
+      { value: 'cold', label: 'Cold' },
+      { value: 'warm', label: 'Warm' },
+    ]
+    await render(
+      <>
+        <Segmented label="Free" value="cold" onChange={() => undefined} choices={choices} />
+        <Segmented
+          label="Full"
+          value="cold"
+          onChange={() => undefined}
+          choices={choices}
+          fill
+          className="mine"
+        />
+      </>,
+    )
+    const [free, full] = all('[role=radiogroup]')
+    expect(free!.hasAttribute('data-fill')).toBe(false)
+    expect(full!.hasAttribute('data-fill')).toBe(true)
+    expect(full!.className).toBe('k-segmented mine')
+  })
+
   test('two of them on one page do not share their name', async () => {
     await render(
       <>
@@ -263,6 +287,25 @@ describe('Slider', () => {
     expect(range.getAttribute('aria-valuetext')).toBe('50 people')
     expect(get('.k-slider-value').textContent).toBe('50 people')
     expect(range.style.getPropertyValue('--part')).toBe('1')
+  })
+
+  test('says why it cannot be moved', async () => {
+    await render(
+      <Slider
+        label="Volume"
+        min={0}
+        max={1}
+        value={0.5}
+        onChange={() => undefined}
+        note="Turn the noise on first."
+        disabled
+      />,
+    )
+    const range = get<HTMLInputElement>('input[type=range]')
+    expect(range.disabled).toBe(true)
+    expect(document.getElementById(range.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
+      'Turn the noise on first.',
+    )
   })
 })
 

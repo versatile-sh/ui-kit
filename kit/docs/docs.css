@@ -453,6 +453,18 @@
 .k-search [aria-selected='true'] {
   border-radius: 0.875rem 0.875rem 0.875rem 0.25rem;
 }
+.k-search [role='option'] .prose {
+  font-size: var(--size-small);
+}
+.k-search [role='option'] .prose * {
+  margin-block: 0;
+}
+.k-search [role='option'] .prose > * {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 .k-search ::highlight(fd-search) {
   background: var(--accent);
   color: var(--on-accent);

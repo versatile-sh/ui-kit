@@ -126,6 +126,12 @@
   cursor: pointer;
   transition: color var(--fade);
 }
+.k-segmented[data-fill] {
+  display: flex;
+}
+.k-segmented[data-fill] > .k-segment {
+  flex: 1 0 auto;
+}
 .k-segment:hover {
   color: var(--fg);
 }
