@@ -56,7 +56,7 @@ Never edit the copy. A change goes here and is synced again. What only one site 
 | `kit/popups`    | `Dialog` `Menu` `Tip`                                                                                 |
 | `kit/segmented` | `Segmented` `Panes`                                                                                   |
 | `kit/slider`    | `Slider`                                                                                              |
-| `kit/docs/*`    | `DocsMenu`, the search dialog, `codeTheme`                                                            |
+| `kit/docs/*`    | `DocsMenu` `SearchButton` `SearchGate` `codeTheme`                                                    |
 
 A page pays for what it shows. Fields, switches, sliders and segments are native, 0.5 to 2 kB each beside the icons.
 A part of `kit/slider` brings its own style sheet with it; every other look is in `styles/index.css`.

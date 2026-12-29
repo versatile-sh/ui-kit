@@ -14,6 +14,7 @@ const OWN: Drawing[] = [
   'copy',
   'github-logo',
   'list',
+  'magnifying-glass',
   'moon',
   'sidebar-simple',
   'sun',

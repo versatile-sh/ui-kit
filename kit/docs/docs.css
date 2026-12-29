@@ -457,6 +457,12 @@
   background: var(--raised);
   box-shadow: var(--shade-popup);
 }
+.k-search-said {
+  margin: 0;
+  padding: var(--gap-5) var(--gap-4);
+  color: var(--muted);
+  text-align: center;
+}
 .k-search input {
   font-size: var(--size-body);
 }

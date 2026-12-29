@@ -544,6 +544,12 @@ function Gallery() {
         </Group>
 
         <Group id="docs" title="Docs">
+          <Item name="SearchButton, SearchGate">
+            <p>
+              They live in the docs of a site, with the sheet of Fumadocs: press the magnifying glass there,
+              or Ctrl K.
+            </p>
+          </Item>
           <Item name="An article in the docs layer">
             <DocsSample />
           </Item>
