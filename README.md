@@ -20,6 +20,15 @@ browser's own controls with our look. Only what opens over the page is built on 
 A site copies the kit into its own tree. Nothing is published to a registry and nothing is loaded at run time
 from somewhere else.
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/diagram-system-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="docs/assets/diagram-system-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/diagram-system-dark.svg">
+    <img src="docs/assets/diagram-system-light.svg" alt="How a change reaches a site. You edit the kit folder, and each site lists in kit.config.json where its copy goes and which clay pieces and icons it takes. bin/sync.ts, run with bun, copies the kit into the site tree. The site receives the parts and styles, only the clay and icons it named, and kit.lock.json with the kit version and a hash of every file. verify.mjs, part of the site&#x27;s check, fails when a file was edited, is missing or was added." width="100%">
+  </picture>
+</p>
+
 <a id="take-it-into-a-site"></a>
 
 <picture>
