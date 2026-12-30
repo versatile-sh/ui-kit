@@ -20,5 +20,5 @@
     "skipLibCheck": true,
     "types": ["bun", "vite/client"]
   },
-  "include": ["kit", "gallery", "bin", "test"]
+  "include": ["kit", "gallery", "bin", "cards", "test"]
 }

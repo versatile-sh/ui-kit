@@ -35,9 +35,9 @@
     "gallery": "vite",
     "build": "vite build",
     "types": "tsc",
-    "lint": "oxlint --deny-warnings bin kit test gallery",
-    "format": "oxfmt bin kit test gallery",
-    "format:check": "oxfmt --check bin kit test gallery",
+    "lint": "oxlint --deny-warnings bin cards kit test gallery",
+    "format": "oxfmt bin cards kit test gallery",
+    "format:check": "oxfmt --check bin cards kit test gallery",
     "test": "bun test --isolate",
     "walk": "bun test/walk.ts",
     "check": "bun run types && bun run lint && bun run format:check && bun run test"
