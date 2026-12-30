@@ -95,6 +95,11 @@ from there before writing a component.
    `<name>-violet-tiny.webp`. Grey, cream, pink and black stay as they are. Run it again when the lime one changes.
 4. Name it in the `clay` list of the sites that use it and sync them.
 
+## Make a share card
+
+`bun bin/card.ts [name …]` draws the picture a shared link shows, from the words and the clay scenes in `cards/`. The
+steps for a new one, with the text for its scene, are in [`cards/README.md`](cards/README.md).
+
 ## Add an icon
 
 Add its Phosphor name to the list in `bin/icons.ts`, run `bun bin/icons.ts`, and name it in the `icons` list of the
