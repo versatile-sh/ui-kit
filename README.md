@@ -1,11 +1,31 @@
-# ui-kit
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/banner-hero-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="docs/assets/banner-hero-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-hero-dark.svg">
+    <img src="docs/assets/banner-hero-light.svg" alt="ui-kit: One look for every Versatile website. Tokens, React parts, clay and icons, copied into your site." width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="#take-it-into-a-site">Take it into a site</a> &nbsp;·&nbsp;
+  <a href="#parts">Parts</a> &nbsp;·&nbsp;
+  <a href="#rules-of-the-look">Rules of the look</a> &nbsp;·&nbsp;
+  <a href="#make-a-share-card">Make a share card</a> &nbsp;·&nbsp;
+  <a href="#check">Check</a>
+</p>
 
 The shared look of every Versatile website: tokens, styles, React parts, clay objects and icons. The parts are the
 browser's own controls with our look. Only what opens over the page is built on UI SDK.
 A site copies the kit into its own tree. Nothing is published to a registry and nothing is loaded at run time
 from somewhere else.
 
-## Take it into a site
+<a id="take-it-into-a-site"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-take-it-into-a-site-dark.svg">
+  <img src="docs/assets/section-take-it-into-a-site-light.svg" alt="Take it into a site" width="100%">
+</picture>
 
 1. Write `<site>/kit.config.json`:
 
@@ -43,7 +63,12 @@ from somewhere else.
 
 Never edit the copy. A change goes here and is synced again. What only one site needs goes in that site's own CSS.
 
-## Parts
+<a id="parts"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-parts-dark.svg">
+  <img src="docs/assets/section-parts-light.svg" alt="Parts" width="100%">
+</picture>
 
 | From            | Parts                                                                                                 |
 | --------------- | ----------------------------------------------------------------------------------------------------- |
@@ -69,7 +94,12 @@ keyboard. A fetch that fails closes the popup again and leaves the page alone.
 `bun run gallery` shows every part with its name, in both themes and the three accents, on port 7820. Choose
 from there before writing a component.
 
-## Rules of the look
+<a id="rules-of-the-look"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-rules-of-the-look-dark.svg">
+  <img src="docs/assets/section-rules-of-the-look-light.svg" alt="Rules of the look" width="100%">
+</picture>
 
 - White and quiet. Light is the default, dark is black. No glow, gradient text or decorative shadow.
 - One large thin sentence, then space. No label above a title, no section numbers, no all caps.
@@ -86,7 +116,12 @@ from there before writing a component.
   something there, is never cropped and is never twice on a page.
 - Plain words, short sentences, the same meaning in every language.
 
-## Add a clay piece
+<a id="add-a-clay-piece"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-add-a-clay-piece-dark.svg">
+  <img src="docs/assets/section-add-a-clay-piece-light.svg" alt="Add a clay piece" width="100%">
+</picture>
 
 1. Put `clay/<name>.webp` and `clay/<name>-tiny.webp` (168 px) in `clay/`. Both must be WebP with transparency
    in the extended format (`VP8X`), because the sync reads the size from the header.
@@ -95,23 +130,43 @@ from there before writing a component.
    `<name>-violet-tiny.webp`. Grey, cream, pink and black stay as they are. Run it again when the lime one changes.
 4. Name it in the `clay` list of the sites that use it and sync them.
 
-## Make a share card
+<a id="make-a-share-card"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-make-a-share-card-dark.svg">
+  <img src="docs/assets/section-make-a-share-card-light.svg" alt="Make a share card" width="100%">
+</picture>
 
 `bun bin/card.ts [name …]` draws the picture a shared link shows, from the words and the clay scenes in `cards/`. The
 steps for a new one, with the text for its scene, are in [`cards/README.md`](cards/README.md).
 
-## Add an icon
+<a id="add-an-icon"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-add-an-icon-dark.svg">
+  <img src="docs/assets/section-add-an-icon-light.svg" alt="Add an icon" width="100%">
+</picture>
 
 Add its Phosphor name to the list in `bin/icons.ts`, run `bun bin/icons.ts`, and name it in the `icons` list of the
 site. A part of the kit that shows a new drawing by itself also needs it in `OWN` of `bin/sync.ts`.
 
-## Release a change to the sites
+<a id="release-a-change-to-the-sites"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-release-a-change-to-the-sites-dark.svg">
+  <img src="docs/assets/section-release-a-change-to-the-sites-light.svg" alt="Release a change to the sites" width="100%">
+</picture>
 
 1. Change the kit, look at it in the gallery, run `bun run check`.
 2. Raise `version` in `package.json` and commit.
 3. In each site: `bun <ui-kit>/bin/sync.ts <site>`, run the site's check, look at its pages, commit the copy.
 
-## Check
+<a id="check"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-check-dark.svg">
+  <img src="docs/assets/section-check-light.svg" alt="Check" width="100%">
+</picture>
 
 `bun run check` is types, lint, format and tests. The tests read the style sheets for contrast (text 4.5:1, field edges and focus ring 3:1, every accent,
 both themes), undefined tokens and unused classes; they run the sync in a temporary folder, drive the parts in
@@ -122,10 +177,20 @@ that comes back, the second press on a menu, a fetch that fails. Start the galle
 
 What neither sees: whether it looks right, forced colours and a screen reader. Look at those yourself.
 
-## Clone it
+<a id="clone-it"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-clone-it-dark.svg">
+  <img src="docs/assets/section-clone-it-light.svg" alt="Clone it" width="100%">
+</picture>
 
 The pictures and the fonts are in [Git LFS](https://git-lfs.com). Install it before you clone, or run `git lfs install && git lfs pull` afterwards.
 
-## Licence
+<a id="licence"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/section-licence-dark.svg">
+  <img src="docs/assets/section-licence-light.svg" alt="Licence" width="100%">
+</picture>
 
 [MIT](LICENSE). The fonts keep their own licence, the SIL Open Font License, beside them in [`kit/fonts`](kit/fonts).

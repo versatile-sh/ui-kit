@@ -1,0 +1,78 @@
+{
+  "name": "ui-kit",
+  "sections": [
+    [
+      "take-it-into-a-site",
+      "start here",
+      "Take it into a site",
+      ""
+    ],
+    [
+      "parts",
+      "overview",
+      "Parts",
+      ""
+    ],
+    [
+      "rules-of-the-look",
+      "reference",
+      "Rules of the look",
+      ""
+    ],
+    [
+      "add-a-clay-piece",
+      "use",
+      "Add a clay piece",
+      ""
+    ],
+    [
+      "make-a-share-card",
+      "use",
+      "Make a share card",
+      ""
+    ],
+    [
+      "add-an-icon",
+      "use",
+      "Add an icon",
+      ""
+    ],
+    [
+      "release-a-change-to-the-sites",
+      "develop",
+      "Release a change to the sites",
+      ""
+    ],
+    [
+      "check",
+      "develop",
+      "Check",
+      ""
+    ],
+    [
+      "clone-it",
+      "start here",
+      "Clone it",
+      ""
+    ],
+    [
+      "licence",
+      "project",
+      "Licence",
+      ""
+    ]
+  ],
+  "diagrams": [],
+  "diagramsWhy": "A table names each part better than a picture.",
+  "clay": {
+    "accent": "lime",
+    "scene": "scene-pegboard",
+    "lines": [
+      "One look for every"
+    ],
+    "last": "Versatile website.",
+    "say": "Tokens, React parts, clay and icons, copied into your site."
+  },
+  "heroLabel": "ui-kit: One look for every Versatile website. Tokens, React parts, clay and icons, copied into your site.",
+  "look": "clay.mjs"
+}
