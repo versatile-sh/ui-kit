@@ -39,7 +39,9 @@ describe('bin/sync.ts', () => {
     expect(read(site, 'drawings.ts')).not.toContain("'flask':")
     expect([has(site, 'clay/gauge.webp'), has(site, 'clay/gauge-half.webp')]).toEqual([true, true])
     expect(has(site, 'clay/ball.webp')).toBe(false)
-    expect(read(site, 'clay-pieces.ts')).toContain('rollingPin: { src: rollingPin, half: rollingPinHalf, width:')
+    expect(read(site, 'clay-pieces.ts')).toContain(
+      'rollingPin: { src: rollingPin, half: rollingPinHalf, width:',
+    )
     expect(verify(site).exitCode).toBe(0)
   })
 

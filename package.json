@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "The shared look of every Versatile website",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/react": "0.1.0-beta.26",
@@ -38,7 +38,7 @@
     "lint": "oxlint --deny-warnings bin kit test gallery",
     "format": "oxfmt bin kit test gallery",
     "format:check": "oxfmt --check bin kit test gallery",
-    "test": "bun test",
+    "test": "bun test --isolate",
     "walk": "bun test/walk.ts",
     "check": "bun run types && bun run lint && bun run format:check && bun run test"
   }

@@ -116,3 +116,11 @@ happy-dom and hold the compressed size under a budget (`test/size.test.ts`).
 that comes back, the second press on a menu, a fetch that fails. Start the gallery first.
 
 What neither sees: whether it looks right, forced colours and a screen reader. Look at those yourself.
+
+## Clone it
+
+The pictures and the fonts are in [Git LFS](https://git-lfs.com). Install it before you clone, or run `git lfs install && git lfs pull` afterwards.
+
+## Licence
+
+[MIT](LICENSE). The fonts keep their own licence, the SIL Open Font License, beside them in [`kit/fonts`](kit/fonts).
