@@ -1,0 +1,207 @@
+{
+  "name": "ui-kit",
+  "sections": [
+    [
+      "take-it-into-a-site",
+      "start here",
+      "Take it into a site",
+      ""
+    ],
+    [
+      "parts",
+      "overview",
+      "Parts",
+      ""
+    ],
+    [
+      "rules-of-the-look",
+      "reference",
+      "Rules of the look",
+      ""
+    ],
+    [
+      "add-a-clay-piece",
+      "use",
+      "Add a clay piece",
+      ""
+    ],
+    [
+      "make-a-share-card",
+      "use",
+      "Make a share card",
+      ""
+    ],
+    [
+      "add-an-icon",
+      "use",
+      "Add an icon",
+      ""
+    ],
+    [
+      "release-a-change-to-the-sites",
+      "develop",
+      "Release a change to the sites",
+      ""
+    ],
+    [
+      "check",
+      "develop",
+      "Check",
+      ""
+    ],
+    [
+      "clone-it",
+      "start here",
+      "Clone it",
+      ""
+    ],
+    [
+      "licence",
+      "project",
+      "Licence",
+      ""
+    ]
+  ],
+  "diagrams": [
+    {
+      "slug": "system",
+      "kind": "flow",
+      "why": "A site gets the kit through the sync, and the check proves the copy was not touched.",
+      "says": [
+        "Copied into your site, ",
+        "never edited."
+      ],
+      "lede": "A change is made in the kit. One script copies it into each site, and the site's check fails when the copy differs.",
+      "label": "How a change reaches a site. You edit the kit folder, and each site lists in kit.config.json where its copy goes and which clay pieces and icons it takes. bin/sync.ts, run with bun, copies the kit into the site tree. The site receives the parts and styles, only the clay and icons it named, and kit.lock.json with the kit version and a hash of every file. verify.mjs, part of the site's check, fails when a file was edited, is missing or was added.",
+      "zones": [
+        {
+          "label": "ui-kit repository",
+          "nodes": [
+            "kit"
+          ]
+        },
+        {
+          "label": "Each site",
+          "rows": [
+            2,
+            3
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "nodes": [
+            {
+              "id": "kit",
+              "icon": "pencil",
+              "title": "kit/",
+              "sub": "every change to the look lands here",
+              "code": true,
+              "tone": "strong"
+            },
+            {
+              "id": "config",
+              "icon": "sliders-horizontal",
+              "title": "kit.config.json",
+              "sub": "a site names what it takes",
+              "code": true
+            }
+          ]
+        },
+        {
+          "bar": {
+            "id": "sync",
+            "icon": "copy",
+            "title": "bin/sync.ts",
+            "sub": "the way into a site",
+            "notes": [
+              "replaces the old copy",
+              "refuses unknown names"
+            ],
+            "code": true
+          }
+        },
+        {
+          "nodes": [
+            {
+              "id": "copy",
+              "icon": "package",
+              "title": "Parts and styles",
+              "sub": "source files in the site tree"
+            },
+            {
+              "id": "pieces",
+              "icon": "shapes",
+              "title": "Clay and icons",
+              "sub": "only the ones the site named"
+            },
+            {
+              "id": "lock",
+              "icon": "file-json",
+              "title": "kit.lock.json",
+              "sub": "kit version and a hash per file",
+              "code": true
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "id": "verify",
+              "icon": "shield-check",
+              "title": "verify.mjs",
+              "sub": "fails on an edited, missing or extra file",
+              "code": true,
+              "tone": "accent"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "kit",
+          "to": "sync"
+        },
+        {
+          "from": "config",
+          "to": "sync"
+        },
+        {
+          "from": "sync",
+          "to": "copy"
+        },
+        {
+          "from": "sync",
+          "to": "pieces"
+        },
+        {
+          "from": "sync",
+          "to": "lock"
+        },
+        {
+          "from": "lock",
+          "to": "verify"
+        },
+        {
+          "from": "copy",
+          "to": "verify"
+        },
+        {
+          "from": "pieces",
+          "to": "verify"
+        }
+      ]
+    }
+  ],
+  "clay": {
+    "accent": "lime",
+    "scene": "scene-pegboard",
+    "lines": [
+      "One look for every"
+    ],
+    "last": "Versatile website.",
+    "say": "Tokens, React parts, clay and icons, copied into your site."
+  },
+  "heroLabel": "ui-kit: One look for every Versatile website. Tokens, React parts, clay and icons, copied into your site.",
+  "look": "clay.mjs"
+}
