@@ -48,6 +48,7 @@ describe('SearchGate', () => {
     expect(nameOf(get('[aria-haspopup=dialog]'))).toBe('Buscar')
     await click(get('[aria-label=Buscar]'))
     const window = await appears('.k-search')
+    await settle(20)
     expect(asked).toEqual(['/search-pt.json'])
     await write(get<HTMLInputElement>('input', window), 'nowhere')
     await settle(200)
